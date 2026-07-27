@@ -67,10 +67,10 @@ class _SplashScreenState extends State<SplashScreen> {
     EasyLocalization.of(context)!.setLocale(locale);
 
     if (box.read('userToken') == null) {
-      Get.offAllNamed(signinscreen);
+      Get.toNamed(signinscreen);
     } else {
       dashboardController.fetchDashboardData();
-      Get.offAllNamed(basescreen);
+      Get.toNamed(basescreen);
     }
   }
 

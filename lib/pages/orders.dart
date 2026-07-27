@@ -1869,7 +1869,9 @@ class DetailsDialog extends StatelessWidget {
                                                 fontSize: 15,
                                               ),
                                             ),
-                                            convertToDate(date.toString()),
+                                            Text(
+                                              convertToDate(date.toString()),
+                                            ),
                                           ],
                                         ),
                                         Row(
@@ -1883,7 +1885,11 @@ class DetailsDialog extends StatelessWidget {
                                                 fontSize: 15,
                                               ),
                                             ),
-                                            convertToLocalTime(date.toString()),
+                                            Text(
+                                              convertToLocalTime(
+                                                date.toString(),
+                                              ),
+                                            ),
                                           ],
                                         ),
                                       ],

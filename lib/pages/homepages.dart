@@ -18,6 +18,7 @@ import 'package:jahanpay/global_controller/languages_controller.dart';
 import 'package:jahanpay/screens/credit_transfer.dart';
 import 'package:jahanpay/widgets/bottomsheet.dart';
 import 'package:jahanpay/widgets/drawer.dart';
+import '../accounting/accounting_base.dart';
 import '../controllers/categories_list_controller.dart';
 import '../controllers/company_controller.dart';
 import '../controllers/conversation_controller.dart';
@@ -417,6 +418,16 @@ class _HomepagesState extends State<Homepages> {
                                   : SizedBox(),
                             ),
                             Spacer(),
+                            GestureDetector(
+                              onTap: () {
+                                Get.to(() => AccountingBaseScreen());
+                              },
+
+                              child: Icon(
+                                Icons.account_balance,
+                                color: Colors.white,
+                              ),
+                            ),
                             GestureDetector(
                               onTap: () {
                                 CustomFullScreenSheet.show(context);

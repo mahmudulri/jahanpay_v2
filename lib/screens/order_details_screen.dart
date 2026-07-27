@@ -1,14 +1,13 @@
 import 'package:jahanpay/global_controller/languages_controller.dart';
+import 'package:jahanpay/utils/colors.dart';
+import 'package:jahanpay/utils/strings.dart';
 import 'package:jahanpay/widgets/custom_text.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
-
 import 'package:intl/intl.dart';
-
 import '../global_controller/time_zone_controller.dart';
 import '../helpers/capture_image_helper.dart';
-
 import '../helpers/localtime_helper.dart';
 import '../helpers/share_image_helper.dart';
 
@@ -79,418 +78,489 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
         child: Center(
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 18),
-            child: RepaintBoundary(
-              key: _captureKey,
-              child: RepaintBoundary(
-                key: shareKey,
-                child: Container(
-                  height: 550,
-                  width: screenWidth,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Column(
-                    children: [
-                      Expanded(
-                        flex: 3,
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: Color(0xffE8F4FF),
-                            borderRadius: BorderRadius.vertical(
-                              top: Radius.circular(20),
-                            ),
-                          ),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                            children: [
-                              Image.asset("assets/icons/logo.png", height: 65),
-                              // SizedBox(height: 8),
-                              Padding(
-                                padding: EdgeInsets.symmetric(horizontal: 30),
-                                child: Container(
-                                  height: 40,
-                                  width: double.maxFinite,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(15),
-                                  ),
-                                  child: Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceEvenly,
-                                    children: [
-                                      Image.asset(
-                                        widget.status.toString() == "0"
-                                            ? "assets/icons/info-circle.png"
-                                            : widget.status.toString() == "1"
-                                            ? "assets/icons/confirmed.png"
-                                            : "assets/icons/close-circle.png",
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                              KText(
-                                text: widget.status.toString() == "0"
-                                    ? languagesController.tr("PENDING")
-                                    : widget.status.toString() == "1"
-                                    ? languagesController.tr("CONFIRMED")
-                                    : languagesController.tr("REJECTED"),
-                                fontWeight: FontWeight.w600,
-                                color: widget.status.toString() == "0"
-                                    ? Colors.black
-                                    : widget.status.toString() == "1"
-                                    ? Colors.green
-                                    : Colors.red,
-                                fontSize: 16,
-                              ),
-                              Visibility(
-                                visible: widget.status.toString() == "2",
-                                child: Text(
-                                  widget.rejectReason.toString(),
-                                  style: TextStyle(color: Colors.red),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
+            child: ListView(
+              shrinkWrap: true,
+              children: [
+                RepaintBoundary(
+                  key: _captureKey,
+                  child: RepaintBoundary(
+                    key: shareKey,
+                    child: Container(
+                      height: 450,
+                      width: screenWidth,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(20),
                       ),
-                      Expanded(
-                        flex: 3,
-                        child: Container(
-                          color: Colors.white,
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 20,
-                              vertical: 10,
-                            ),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                              children: [
-                                Row(
-                                  children: [
-                                    Container(
+                      child: Column(
+                        children: [
+                          Expanded(
+                            flex: 3,
+                            child: Container(
+                              decoration: BoxDecoration(
+                                color: Color(0xffE8F4FF),
+                                borderRadius: BorderRadius.vertical(
+                                  top: Radius.circular(20),
+                                ),
+                              ),
+                              child: Column(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceEvenly,
+                                children: [
+                                  Image.asset(
+                                    "assets/icons/logotrans.png",
+                                    height: 65,
+                                  ),
+                                  // SizedBox(height: 8),
+                                  Padding(
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: 30,
+                                    ),
+                                    child: Container(
                                       height: 40,
-                                      width: 40,
+                                      width: double.maxFinite,
                                       decoration: BoxDecoration(
-                                        image: DecorationImage(
-                                          fit: BoxFit.fill,
-                                          image: NetworkImage(
-                                            widget.companyLogo.toString(),
+                                        borderRadius: BorderRadius.circular(15),
+                                      ),
+                                      child: Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceEvenly,
+                                        children: [
+                                          Image.asset(
+                                            widget.status.toString() == "0"
+                                                ? "assets/icons/info-circle.png"
+                                                : widget.status.toString() ==
+                                                      "1"
+                                                ? "assets/icons/confirmed.png"
+                                                : "assets/icons/close-circle.png",
                                           ),
-                                        ),
-                                        shape: BoxShape.circle,
+                                        ],
                                       ),
                                     ),
-                                    SizedBox(width: 10),
-                                    Text(
-                                      widget.bundleTitle.toString(),
-                                      style: TextStyle(
-                                        fontSize: 15,
-                                        color: Color(0xff212B36),
-                                        fontWeight: FontWeight.w400,
-                                      ),
+                                  ),
+                                  KText(
+                                    text: widget.status.toString() == "0"
+                                        ? languagesController.tr("PENDING")
+                                        : widget.status.toString() == "1"
+                                        ? languagesController.tr("CONFIRMED")
+                                        : languagesController.tr("REJECTED"),
+                                    fontWeight: FontWeight.w600,
+                                    color: widget.status.toString() == "0"
+                                        ? Colors.black
+                                        : widget.status.toString() == "1"
+                                        ? Colors.green
+                                        : Colors.red,
+                                    fontSize: 16,
+                                  ),
+                                  Visibility(
+                                    visible: widget.status.toString() == "2",
+                                    child: Text(
+                                      widget.rejectReason.toString(),
+                                      style: TextStyle(color: Colors.red),
                                     ),
-                                    Spacer(),
-                                    KText(
-                                      text:
-                                          widget.validityType.toString() ==
-                                              "yearly"
-                                          ? languagesController.tr("YEARLY")
-                                          : widget.validityType.toString() ==
-                                                "unlimited"
-                                          ? languagesController.tr("UNLIMITED")
-                                          : widget.validityType.toString() ==
-                                                "monthly"
-                                          ? languagesController.tr("MONTHLY")
-                                          : widget.validityType.toString() ==
-                                                "weekly"
-                                          ? languagesController.tr("WEEKLY")
-                                          : widget.validityType.toString() ==
-                                                "daily"
-                                          ? languagesController.tr("DAILY")
-                                          : widget.validityType.toString() ==
-                                                "hourly"
-                                          ? languagesController.tr("HOURLY")
-                                          : widget.validityType.toString() ==
-                                                "nightly"
-                                          ? languagesController.tr("NIGHTLY")
-                                          : "",
-                                      fontWeight: FontWeight.w500,
-                                      fontSize: 14,
-                                      color: Color(0xff3E4094),
-                                    ),
-                                  ],
-                                ),
-                                SizedBox(height: 8),
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    KText(
-                                      text: languagesController.tr("ORDER_ID"),
-                                      fontSize: 14,
-                                      color: Color(0xff637381),
-                                      fontWeight: FontWeight.w400,
-                                    ),
-                                    Text(
-                                      "JP#- " + widget.orderID.toString(),
-                                      style: TextStyle(
-                                        fontSize: 14,
-                                        color: Color(0xff212B36),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    KText(
-                                      text: languagesController.tr("DATE"),
-                                      fontSize: 14,
-                                      color: Color(0xff637381),
-                                      fontWeight: FontWeight.w400,
-                                    ),
-                                    SizedBox(width: 5),
-                                    convertToDate(widget.createDate.toString()),
-                                  ],
-                                ),
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    KText(
-                                      text: languagesController.tr("TIME"),
-                                      fontSize: 14,
-                                      color: Color(0xff637381),
-                                      fontWeight: FontWeight.w400,
-                                    ),
-                                    SizedBox(width: 5),
-                                    convertToLocalTime(
-                                      widget.createDate.toString(),
-                                    ),
-                                  ],
-                                ),
-                              ],
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
-                        ),
-                      ),
-                      Expanded(
-                        flex: 2,
-                        child: Container(
-                          color: Color(0xffE8F4FF),
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 20,
-                              vertical: 10,
-                            ),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    KText(
-                                      text: languagesController.tr(
-                                        "PHONE_NUMBER",
-                                      ),
-                                      fontSize: 14,
-                                      color: Color(0xff637381),
-                                      fontWeight: FontWeight.w400,
-                                    ),
-                                    SizedBox(width: 10),
-                                    Flexible(
-                                      child: Text(
-                                        widget.rechargebleAccount.toString(),
-                                        style: TextStyle(
-                                          fontSize: 14,
-                                          color: Color(0xff212B36),
-                                        ),
-                                      ),
-                                    ),
-                                  ],
+                          Expanded(
+                            flex: 3,
+                            child: Container(
+                              color: Colors.white,
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 20,
+                                  vertical: 10,
                                 ),
-                                Row(
+                                child: Column(
                                   mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
+                                      MainAxisAlignment.spaceEvenly,
                                   children: [
-                                    KText(
-                                      text: languagesController.tr("SENDER"),
-                                      fontSize: 14,
-                                      color: Color(0xff637381),
-                                      fontWeight: FontWeight.w400,
-                                    ),
-                                    SizedBox(width: 10),
-                                    Flexible(
-                                      child: KText(
-                                        text: widget.resellerName.toString(),
-                                        fontSize: 14,
-                                        color: Color(0xff212B36),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    KText(
-                                      text: languagesController.tr("PRICE"),
-                                      fontSize: 14,
-                                      color: Color(0xff637381),
-                                      fontWeight: FontWeight.w400,
-                                    ),
                                     Row(
                                       children: [
-                                        KText(
-                                          text: box.read("currency_code"),
-                                          fontSize: 14,
-                                          color: Colors.grey,
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                        SizedBox(width: 8),
-                                        Text(
-                                          NumberFormat.currency(
-                                            locale: 'en_US',
-                                            symbol: '',
-                                            decimalDigits: 2,
-                                          ).format(
-                                            double.parse(
-                                              widget.sellingPrice.toString(),
+                                        Container(
+                                          height: 40,
+                                          width: 40,
+                                          decoration: BoxDecoration(
+                                            image: DecorationImage(
+                                              fit: BoxFit.fill,
+                                              image: NetworkImage(
+                                                widget.companyLogo.toString(),
+                                              ),
                                             ),
+                                            shape: BoxShape.circle,
                                           ),
+                                        ),
+                                        SizedBox(width: 10),
+                                        Text(
+                                          widget.bundleTitle.toString(),
                                           style: TextStyle(
+                                            fontSize: 15,
                                             color: Color(0xff212B36),
+                                            fontWeight: FontWeight.w400,
+                                          ),
+                                        ),
+                                        Spacer(),
+                                        KText(
+                                          text:
+                                              widget.validityType.toString() ==
+                                                  "yearly"
+                                              ? languagesController.tr("YEARLY")
+                                              : widget.validityType
+                                                        .toString() ==
+                                                    "unlimited"
+                                              ? languagesController.tr(
+                                                  "UNLIMITED",
+                                                )
+                                              : widget.validityType
+                                                        .toString() ==
+                                                    "monthly"
+                                              ? languagesController.tr(
+                                                  "MONTHLY",
+                                                )
+                                              : widget.validityType
+                                                        .toString() ==
+                                                    "weekly"
+                                              ? languagesController.tr("WEEKLY")
+                                              : widget.validityType
+                                                        .toString() ==
+                                                    "daily"
+                                              ? languagesController.tr("DAILY")
+                                              : widget.validityType
+                                                        .toString() ==
+                                                    "hourly"
+                                              ? languagesController.tr("HOURLY")
+                                              : widget.validityType
+                                                        .toString() ==
+                                                    "nightly"
+                                              ? languagesController.tr(
+                                                  "NIGHTLY",
+                                                )
+                                              : languagesController.tr(
+                                                  "UNLIMITED",
+                                                ),
+                                          fontWeight: FontWeight.w500,
+                                          fontSize: 14,
+                                          color: Color(0xff3E4094),
+                                        ),
+                                      ],
+                                    ),
+                                    SizedBox(height: 8),
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        KText(
+                                          text: languagesController.tr(
+                                            "ORDER_ID",
+                                          ),
+                                          fontSize: 14,
+                                          color: Color(0xff637381),
+                                          fontWeight: FontWeight.w400,
+                                        ),
+                                        Text(
+                                          "JP#- " + widget.orderID.toString(),
+                                          style: TextStyle(
                                             fontSize: 14,
-                                            fontWeight: FontWeight.w600,
+                                            color: Color(0xff212B36),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        KText(
+                                          text: languagesController.tr("DATE"),
+                                          fontSize: 14,
+                                          color: Color(0xff637381),
+                                          fontWeight: FontWeight.w400,
+                                        ),
+                                        SizedBox(width: 5),
+                                        Text(
+                                          convertToDate(
+                                            widget.createDate.toString(),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        KText(
+                                          text: languagesController.tr("TIME"),
+                                          fontSize: 14,
+                                          color: Color(0xff637381),
+                                          fontWeight: FontWeight.w400,
+                                        ),
+                                        SizedBox(width: 5),
+                                        Text(
+                                          convertToLocalTime(
+                                            widget.createDate.toString(),
                                           ),
                                         ),
                                       ],
                                     ),
                                   ],
                                 ),
-                              ],
+                              ),
                             ),
                           ),
-                        ),
-                      ),
-                      Expanded(
-                        flex: 3,
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.vertical(
-                              bottom: Radius.circular(20),
-                            ),
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 20,
-                              vertical: 10,
-                            ),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                              children: [
-                                Container(
-                                  height: 50,
-                                  width: double.maxFinite,
-                                  // color: Colors.red,
-                                  child: Row(
-                                    children: [
-                                      Expanded(
-                                        flex: 1,
-                                        child: GestureDetector(
-                                          onTap: () async {
-                                            capturePng(_captureKey);
-                                          },
-                                          child: Container(
-                                            decoration: BoxDecoration(
-                                              border: Border.all(
-                                                width: 1,
-                                                color: Color(0xff2196F3),
-                                              ),
-                                              borderRadius:
-                                                  BorderRadius.circular(10),
-                                            ),
-                                            child: Center(
-                                              child: KText(
-                                                text: languagesController.tr(
-                                                  "SAVE_TO_GALLERY",
-                                                ),
-                                                fontSize: 12,
-                                                color: Color(0xff2196F3),
-                                                fontWeight: FontWeight.bold,
-                                              ),
+                          Expanded(
+                            flex: 2,
+                            child: Container(
+                              decoration: BoxDecoration(
+                                color: Color(0xffE8F4FF),
+                              ),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 20,
+                                  vertical: 10,
+                                ),
+                                child: Column(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        KText(
+                                          text: languagesController.tr(
+                                            "PHONE_NUMBER",
+                                          ),
+                                          fontSize: 14,
+                                          color: Color(0xff637381),
+                                          fontWeight: FontWeight.w400,
+                                        ),
+                                        SizedBox(width: 10),
+                                        Flexible(
+                                          child: Text(
+                                            widget.rechargebleAccount
+                                                .toString(),
+                                            style: TextStyle(
+                                              fontSize: 14,
+                                              color: Color(0xff212B36),
                                             ),
                                           ),
                                         ),
-                                      ),
-                                      SizedBox(width: 10),
-                                      Expanded(
-                                        flex: 1,
-                                        child: GestureDetector(
-                                          onTap: () async {
-                                            captureImageFromWidgetAsFile(
-                                              shareKey,
-                                            );
-                                          },
-                                          child: Container(
-                                            decoration: BoxDecoration(
-                                              color: Color(0xff2196F3),
-                                              borderRadius:
-                                                  BorderRadius.circular(10),
-                                            ),
-                                            child: Center(
-                                              child: KText(
-                                                text: languagesController.tr(
-                                                  "SHARE",
-                                                ),
-                                                fontSize: 12,
-                                                color: Colors.white,
-                                                fontWeight: FontWeight.bold,
-                                              ),
-                                            ),
+                                      ],
+                                    ),
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        KText(
+                                          text: languagesController.tr(
+                                            "SENDER",
+                                          ),
+                                          fontSize: 14,
+                                          color: Color(0xff637381),
+                                          fontWeight: FontWeight.w400,
+                                        ),
+                                        SizedBox(width: 10),
+                                        Flexible(
+                                          child: KText(
+                                            text: widget.resellerName
+                                                .toString(),
+                                            fontSize: 14,
+                                            color: Color(0xff212B36),
                                           ),
                                         ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                GestureDetector(
-                                  onTap: () {
-                                    Navigator.pop(context);
-                                  },
-                                  child: Container(
-                                    height: 50,
-                                    width: double.maxFinite,
-                                    decoration: BoxDecoration(
-                                      border: Border.all(
-                                        width: 1,
-                                        color: Colors.grey.shade300,
-                                      ),
-                                      borderRadius: BorderRadius.circular(10),
+                                      ],
                                     ),
-                                    child: Center(
-                                      child: KText(
-                                        text: languagesController.tr("CLOSE"),
-                                        fontSize: 14,
-                                        color: Colors.black,
-                                        fontWeight: FontWeight.w600,
-                                      ),
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        KText(
+                                          text: languagesController.tr("PRICE"),
+                                          fontSize: 14,
+                                          color: Color(0xff637381),
+                                          fontWeight: FontWeight.w400,
+                                        ),
+                                        Row(
+                                          children: [
+                                            KText(
+                                              text: box.read("currency_code"),
+                                              fontSize: 14,
+                                              color: Colors.grey,
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                            SizedBox(width: 8),
+                                            Text(
+                                              NumberFormat.currency(
+                                                locale: 'en_US',
+                                                symbol: '',
+                                                decimalDigits: 2,
+                                              ).format(
+                                                double.parse(
+                                                  widget.sellingPrice
+                                                      .toString(),
+                                                ),
+                                              ),
+                                              style: TextStyle(
+                                                color: Color(0xff212B36),
+                                                fontSize: 14,
+                                                fontWeight: FontWeight.w600,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ],
                                     ),
-                                  ),
+                                  ],
                                 ),
-                              ],
+                              ),
                             ),
                           ),
-                        ),
+
+                          Container(
+                            height: 45,
+                            width: double.maxFinite,
+                            decoration: BoxDecoration(
+                              color: AppColors.primaryColor,
+                              borderRadius: BorderRadius.vertical(
+                                bottom: Radius.circular(20),
+                              ),
+                            ),
+                            child: Center(
+                              child: Text(
+                                AppStrings.appslogan.toString(),
+                                style: TextStyle(
+                                  fontFamily: "Iranfontbold",
+                                  fontSize: 15,
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                    ],
+                    ),
                   ),
                 ),
-              ),
+                SizedBox(height: 10),
+                Container(
+                  height: 130,
+                  width: screenWidth,
+
+                  child: Expanded(
+                    flex: 3,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.vertical(
+                          bottom: Radius.circular(20),
+                          top: Radius.circular(20),
+                        ),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 20,
+                          vertical: 10,
+                        ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          children: [
+                            Container(
+                              height: 50,
+                              width: double.maxFinite,
+                              // color: Colors.red,
+                              child: Row(
+                                children: [
+                                  Expanded(
+                                    flex: 1,
+                                    child: GestureDetector(
+                                      onTap: () async {
+                                        capturePng(_captureKey);
+                                      },
+                                      child: Container(
+                                        decoration: BoxDecoration(
+                                          border: Border.all(
+                                            width: 1,
+                                            color: Color(0xff2196F3),
+                                          ),
+                                          borderRadius: BorderRadius.circular(
+                                            10,
+                                          ),
+                                        ),
+                                        child: Center(
+                                          child: KText(
+                                            text: languagesController.tr(
+                                              "SAVE_TO_GALLERY",
+                                            ),
+                                            fontSize: 12,
+                                            color: Color(0xff2196F3),
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  SizedBox(width: 10),
+                                  Expanded(
+                                    flex: 1,
+                                    child: GestureDetector(
+                                      onTap: () async {
+                                        captureImageFromWidgetAsFile(shareKey);
+                                      },
+                                      child: Container(
+                                        decoration: BoxDecoration(
+                                          color: Color(0xff2196F3),
+                                          borderRadius: BorderRadius.circular(
+                                            10,
+                                          ),
+                                        ),
+                                        child: Center(
+                                          child: KText(
+                                            text: languagesController.tr(
+                                              "SHARE",
+                                            ),
+                                            fontSize: 12,
+                                            color: Colors.white,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            GestureDetector(
+                              onTap: () {
+                                Navigator.pop(context);
+                              },
+                              child: Container(
+                                height: 50,
+                                width: double.maxFinite,
+                                decoration: BoxDecoration(
+                                  border: Border.all(
+                                    width: 1,
+                                    color: Colors.grey.shade300,
+                                  ),
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                                child: Center(
+                                  child: KText(
+                                    text: languagesController.tr("CLOSE"),
+                                    fontSize: 14,
+                                    color: Colors.black,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ),

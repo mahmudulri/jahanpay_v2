@@ -23,7 +23,8 @@ import '../widgets/custom_text.dart';
 import 'country_selection.dart';
 
 class RechargeScreen extends StatefulWidget {
-  RechargeScreen({super.key});
+  String? catName;
+  RechargeScreen({super.key, this.catName});
 
   @override
   State<RechargeScreen> createState() => _RechargeScreenState();
@@ -230,14 +231,11 @@ class _RechargeScreenState extends State<RechargeScreen> {
                           ),
                         ),
                         Spacer(),
-                        Obx(
-                          () => KText(
-                            text:
-                                " ${box.read("countryName")} ${languagesController.tr("MOBILE_RECHARGE")}",
-                            fontWeight: FontWeight.bold,
-                            fontSize: screenWidth * 0.040,
-                            color: Colors.white,
-                          ),
+                        KText(
+                          text: " ${box.read("countryName")} ${widget.catName}",
+                          fontWeight: FontWeight.bold,
+                          fontSize: screenWidth * 0.040,
+                          color: Colors.white,
                         ),
                         Spacer(),
                         GestureDetector(

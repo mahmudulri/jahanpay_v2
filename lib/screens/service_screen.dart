@@ -219,15 +219,18 @@ class _ServiceScreenState extends State<ServiceScreen> {
 
                                                 bundleController.initialpage =
                                                     1;
-                                                // print(data["countryId"]);
-                                                // print(data["phoneNumberLength"]);
-                                                // print(data["categories"][index]
-                                                //     ["categoryId"]);
+
                                                 bundleController
                                                     .fetchallbundles();
+                                                print(
+                                                  data["categories"][index]["categoryName"],
+                                                );
 
                                                 mypagecontroller.openSubPage(
-                                                  RechargeScreen(),
+                                                  RechargeScreen(
+                                                    catName:
+                                                        data["categories"][index]["categoryName"],
+                                                  ),
                                                 );
                                               },
                                               child: Card(

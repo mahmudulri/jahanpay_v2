@@ -1,24 +1,16 @@
 import 'dart:io';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:jahanpay/widgets/custom_text.dart';
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:jahanpay/controllers/dashboard_controller.dart';
 import 'package:jahanpay/controllers/sign_in_controller.dart';
 import 'package:jahanpay/global_controller/page_controller.dart';
 import 'package:jahanpay/global_controller/languages_controller.dart';
-import 'package:jahanpay/routes/routes.dart';
-
-import 'package:jahanpay/screens/sign_up_screen.dart';
-import 'package:jahanpay/utils/colors.dart';
 import 'package:jahanpay/widgets/authtextfield.dart';
-import 'package:jahanpay/widgets/social_button.dart';
 import 'package:url_launcher/url_launcher.dart';
-
 import '../widgets/bottomsheet.dart';
 import '../widgets/socialbuttonbox.dart';
 
@@ -110,135 +102,139 @@ class _SignInScreenState extends State<SignInScreen> {
             child: Padding(
               padding: EdgeInsets.only(top: 0, left: 20, right: 20),
               child: Container(
-                child: Column(
-                  children: [
-                    SizedBox(height: 20),
-                    Image.asset("assets/icons/logo.png", height: 230),
-                    SizedBox(height: 45),
+                child: Obx(
+                  () => Column(
+                    children: [
+                      SizedBox(height: 20),
+                      Image.asset("assets/icons/logo.png", height: 230),
+                      SizedBox(height: 45),
 
-                    // GestureDetector(
-                    //   onTap: () {
-                    //     signInController.usernameController.text =
-                    //         "01986072587";
-                    //     signInController.passwordController.text = "00000000";
-                    //   },
-                    //   child: Text("01986"),
-                    // ),
+                      // GestureDetector(
+                      //   onTap: () {
+                      //     signInController.usernameController.text =
+                      //         "01986072587";
+                      //     signInController.passwordController.text = "00000000";
+                      //   },
+                      //   child: Text("01986"),
+                      // ),
 
-                    // GestureDetector(
-                    //   onTap: () {
-                    //     signInController.usernameController.text = "0796321768";
-                    //     signInController.passwordController.text = "00000000";
-                    //   },
-                    //   child: Text("0796321"),
-                    // ),
-                    // KText(
-                    //   text: languagesController.tr("ENTER_YOUR_LOGIN_INFO"),
-                    //   fontSize: 15,
-                    //   color: Color(0xffF4F6F8),
-                    // ),
-                    SizedBox(height: 45),
-                    Authtextfield(
-                      hinttext: languagesController.tr("USERNAME"),
-                      controller: signInController.usernameController,
-                    ),
-                    SizedBox(height: 10),
-                    Authtextfield(
-                      hinttext: languagesController.tr("PASSWORD"),
-                      controller: signInController.passwordController,
-                    ),
-                    SizedBox(height: 10),
-                    Row(
-                      children: [
-                        KText(
-                          text: languagesController.tr("FORGOT_YOUR_PASSWORD"),
-                          color: Colors.white,
-                          fontSize: 12,
-                        ),
-                        SizedBox(width: 8),
-                        KText(
-                          text: languagesController.tr("PASSWORD_RECOVERY"),
-                          color: Colors.white,
-                          fontSize: 12,
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 10),
-                    Obx(
-                      () => SinInbutton(
-                        width: screenWidth,
-                        height: 50,
-                        buttonName: signInController.isLoading.value == false
-                            ? languagesController.tr("LOGIN")
-                            : languagesController.tr("PLEASE_WAIT"),
-                        onpressed: () async {
-                          if (signInController.usernameController.text
-                                  .trim()
-                                  .isEmpty ||
-                              signInController.passwordController.text
-                                  .trim()
-                                  .isEmpty) {
-                            Get.snackbar("Oops!", "Fill the text fields");
-                            return;
-                          }
-
-                          await signInController.signIn();
-                        },
+                      // GestureDetector(
+                      //   onTap: () {
+                      //     signInController.usernameController.text = "0796321768";
+                      //     signInController.passwordController.text = "00000000";
+                      //   },
+                      //   child: Text("0796321"),
+                      // ),
+                      // KText(
+                      //   text: languagesController.tr("ENTER_YOUR_LOGIN_INFO"),
+                      //   fontSize: 15,
+                      //   color: Color(0xffF4F6F8),
+                      // ),
+                      SizedBox(height: 45),
+                      Authtextfield(
+                        hinttext: languagesController.tr("USERNAME"),
+                        controller: signInController.usernameController,
                       ),
-                    ),
-                    SizedBox(height: 10),
-                    Container(
-                      height: 60,
-                      width: screenWidth,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
+                      SizedBox(height: 10),
+                      Authtextfield(
+                        hinttext: languagesController.tr("PASSWORD"),
+                        controller: signInController.passwordController,
+                      ),
+                      SizedBox(height: 10),
+                      Row(
                         children: [
-                          GestureDetector(
-                            onTap: () {
-                              whatsapp();
-                            },
-                            child: Icon(FontAwesomeIcons.whatsapp, size: 40),
-                          ),
-                          SizedBox(width: 50),
-                          GestureDetector(
-                            onTap: () {
-                              showSocialPopup(context);
-                            },
-                            child: Image.asset(
-                              "assets/icons/social-media.png",
-                              height: 40,
+                          KText(
+                            text: languagesController.tr(
+                              "FORGOT_YOUR_PASSWORD",
                             ),
+                            color: Colors.white,
+                            fontSize: 12,
                           ),
-                          SizedBox(width: 50),
-                          GestureDetector(
-                            onTap: () {
-                              _makePhoneCall(phoneNumber);
-                            },
-                            child: Icon(FontAwesomeIcons.phone, size: 28),
+                          SizedBox(width: 8),
+                          KText(
+                            text: languagesController.tr("PASSWORD_RECOVERY"),
+                            color: Colors.white,
+                            fontSize: 12,
                           ),
                         ],
                       ),
-                    ),
-                    SizedBox(height: 10),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        KText(
-                          text: languagesController.tr(
-                            "HAVE_NOT_REGISTERED_YET",
+                      SizedBox(height: 10),
+                      Obx(
+                        () => SinInbutton(
+                          width: screenWidth,
+                          height: 50,
+                          buttonName: signInController.isLoading.value == false
+                              ? languagesController.tr("LOGIN")
+                              : languagesController.tr("PLEASE_WAIT"),
+                          onpressed: () async {
+                            if (signInController.usernameController.text
+                                    .trim()
+                                    .isEmpty ||
+                                signInController.passwordController.text
+                                    .trim()
+                                    .isEmpty) {
+                              Get.snackbar("Oops!", "Fill the text fields");
+                              return;
+                            }
+
+                            await signInController.signIn();
+                          },
+                        ),
+                      ),
+                      SizedBox(height: 10),
+                      Container(
+                        height: 60,
+                        width: screenWidth,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            GestureDetector(
+                              onTap: () {
+                                whatsapp();
+                              },
+                              child: Icon(FontAwesomeIcons.whatsapp, size: 40),
+                            ),
+                            SizedBox(width: 50),
+                            GestureDetector(
+                              onTap: () {
+                                showSocialPopup(context);
+                              },
+                              child: Image.asset(
+                                "assets/icons/social-media.png",
+                                height: 40,
+                              ),
+                            ),
+                            SizedBox(width: 50),
+                            GestureDetector(
+                              onTap: () {
+                                _makePhoneCall(phoneNumber);
+                              },
+                              child: Icon(FontAwesomeIcons.phone, size: 28),
+                            ),
+                          ],
+                        ),
+                      ),
+                      SizedBox(height: 10),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          KText(
+                            text: languagesController.tr(
+                              "HAVE_NOT_REGISTERED_YET",
+                            ),
+                            color: Colors.white,
+                            fontSize: 14,
                           ),
-                          color: Colors.white,
-                          fontSize: 14,
-                        ),
-                        SizedBox(width: 8),
-                        KText(
-                          text: languagesController.tr("REGISTER"),
-                          color: Colors.white,
-                          fontSize: 14,
-                        ),
-                      ],
-                    ),
-                  ],
+                          SizedBox(width: 8),
+                          KText(
+                            text: languagesController.tr("REGISTER"),
+                            color: Colors.white,
+                            fontSize: 14,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
