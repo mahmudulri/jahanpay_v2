@@ -379,5 +379,9 @@
     "COUNTER_PARTY_NAME": "Counterparty Name",
     "EMAIL_IS_REQUIRED": "Email Is Required",
     "ENTER_A_VALID_EMAIL_ADDRESS": "Enter a Valid Email Address",
-    "PLEASE_SELECT_A_CURRENCY": "Please Select a Currency"
+    "PLEASE_SELECT_A_CURRENCY": "Please Select a Currency",
+    "NO_CURRENCY_FOUND": "No currency found",
+    "NO_OFFICE_FOUND": "No office found",
+    "SEARCH_AMOUNT": "Search amount",
+    "SELECT_COUNTER_PARTY": "Select counterparty"
 }

@@ -379,5 +379,9 @@
     "COUNTER_PARTY_NAME": "Karşı Taraf Adı",
     "EMAIL_IS_REQUIRED": "E-posta Gereklidir",
     "ENTER_A_VALID_EMAIL_ADDRESS": "Geçerli Bir E-posta Adresi Girin",
-    "PLEASE_SELECT_A_CURRENCY": "Lütfen Bir Para Birimi Seçin"
+    "PLEASE_SELECT_A_CURRENCY": "Lütfen Bir Para Birimi Seçin",
+    "NO_CURRENCY_FOUND": "Para birimi bulunamadı",
+    "NO_OFFICE_FOUND": "Ofis bulunamadı",
+    "SEARCH_AMOUNT": "Tutar ara",
+    "SELECT_COUNTER_PARTY": "Karşı tarafı seçin"
 }

@@ -379,5 +379,9 @@
     "COUNTER_PARTY_NAME": "نام طرف حساب",
     "EMAIL_IS_REQUIRED": "ایمیل الزامی است",
     "ENTER_A_VALID_EMAIL_ADDRESS": "آدرس ایمیل معتبر وارد کنید",
-    "PLEASE_SELECT_A_CURRENCY": "لطفاً یک ارز انتخاب کنید"
+    "PLEASE_SELECT_A_CURRENCY": "لطفاً یک ارز انتخاب کنید",
+    "NO_CURRENCY_FOUND": "هیچ ارزی یافت نشد",
+    "NO_OFFICE_FOUND": "هیچ دفتری یافت نشد",
+    "SEARCH_AMOUNT": "جستجوی مبلغ",
+    "SELECT_COUNTER_PARTY": "طرف حساب را انتخاب کنید"
 }

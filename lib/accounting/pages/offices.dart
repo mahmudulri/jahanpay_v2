@@ -40,14 +40,11 @@ class _OfficesState extends State<Offices> {
   );
 
   Future<void> refresh() async {
-    if (officeListController.finalList.length >=
-        (officeListController
-                .allofficelist
-                .value
-                .data!
-                .pagination!
-                .totalItems ??
-            0)) {
+    final int totalItems =
+        officeListController.allofficelist.value.data?.pagination?.totalItems ??
+        0;
+
+    if (officeListController.finalList.length >= totalItems) {
       print(
         "End..........................................End.....................",
       );
@@ -71,6 +68,7 @@ class _OfficesState extends State<Offices> {
     officeListController.initialpage = 1;
     officeListController.finalList.clear();
     officeListController.fetchofficelist();
+    statisticController.fetchstatistic();
   }
 
   final box = GetStorage();
@@ -133,12 +131,13 @@ class _OfficesState extends State<Offices> {
               () => dashboardController.isLoading.value == false
                   ? Text(
                       dashboardController
-                          .alldashboardData
-                          .value
-                          .data!
-                          .userInfo!
-                          .resellerName
-                          .toString(),
+                              .alldashboardData
+                              .value
+                              .data
+                              ?.userInfo
+                              ?.resellerName
+                              ?.toString() ??
+                          '',
                       style: TextStyle(
                         color: Colors.black,
 
@@ -314,11 +313,12 @@ class _OfficesState extends State<Offices> {
                   children: [
                     Obx(() {
                       if (statisticController.isLoading.value) {
-                        return Container(
+                        return SizedBox(
                           height: 285,
                           width: screenWidth,
-
-                          child: Center(child: CircularProgressIndicator()),
+                          child: const Center(
+                            child: CircularProgressIndicator(),
+                          ),
                         );
                       }
 
@@ -326,39 +326,51 @@ class _OfficesState extends State<Offices> {
                       final selectedData =
                           statisticController.selectedCurrencyData;
 
-                      if (currencies.isEmpty || selectedData == null) {
-                        return Container(
-                          height: 285,
-                          width: screenWidth,
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            // borderRadius: BorderRadius.circular(16),
-                          ),
-                          child: Center(
-                            child: Text(
-                              languagesController.tr("NO_BALANCE_FOUND"),
-                              style: TextStyle(
-                                color: Colors.grey.shade600,
-                                fontSize: 14,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                          ),
-                        );
-                      }
-
+                      // New users may not have statistics/currencies yet.
+                      // Keep the complete summary card visible with zero values.
                       final double netBalance =
-                          double.tryParse(selectedData.netBalance ?? "0") ?? 0;
+                          double.tryParse(
+                            selectedData?.netBalance?.toString() ?? '0',
+                          ) ??
+                          0;
 
                       final double totalPayable =
-                          double.tryParse(selectedData.totalPayable ?? "0") ??
+                          double.tryParse(
+                            selectedData?.totalPayable?.toString() ?? '0',
+                          ) ??
                           0;
 
                       final double totalReceivable =
                           double.tryParse(
-                            selectedData.totalReceivable ?? "0",
+                            selectedData?.totalReceivable?.toString() ?? '0',
                           ) ??
                           0;
+
+                      final int accountsCount =
+                          int.tryParse(
+                            selectedData?.accountsCount?.toString() ?? '0',
+                          ) ??
+                          0;
+
+                      final int counterpartiesCount =
+                          int.tryParse(
+                            selectedData?.counterpartiesCount?.toString() ??
+                                '0',
+                          ) ??
+                          0;
+
+                      final String selectedCurrencyCode =
+                          selectedData?.currencyCode?.toString().trim() ?? '';
+
+                      final String firstCurrencyCode = currencies.isNotEmpty
+                          ? (currencies.first.currencyCode?.toString().trim() ??
+                                '')
+                          : '';
+
+                      final String currencyCode =
+                          selectedCurrencyCode.isNotEmpty
+                          ? selectedCurrencyCode
+                          : firstCurrencyCode;
 
                       final bool isReceivable = netBalance >= 0;
 
@@ -384,7 +396,6 @@ class _OfficesState extends State<Offices> {
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              // Main balance
                               Padding(
                                 padding: const EdgeInsets.symmetric(
                                   horizontal: 12,
@@ -395,12 +406,13 @@ class _OfficesState extends State<Offices> {
                                   children: [
                                     Flexible(
                                       child: Text(
-                                        "${selectedData.currencyCode ?? "--"} "
-                                        "${_formatAmount(netBalance.abs())}",
+                                        currencyCode.isEmpty
+                                            ? _formatAmount(netBalance.abs())
+                                            : '$currencyCode ${_formatAmount(netBalance.abs())}',
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(
-                                          color: const Color(0xFF414C5B),
+                                        style: const TextStyle(
+                                          color: Color(0xFF414C5B),
                                           fontSize: 28,
                                           fontWeight: FontWeight.w700,
                                         ),
@@ -412,13 +424,13 @@ class _OfficesState extends State<Offices> {
                                       child: Text(
                                         isReceivable
                                             ? languagesController.tr(
-                                                "TOTAL_I_PAID",
+                                                'TOTAL_I_PAID',
                                               )
                                             : languagesController.tr(
-                                                "TOTAL_I_RECEIVED",
+                                                'TOTAL_I_RECEIVED',
                                               ),
-                                        style: TextStyle(
-                                          color: const Color(0xFF455160),
+                                        style: const TextStyle(
+                                          color: Color(0xFF455160),
                                           fontSize: 16,
                                           fontWeight: FontWeight.w400,
                                         ),
@@ -430,8 +442,8 @@ class _OfficesState extends State<Offices> {
 
                               const SizedBox(height: 8),
                               Text(
-                                "${selectedData.accountsCount ?? 0} ${languagesController.tr("ACCOUNTS")}  •  "
-                                "${selectedData.counterpartiesCount ?? 0} ${languagesController.tr("COUNTER_PARTIES")}",
+                                '$accountsCount ${languagesController.tr('ACCOUNTS')}  •  '
+                                '$counterpartiesCount ${languagesController.tr('COUNTER_PARTIES')}',
                                 style: TextStyle(
                                   color: Colors.grey.shade600,
                                   fontSize: 12,
@@ -441,10 +453,9 @@ class _OfficesState extends State<Offices> {
 
                               const SizedBox(height: 15),
 
-                              // Payable and Receivable
                               Container(
-                                decoration: BoxDecoration(
-                                  color: const Color(0xFFF8FAFD),
+                                decoration: const BoxDecoration(
+                                  color: Color(0xFFF8FAFD),
                                 ),
                                 child: Row(
                                   children: [
@@ -458,13 +469,12 @@ class _OfficesState extends State<Offices> {
                                           color: Color(0xFFFFC107),
                                         ),
                                         child: Text(
-                                          // "${selectedData.currencyCode ?? "--"} "
-                                          "${_formatAmount(totalPayable)} ${languagesController.tr("RECEIVED")}",
+                                          '${_formatAmount(totalPayable)} ${languagesController.tr('RECEIVED')}',
                                           textAlign: TextAlign.center,
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,
-                                          style: TextStyle(
-                                            color: const Color(0xFF344054),
+                                          style: const TextStyle(
+                                            color: Color(0xFF344054),
                                             fontSize: 15,
                                             fontWeight: FontWeight.w500,
                                           ),
@@ -479,13 +489,12 @@ class _OfficesState extends State<Offices> {
                                           vertical: 12,
                                         ),
                                         child: Text(
-                                          // "${selectedData.currencyCode ?? "--"} "
-                                          "${_formatAmount(totalReceivable)} ${languagesController.tr("PAID")}",
+                                          '${_formatAmount(totalReceivable)} ${languagesController.tr('PAID')}',
                                           textAlign: TextAlign.center,
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,
-                                          style: TextStyle(
-                                            color: const Color(0xFF455160),
+                                          style: const TextStyle(
+                                            color: Color(0xFF455160),
                                             fontSize: 15,
                                             fontWeight: FontWeight.w500,
                                           ),
@@ -498,7 +507,6 @@ class _OfficesState extends State<Offices> {
 
                               const SizedBox(height: 10),
 
-                              // Currency list নিচে রাখা হয়েছে
                               SizedBox(
                                 height: 40,
                                 child: LayoutBuilder(
@@ -591,7 +599,7 @@ class _OfficesState extends State<Offices> {
                                                     ),
                                                     child: Text(
                                                       currency.currencyCode ??
-                                                          "--",
+                                                          '--',
                                                       style: TextStyle(
                                                         color: isSelected
                                                             ? Colors.white
@@ -608,7 +616,6 @@ class _OfficesState extends State<Offices> {
                                               );
                                             }),
 
-                                            // Plus button
                                             InkWell(
                                               borderRadius:
                                                   BorderRadius.circular(10),
@@ -620,13 +627,14 @@ class _OfficesState extends State<Offices> {
                                                 height: 40,
                                                 alignment: Alignment.center,
                                                 decoration: BoxDecoration(
-                                                  gradient: LinearGradient(
-                                                    colors: [
-                                                      Color(0xFFFFB36B),
-                                                      Color(0xFFE74CD8),
-                                                      Color(0xFF7C5CFF),
-                                                    ],
-                                                  ),
+                                                  gradient:
+                                                      const LinearGradient(
+                                                        colors: [
+                                                          Color(0xFFFFB36B),
+                                                          Color(0xFFE74CD8),
+                                                          Color(0xFF7C5CFF),
+                                                        ],
+                                                      ),
                                                   borderRadius:
                                                       BorderRadius.circular(10),
                                                   border: Border.all(
@@ -652,17 +660,9 @@ class _OfficesState extends State<Offices> {
 
                               const SizedBox(height: 10),
 
-                              // Bottom buttons
                               Container(
                                 padding: const EdgeInsets.all(3),
                                 decoration: const BoxDecoration(
-                                  // gradient: LinearGradient(
-                                  //   colors: [
-                                  //     Color(0xFFFFB36B),
-                                  //     Color(0xFFE74CD8),
-                                  //     Color(0xFF7C5CFF),
-                                  //   ],
-                                  // ),
                                   borderRadius: BorderRadius.only(
                                     bottomLeft: Radius.circular(16),
                                     bottomRight: Radius.circular(16),
@@ -673,7 +673,7 @@ class _OfficesState extends State<Offices> {
                                     Expanded(
                                       child: Container(
                                         decoration: BoxDecoration(
-                                          gradient: LinearGradient(
+                                          gradient: const LinearGradient(
                                             colors: [
                                               Color(0xFFFFB36B),
                                               Color(0xFFE74CD8),
@@ -687,7 +687,7 @@ class _OfficesState extends State<Offices> {
                                         child: _buildStatisticAction(
                                           icon: Icons.add_rounded,
                                           title: languagesController.tr(
-                                            "OFFICES",
+                                            'OFFICES',
                                           ),
                                           onTap: () {
                                             Get.to(() => CreateOfficeScreen());
@@ -695,13 +695,11 @@ class _OfficesState extends State<Offices> {
                                         ),
                                       ),
                                     ),
-
                                     const SizedBox(width: 6),
-
                                     Expanded(
                                       child: Container(
                                         decoration: BoxDecoration(
-                                          gradient: LinearGradient(
+                                          gradient: const LinearGradient(
                                             colors: [
                                               Color(0xFFFFB36B),
                                               Color(0xFFE74CD8),
@@ -715,7 +713,7 @@ class _OfficesState extends State<Offices> {
                                         child: _buildStatisticAction(
                                           icon: Icons.receipt_long_outlined,
                                           title: languagesController.tr(
-                                            "COUNTER_PARTY",
+                                            'COUNTER_PARTY',
                                           ),
                                           onTap: () {
                                             Get.to(
@@ -725,13 +723,11 @@ class _OfficesState extends State<Offices> {
                                         ),
                                       ),
                                     ),
-
                                     const SizedBox(width: 6),
-
                                     Expanded(
                                       child: Container(
                                         decoration: BoxDecoration(
-                                          gradient: LinearGradient(
+                                          gradient: const LinearGradient(
                                             colors: [
                                               Color(0xFFFFB36B),
                                               Color(0xFFE74CD8),
@@ -745,7 +741,7 @@ class _OfficesState extends State<Offices> {
                                         child: _buildStatisticAction(
                                           icon: Icons.bar_chart_rounded,
                                           title: languagesController.tr(
-                                            "CURRENCY",
+                                            'CURRENCY',
                                           ),
                                           onTap: () {
                                             Get.to(() => CurrencyScreen());

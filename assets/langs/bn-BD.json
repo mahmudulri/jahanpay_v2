@@ -379,5 +379,9 @@
     "COUNTER_PARTY_NAME": "কাউন্টার পার্টির নাম",
     "EMAIL_IS_REQUIRED": "ইমেইল আবশ্যক",
     "ENTER_A_VALID_EMAIL_ADDRESS": "সঠিক ইমেইল ঠিকানা লিখুন",
-    "PLEASE_SELECT_A_CURRENCY": "অনুগ্রহ করে একটি কারেন্সি নির্বাচন করুন"
+    "PLEASE_SELECT_A_CURRENCY": "অনুগ্রহ করে একটি কারেন্সি নির্বাচন করুন",
+    "NO_CURRENCY_FOUND": "কোনো মুদ্রা পাওয়া যায়নি",
+    "NO_OFFICE_FOUND": "কোনো অফিস পাওয়া যায়নি",
+    "SEARCH_AMOUNT": "পরিমাণ অনুসন্ধান করুন",
+    "SELECT_COUNTER_PARTY": "কাউন্টার পার্টি নির্বাচন করুন"
 }

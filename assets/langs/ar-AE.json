@@ -378,5 +378,9 @@
     "COUNTER_PARTY_NAME": "اسم الطرف المقابل",
     "EMAIL_IS_REQUIRED": "البريد الإلكتروني مطلوب",
     "ENTER_A_VALID_EMAIL_ADDRESS": "أدخل عنوان بريد إلكتروني صالحًا",
-    "PLEASE_SELECT_A_CURRENCY": "يرجى اختيار عملة"
+    "PLEASE_SELECT_A_CURRENCY": "يرجى اختيار عملة",
+    "NO_CURRENCY_FOUND": "لم يتم العثور على عملة",
+    "NO_OFFICE_FOUND": "لم يتم العثور على مكتب",
+    "SEARCH_AMOUNT": "البحث بالمبلغ",
+    "SELECT_COUNTER_PARTY": "اختر الطرف المقابل"
 }

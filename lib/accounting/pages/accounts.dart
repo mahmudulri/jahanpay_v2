@@ -26,11 +26,6 @@ class _AccountsPageState extends State<AccountsPage> {
       ? Get.find<AllAccountListController>()
       : Get.put(AllAccountListController());
 
-  final CounterPartyController counterPartyController =
-      Get.isRegistered<CounterPartyController>()
-      ? Get.find<CounterPartyController>()
-      : Get.put(CounterPartyController());
-
   final OfficeListController officeListController =
       Get.isRegistered<OfficeListController>()
       ? Get.find<OfficeListController>()
@@ -45,14 +40,6 @@ class _AccountsPageState extends State<AccountsPage> {
   void initState() {
     super.initState();
     accountListController.fetchaccount();
-    counterPartyController.initialpage = 1;
-    counterPartyController.finalList.clear();
-    counterPartyController.fetchcounterpary();
-
-    officeListController.initialpage = 1;
-    officeListController.finalList.clear();
-    officeListController.fetchofficelist();
-    currencyController.fetchCurrencyList();
   }
 
   @override
@@ -122,28 +109,13 @@ class _AccountsPageState extends State<AccountsPage> {
           ),
 
           child: Obx(() {
-            if (accountListController.isLoading.value) {
-              return const Center(child: CircularProgressIndicator());
-            }
+            final bool isLoading = accountListController.isLoading.value;
 
             final List<Account> accounts =
                 accountListController.accountlist.value.data?.accounts ?? [];
 
-            if (accounts.isEmpty) {
-              return Center(
-                child: Text(
-                  languagesController.tr("NO_ACCOUNTS_FOUND"),
-                  style: TextStyle(
-                    color: Colors.black54,
-                    fontSize: 15,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              );
-            }
-
             return Padding(
-              padding: EdgeInsets.symmetric(horizontal: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 8),
               child: Column(
                 children: [
                   Container(
@@ -203,154 +175,220 @@ class _AccountsPageState extends State<AccountsPage> {
                   SizedBox(height: 8),
 
                   Expanded(
-                    child: ListView.builder(
-                      physics: const AlwaysScrollableScrollPhysics(),
-
-                      itemCount: accounts.length,
-
-                      itemBuilder: (context, index) {
-                        final Account account = accounts[index];
-
-                        return InkWell(
-                          onTap: () {
-                            Get.to(
-                              () => AccountDetailsScreen(
-                                accountID: account.id.toString(),
-                              ),
-                            );
-                          },
-                          borderRadius: BorderRadius.circular(12),
-                          child: Container(
-                            margin: const EdgeInsets.only(bottom: 7),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 12,
-                              vertical: 10,
-                            ),
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(12),
-                              border: Border.all(
-                                color: Colors.grey.shade200,
-                                width: 1,
-                              ),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black.withOpacity(0.04),
-                                  blurRadius: 8,
-                                  offset: const Offset(0, 3),
-                                ),
-                              ],
-                            ),
-                            child: Row(
+                    child: isLoading
+                        ? const Center(child: CircularProgressIndicator())
+                        : accounts.isEmpty
+                        ? RefreshIndicator(
+                            onRefresh: () async {
+                              await accountListController.fetchaccount();
+                            },
+                            child: ListView(
+                              physics: const AlwaysScrollableScrollPhysics(),
                               children: [
-                                Container(
-                                  width: 44,
-                                  height: 44,
-                                  alignment: Alignment.center,
-                                  decoration: BoxDecoration(
-                                    color: const Color(0xFFEAF4FF),
-                                    borderRadius: BorderRadius.circular(11),
-                                  ),
-                                  child: Text(
-                                    account.currencyCode ?? "--",
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                      color: const Color(0xFF075EAC),
-                                      fontSize: 11,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                ),
-
-                                const SizedBox(width: 11),
-
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Text(
-                                        account.name ?? "---",
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(
-                                          color: Colors.black87,
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                      ),
-
-                                      const SizedBox(height: 5),
-
-                                      Row(
-                                        children: [
-                                          Icon(
-                                            Icons.currency_exchange_rounded,
-                                            size: 14,
-                                            color: Colors.grey.shade500,
-                                          ),
-
-                                          const SizedBox(width: 4),
-
-                                          Text(
-                                            account.currencyCode ?? "---",
-                                            style: TextStyle(
-                                              color: Colors.grey.shade600,
-                                              fontSize: 11,
-                                              fontWeight: FontWeight.w500,
+                                SizedBox(
+                                  height: screenHeight * 0.42,
+                                  child: Center(
+                                    child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Container(
+                                          height: 72,
+                                          width: 72,
+                                          decoration: BoxDecoration(
+                                            color: Colors.white,
+                                            borderRadius: BorderRadius.circular(
+                                              18,
+                                            ),
+                                            border: Border.all(
+                                              color: Colors.grey.shade200,
                                             ),
                                           ),
-                                        ],
-                                      ),
-                                    ],
-                                  ),
-                                ),
-
-                                const SizedBox(width: 10),
-
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.end,
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    // Text(
-                                    //   languagesController.tr("BALANCE"),
-                                    //   style: TextStyle(
-                                    //     color: Colors.grey.shade500,
-                                    //     fontSize: 10,
-                                    //     fontWeight: FontWeight.w400,
-                                    //   ),
-                                    // ),
-
-                                    // const SizedBox(height: 5),
-                                    Text(
-                                      "${account.currency?.symbol ?? account.currencyCode ?? ""} "
-                                      "${_formatAmount(account.currentBalance)}",
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: TextStyle(
-                                        color: const Color(0xFF075EAC),
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w700,
-                                      ),
+                                          child: Icon(
+                                            Icons
+                                                .account_balance_wallet_outlined,
+                                            size: 34,
+                                            color: Colors.grey.shade400,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 14),
+                                        Text(
+                                          languagesController.tr(
+                                            "NO_ACCOUNTS_FOUND",
+                                          ),
+                                          textAlign: TextAlign.center,
+                                          style: TextStyle(
+                                            color: Colors.grey.shade600,
+                                            fontSize: 15,
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                        ),
+                                      ],
                                     ),
-                                  ],
-                                ),
-
-                                const SizedBox(width: 4),
-
-                                Icon(
-                                  Icons.chevron_right_rounded,
-                                  size: 21,
-                                  color: Colors.grey.shade400,
+                                  ),
                                 ),
                               ],
                             ),
+                          )
+                        : RefreshIndicator(
+                            onRefresh: () async {
+                              await accountListController.fetchaccount();
+                            },
+                            child: ListView.builder(
+                              physics: const AlwaysScrollableScrollPhysics(),
+
+                              itemCount: accounts.length,
+
+                              itemBuilder: (context, index) {
+                                final Account account = accounts[index];
+
+                                return InkWell(
+                                  onTap: () {
+                                    Get.to(
+                                      () => AccountDetailsScreen(
+                                        accountID: account.id.toString(),
+                                      ),
+                                    );
+                                  },
+                                  borderRadius: BorderRadius.circular(12),
+                                  child: Container(
+                                    margin: const EdgeInsets.only(bottom: 7),
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 12,
+                                      vertical: 10,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: Colors.white,
+                                      borderRadius: BorderRadius.circular(12),
+                                      border: Border.all(
+                                        color: Colors.grey.shade200,
+                                        width: 1,
+                                      ),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: Colors.black.withOpacity(0.04),
+                                          blurRadius: 8,
+                                          offset: const Offset(0, 3),
+                                        ),
+                                      ],
+                                    ),
+                                    child: Row(
+                                      children: [
+                                        Container(
+                                          width: 44,
+                                          height: 44,
+                                          alignment: Alignment.center,
+                                          decoration: BoxDecoration(
+                                            color: const Color(0xFFEAF4FF),
+                                            borderRadius: BorderRadius.circular(
+                                              11,
+                                            ),
+                                          ),
+                                          child: Text(
+                                            account.currencyCode ?? "--",
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: TextStyle(
+                                              color: const Color(0xFF075EAC),
+                                              fontSize: 11,
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                          ),
+                                        ),
+
+                                        const SizedBox(width: 11),
+
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: [
+                                              Text(
+                                                account.name ?? "---",
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis,
+                                                style: TextStyle(
+                                                  color: Colors.black87,
+                                                  fontSize: 14,
+                                                  fontWeight: FontWeight.w600,
+                                                ),
+                                              ),
+
+                                              const SizedBox(height: 5),
+
+                                              Row(
+                                                children: [
+                                                  Icon(
+                                                    Icons
+                                                        .currency_exchange_rounded,
+                                                    size: 14,
+                                                    color: Colors.grey.shade500,
+                                                  ),
+
+                                                  const SizedBox(width: 4),
+
+                                                  Text(
+                                                    account.currencyCode ??
+                                                        "---",
+                                                    style: TextStyle(
+                                                      color:
+                                                          Colors.grey.shade600,
+                                                      fontSize: 11,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+
+                                        const SizedBox(width: 10),
+
+                                        Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.end,
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            // Text(
+                                            //   languagesController.tr("BALANCE"),
+                                            //   style: TextStyle(
+                                            //     color: Colors.grey.shade500,
+                                            //     fontSize: 10,
+                                            //     fontWeight: FontWeight.w400,
+                                            //   ),
+                                            // ),
+
+                                            // const SizedBox(height: 5),
+                                            Text(
+                                              "${account.currency?.symbol ?? account.currencyCode ?? ""} "
+                                              "${_formatAmount(account.currentBalance)}",
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: TextStyle(
+                                                color: const Color(0xFF075EAC),
+                                                fontSize: 14,
+                                                fontWeight: FontWeight.w700,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+
+                                        const SizedBox(width: 4),
+
+                                        Icon(
+                                          Icons.chevron_right_rounded,
+                                          size: 21,
+                                          color: Colors.grey.shade400,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
                           ),
-                        );
-                      },
-                    ),
                   ),
                   SizedBox(height: 5),
                   GestureDetector(

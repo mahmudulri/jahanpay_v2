@@ -379,5 +379,9 @@
     "COUNTER_PARTY_NAME": "د مقابل لوري نوم",
     "EMAIL_IS_REQUIRED": "برېښنالیک اړین دی",
     "ENTER_A_VALID_EMAIL_ADDRESS": "معتبره برېښنالیک پته دننه کړئ",
-    "PLEASE_SELECT_A_CURRENCY": "مهرباني وکړئ اسعار وټاکئ"
+    "PLEASE_SELECT_A_CURRENCY": "مهرباني وکړئ اسعار وټاکئ",
+    "NO_CURRENCY_FOUND": "هیڅ اسعار ونه موندل شول",
+    "NO_OFFICE_FOUND": "هیڅ دفتر ونه موندل شو",
+    "SEARCH_AMOUNT": "مبلغ ولټوئ",
+    "SELECT_COUNTER_PARTY": "حساب لوری وټاکئ"
 }
