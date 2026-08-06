@@ -350,7 +350,6 @@
     "ENTER_OPENING_BALANCE": "Enter Opening Balance",
     "CREATE_OFFICE_NOW": "Create Office Now",
     "ADD_NEW_OFFICE": "Add New Office",
-    "YOU_OWE": "You Owe",
     "OWES_YOU": "Owes You",
     "BALANCE_SETTLED": "Balance Settled",
     "TOTAL_RECEIVED": "Total Received",
@@ -383,5 +382,13 @@
     "NO_CURRENCY_FOUND": "No currency found",
     "NO_OFFICE_FOUND": "No office found",
     "SEARCH_AMOUNT": "Search amount",
-    "SELECT_COUNTER_PARTY": "Select counterparty"
+    "SELECT_COUNTER_PARTY": "Select counterparty",
+    "OFFICE_DETAILS": "Office Details",
+    "TOTAL_BALANCE": "Total Balance",
+    "YOU_OWE": "You Owe",
+    "YOU_ARE_OWED": "You are owed",
+    "PLEASE_FILL_ALL_FIELDS": "Please fill in all fields",
+    "CURRENCY_ADDED_SUCCESSFULLY": "Currency added successfully",
+    "UNABLE_TO_ADD_CURRENCY": "Unable to add currency",
+    "DESCRIPTION": "Description"
 }

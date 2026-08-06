@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:jahanpay/accounting/create_counterpary_screen.dart';
+import 'package:jahanpay/helpers/language_changer.dart';
 import '../../global_controller/languages_controller.dart';
+import '../../utils/colors.dart';
 import '../controllers/accounting_currency_controller.dart';
 import '../controllers/counter_party_controller.dart';
 import '../controllers/delete_counterparty_controller.dart';
@@ -56,16 +58,16 @@ class _CounterPartyState extends State<CounterParty> {
   Color getTypeColor(String type) {
     switch (type.trim().toLowerCase()) {
       case 'customer':
-        return const Color(0xFF2584F4);
+        return AppColors.primaryColor;
 
       case 'supplier':
-        return const Color(0xFFF29339);
+        return AppColors.primarycolor2;
 
       case 'both':
-        return const Color(0xFF7A5AF8);
+        return AppColors.primarycolor2;
 
       default:
-        return const Color(0xFF60758A);
+        return AppColors.primaryColor;
     }
   }
 
@@ -101,7 +103,7 @@ class _CounterPartyState extends State<CounterParty> {
   void openActionDialog(BuildContext context, dynamic data) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: Colors.transparent,
+      backgroundColor: AppColors.secondaryColor,
       isScrollControlled: true,
       builder: (bottomSheetContext) {
         return SafeArea(
@@ -109,7 +111,7 @@ class _CounterPartyState extends State<CounterParty> {
             margin: const EdgeInsets.all(12),
             padding: const EdgeInsets.fromLTRB(16, 10, 16, 16),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: AppColors.listbuilderboxColor,
               borderRadius: BorderRadius.circular(22),
               boxShadow: [
                 BoxShadow(
@@ -134,7 +136,7 @@ class _CounterPartyState extends State<CounterParty> {
                 Container(
                   padding: const EdgeInsets.all(13),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF6F8FA),
+                    color: AppColors.secondaryColor,
                     borderRadius: BorderRadius.circular(15),
                   ),
                   child: Row(
@@ -143,9 +145,7 @@ class _CounterPartyState extends State<CounterParty> {
                         height: 42,
                         width: 42,
                         decoration: BoxDecoration(
-                          color: const Color(
-                            0xFF2584F4,
-                          ).withValues(alpha: 0.10),
+                          color: AppColors.primaryColor.withValues(alpha: 0.10),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: const Icon(
@@ -206,7 +206,7 @@ class _CounterPartyState extends State<CounterParty> {
                       vertical: 13,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF7F9FC),
+                      color: AppColors.secondaryColor,
                       borderRadius: BorderRadius.circular(14),
                     ),
                     child: Row(
@@ -299,9 +299,12 @@ class _CounterPartyState extends State<CounterParty> {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.listbuilderboxColor,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE7ECF2), width: 1),
+        border: Border.all(
+          color: AppColors.primarycolor2.withValues(alpha: 0.30),
+          width: 1,
+        ),
         boxShadow: [
           BoxShadow(
             color: const Color(0xFF40566B).withValues(alpha: 0.06),
@@ -424,7 +427,7 @@ class _CounterPartyState extends State<CounterParty> {
                         width: 34,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
-                          color: const Color(0xFFF4F6F8),
+                          color: AppColors.secondaryColor,
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: const Icon(
@@ -491,7 +494,7 @@ class _CounterPartyState extends State<CounterParty> {
     final double screenWidth = MediaQuery.of(context).size.width;
 
     return Scaffold(
-      backgroundColor: Colors.transparent,
+      backgroundColor: AppColors.secondaryColor,
       appBar: AppBar(
         automaticallyImplyLeading: false,
         title: Row(
@@ -511,17 +514,13 @@ class _CounterPartyState extends State<CounterParty> {
             ),
             const Spacer(),
 
-            CircleAvatar(
-              radius: 20,
-              backgroundColor: Colors.grey.shade100,
-              child: Image.asset("assets/icons/gridmenu.png", height: 25),
-            ),
+            const LanguageSelectorButton(size: 42, iconSize: 25),
           ],
         ),
         scrolledUnderElevation: 0,
-        surfaceTintColor: Colors.white,
+        surfaceTintColor: AppColors.listbuilderboxColor,
         elevation: 0,
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.listbuilderboxColor,
         centerTitle: true,
       ),
       body: Container(
@@ -531,7 +530,7 @@ class _CounterPartyState extends State<CounterParty> {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFFFFFFFF), Color(0xFFC5E3FF)],
+            colors: [AppColors.secondaryColor, AppColors.primarycolor2],
           ),
         ),
         child: SafeArea(
@@ -548,7 +547,7 @@ class _CounterPartyState extends State<CounterParty> {
                       Expanded(
                         child: Container(
                           decoration: BoxDecoration(
-                            color: Colors.grey.shade200,
+                            color: AppColors.secondaryColor,
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: Padding(
@@ -586,7 +585,7 @@ class _CounterPartyState extends State<CounterParty> {
                         width: 50,
                         padding: const EdgeInsets.all(11),
                         decoration: BoxDecoration(
-                          color: Colors.grey.shade200,
+                          color: AppColors.secondaryColor,
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Image.asset("assets/icons/filter.png"),
@@ -598,7 +597,11 @@ class _CounterPartyState extends State<CounterParty> {
                 Expanded(
                   child: Obx(() {
                     if (counterPartyController.isLoading.value) {
-                      return const Center(child: CircularProgressIndicator());
+                      return const Center(
+                        child: CircularProgressIndicator(
+                          color: AppColors.primaryColor,
+                        ),
+                      );
                     }
 
                     if (counterPartyController.finalList.isEmpty) {
@@ -628,18 +631,27 @@ class _CounterPartyState extends State<CounterParty> {
                   child: Container(
                     height: 55,
                     width: screenWidth,
-                    decoration: const BoxDecoration(
-                      image: DecorationImage(
-                        image: AssetImage("assets/svg/abutton.webp"),
-                        fit: BoxFit.fill,
+                    decoration: BoxDecoration(
+                      color: AppColors.primaryColor,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: AppColors.primarycolor2,
+                        width: 1.3,
                       ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppColors.primaryColor.withValues(alpha: 0.28),
+                          blurRadius: 12,
+                          offset: const Offset(0, 5),
+                        ),
+                      ],
                     ),
                     child: Center(
                       child: Text(
                         languagesController.tr("ADD_COUNTER_PARTY"),
                         style: TextStyle(
                           color: Colors.white,
-                          fontWeight: FontWeight.w600,
+                          fontWeight: FontWeight.w700,
                           fontSize: 17,
                         ),
                       ),

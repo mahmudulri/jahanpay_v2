@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:jahanpay/global_controller/languages_controller.dart';
+import 'package:jahanpay/helpers/language_changer.dart';
+import 'package:jahanpay/utils/colors.dart';
 import '../../controllers/dashboard_controller.dart';
 import '../controllers/delete_office_controller.dart';
 import '../controllers/office_list_controller.dart';
@@ -78,7 +80,7 @@ class _OfficesState extends State<Offices> {
     var screenHeight = MediaQuery.of(context).size.height;
     var screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
-      backgroundColor: Colors.transparent,
+      backgroundColor: AppColors.secondaryColor,
       // floatingActionButton: FloatingActionButton(
       //   onPressed: () {
       //     setState(() {
@@ -86,7 +88,7 @@ class _OfficesState extends State<Offices> {
       //     });
       //   },
       //   elevation: 8,
-      //   backgroundColor: Colors.transparent,
+      //   backgroundColor: AppColors.secondaryColor,
       //   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       //   child: AnimatedSwitcher(
       //     duration: const Duration(milliseconds: 200),
@@ -101,7 +103,7 @@ class _OfficesState extends State<Offices> {
       //             ),
       //             child: const Icon(
       //               Icons.close_rounded,
-      //               color: Colors.white,
+      //               color: AppColors.listbuilderboxColor,
       //               size: 30,
       //             ),
       //           )
@@ -165,126 +167,7 @@ class _OfficesState extends State<Offices> {
               child: Image.asset("assets/icons/bell.png", height: 25),
             ),
             SizedBox(width: 5),
-            GestureDetector(
-              onTap: () {
-                showDialog(
-                  context: context,
-                  builder: (context) {
-                    return AlertDialog(
-                      title: Text(languagesController.tr("LANGUAGES")),
-                      content: Container(
-                        height: 350,
-                        width: screenWidth,
-                        child: ListView.builder(
-                          shrinkWrap: true,
-                          itemCount: languagesController.alllanguagedata.length,
-                          itemBuilder: (context, index) {
-                            final data =
-                                languagesController.alllanguagedata[index];
-                            return GestureDetector(
-                              onTap: () {
-                                final languageName = data["name"].toString();
-
-                                final matched = languagesController
-                                    .alllanguagedata
-                                    .firstWhere(
-                                      (lang) => lang["name"] == languageName,
-                                      orElse: () => {
-                                        "isoCode": "en",
-                                        "direction": "ltr",
-                                      },
-                                    );
-
-                                final languageISO = matched["isoCode"]!;
-                                final languageDirection = matched["direction"]!;
-
-                                // Store selected language & direction
-                                languagesController.changeLanguage(
-                                  languageName,
-                                );
-                                box.write("language", languageName);
-                                box.write("direction", languageDirection);
-
-                                // Set locale based on ISO
-                                Locale locale;
-                                switch (languageISO) {
-                                  case "fa":
-                                    locale = Locale("fa", "IR");
-                                    break;
-                                  case "ar":
-                                    locale = Locale("ar", "AE");
-                                    break;
-                                  case "ps":
-                                    locale = Locale("ps", "AF");
-                                    break;
-                                  case "tr":
-                                    locale = Locale("tr", "TR");
-                                    break;
-                                  case "bn":
-                                    locale = Locale("bn", "BD");
-                                    break;
-                                  case "en":
-                                  default:
-                                    locale = Locale("en", "US");
-                                }
-
-                                // Set app locale
-                                setState(() {
-                                  EasyLocalization.of(
-                                    context,
-                                  )!.setLocale(locale);
-                                });
-
-                                // Pop dialog
-                                Navigator.pop(context);
-
-                                print(
-                                  "🌐 Language changed to $languageName ($languageISO), Direction: $languageDirection",
-                                );
-                              },
-                              child: Container(
-                                margin: EdgeInsets.only(bottom: 5),
-                                height: 45,
-                                width: screenWidth,
-                                decoration: BoxDecoration(
-                                  border: Border.all(
-                                    width: 1,
-                                    color: Colors.grey.shade300,
-                                  ),
-                                  borderRadius: BorderRadius.circular(8),
-                                ),
-                                child: Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 10,
-                                  ),
-                                  child: Row(
-                                    children: [
-                                      Center(
-                                        child: Text(
-                                          languagesController
-                                              .alllanguagedata[index]["fullname"]
-                                              .toString(),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            );
-                          },
-                        ),
-                      ),
-                    );
-                  },
-                );
-              },
-              child: CircleAvatar(
-                radius: 20,
-                backgroundColor: Colors.grey.shade100,
-
-                child: Image.asset("assets/icons/gridmenu.png", height: 25),
-              ),
-            ),
+            const LanguageSelectorButton(size: 42, iconSize: 25),
           ],
         ),
         scrolledUnderElevation: 0.0,
@@ -302,7 +185,7 @@ class _OfficesState extends State<Offices> {
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [Color(0xFFFFFFFF), Color(0xFFC5E3FF)],
+                colors: [AppColors.secondaryColor, AppColors.primarycolor2],
               ),
             ),
 
@@ -314,10 +197,12 @@ class _OfficesState extends State<Offices> {
                     Obx(() {
                       if (statisticController.isLoading.value) {
                         return SizedBox(
-                          height: 285,
+                          height: 300,
                           width: screenWidth,
                           child: const Center(
-                            child: CircularProgressIndicator(),
+                            child: CircularProgressIndicator(
+                              color: AppColors.primaryColor,
+                            ),
                           ),
                         );
                       }
@@ -326,23 +211,21 @@ class _OfficesState extends State<Offices> {
                       final selectedData =
                           statisticController.selectedCurrencyData;
 
-                      // New users may not have statistics/currencies yet.
-                      // Keep the complete summary card visible with zero values.
                       final double netBalance =
                           double.tryParse(
                             selectedData?.netBalance?.toString() ?? '0',
                           ) ??
                           0;
 
-                      final double totalPayable =
-                          double.tryParse(
-                            selectedData?.totalPayable?.toString() ?? '0',
-                          ) ??
-                          0;
-
                       final double totalReceivable =
                           double.tryParse(
                             selectedData?.totalReceivable?.toString() ?? '0',
+                          ) ??
+                          0;
+
+                      final double totalPayable =
+                          double.tryParse(
+                            selectedData?.totalPayable?.toString() ?? '0',
                           ) ??
                           0;
 
@@ -372,392 +255,451 @@ class _OfficesState extends State<Offices> {
                           ? selectedCurrencyCode
                           : firstCurrencyCode;
 
-                      final bool isReceivable = netBalance >= 0;
+                      final String balanceStatus =
+                          selectedData?.status
+                              ?.toString()
+                              .trim()
+                              .toLowerCase() ??
+                          '';
+
+                      final bool isBalanceSettled =
+                          netBalance == 0 ||
+                          balanceStatus == 'settled' ||
+                          balanceStatus == 'balanced';
+
+                      final bool iWillReceive =
+                          !isBalanceSettled &&
+                          (balanceStatus == 'receivable' ||
+                              (balanceStatus.isEmpty && netBalance > 0));
+
+                      final bool iOwe =
+                          !isBalanceSettled &&
+                          (balanceStatus == 'payable' ||
+                              (balanceStatus.isEmpty && netBalance < 0));
+
+                      final String formattedNetBalance = currencyCode.isEmpty
+                          ? _formatAmount(netBalance.abs())
+                          : '${_formatAmount(netBalance.abs())} $currencyCode';
+
+                      final String balanceRelationText;
+                      final Color balanceRelationColor;
+                      final IconData balanceRelationIcon;
+
+                      if (isBalanceSettled) {
+                        balanceRelationText = languagesController.tr(
+                          'BALANCE_SETTLED',
+                        );
+                        balanceRelationColor = const Color(0xFF667085);
+                        balanceRelationIcon =
+                            Icons.check_circle_outline_rounded;
+                      } else if (iWillReceive) {
+                        balanceRelationText = languagesController.tr(
+                          'YOU_ARE_OWED',
+                        );
+                        balanceRelationColor = AppColors.buttonColor;
+                        balanceRelationIcon = Icons.south_west_rounded;
+                      } else {
+                        balanceRelationText = languagesController.tr('YOU_OWE');
+                        balanceRelationColor = const Color(0xFFD92D20);
+                        balanceRelationIcon = Icons.north_east_rounded;
+                      }
 
                       return Container(
                         width: screenWidth,
+                        padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
                         decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(10),
+                          color: AppColors.listbuilderboxColor,
+                          borderRadius: BorderRadius.circular(18),
+                          border: Border.all(color: Colors.grey.shade200),
                           boxShadow: [
                             BoxShadow(
                               color: Colors.black.withOpacity(0.05),
-                              blurRadius: 15,
+                              blurRadius: 14,
                               offset: const Offset(0, 5),
                             ),
                           ],
                         ),
-                        child: Padding(
-                          padding: const EdgeInsets.only(
-                            left: 8,
-                            right: 8,
-                            bottom: 8,
-                          ),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 12,
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Icon(
+                                  balanceRelationIcon,
+                                  color: balanceRelationColor,
+                                  size: 21,
                                 ),
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.end,
-                                  children: [
-                                    Flexible(
-                                      child: Text(
-                                        currencyCode.isEmpty
-                                            ? _formatAmount(netBalance.abs())
-                                            : '$currencyCode ${_formatAmount(netBalance.abs())}',
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: const TextStyle(
-                                          color: Color(0xFF414C5B),
-                                          fontSize: 28,
-                                          fontWeight: FontWeight.w700,
-                                        ),
-                                      ),
-                                    ),
-                                    const SizedBox(width: 8),
-                                    Padding(
-                                      padding: const EdgeInsets.only(bottom: 5),
-                                      child: Text(
-                                        isReceivable
-                                            ? languagesController.tr(
-                                                'TOTAL_I_PAID',
-                                              )
-                                            : languagesController.tr(
-                                                'TOTAL_I_RECEIVED',
-                                              ),
-                                        style: const TextStyle(
-                                          color: Color(0xFF455160),
-                                          fontSize: 16,
-                                          fontWeight: FontWeight.w400,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-
-                              const SizedBox(height: 8),
-                              Text(
-                                '$accountsCount ${languagesController.tr('ACCOUNTS')}  •  '
-                                '$counterpartiesCount ${languagesController.tr('COUNTER_PARTIES')}',
-                                style: TextStyle(
-                                  color: Colors.grey.shade600,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w400,
-                                ),
-                              ),
-
-                              const SizedBox(height: 15),
-
-                              Container(
-                                decoration: const BoxDecoration(
-                                  color: Color(0xFFF8FAFD),
-                                ),
-                                child: Row(
-                                  children: [
-                                    Expanded(
-                                      child: Container(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 8,
-                                          vertical: 12,
-                                        ),
-                                        decoration: const BoxDecoration(
-                                          color: Color(0xFFFFC107),
-                                        ),
-                                        child: Text(
-                                          '${_formatAmount(totalPayable)} ${languagesController.tr('RECEIVED')}',
-                                          textAlign: TextAlign.center,
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: const TextStyle(
-                                            color: Color(0xFF344054),
-                                            fontSize: 15,
-                                            fontWeight: FontWeight.w500,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                    Expanded(
-                                      child: Container(
-                                        color: Colors.white,
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 8,
-                                          vertical: 12,
-                                        ),
-                                        child: Text(
-                                          '${_formatAmount(totalReceivable)} ${languagesController.tr('PAID')}',
-                                          textAlign: TextAlign.center,
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: const TextStyle(
-                                            color: Color(0xFF455160),
-                                            fontSize: 15,
-                                            fontWeight: FontWeight.w500,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-
-                              const SizedBox(height: 10),
-
-                              SizedBox(
-                                height: 40,
-                                child: LayoutBuilder(
-                                  builder: (context, constraints) {
-                                    return SingleChildScrollView(
-                                      scrollDirection: Axis.horizontal,
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 14,
-                                      ),
-                                      child: ConstrainedBox(
-                                        constraints: BoxConstraints(
-                                          minWidth: constraints.maxWidth - 28,
-                                        ),
-                                        child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          children: [
-                                            ...List.generate(currencies.length, (
-                                              index,
-                                            ) {
-                                              final currency =
-                                                  currencies[index];
-
-                                              final bool isSelected =
-                                                  statisticController
-                                                      .selectedCurrencyIndex
-                                                      .value ==
-                                                  index;
-
-                                              return Padding(
-                                                padding: const EdgeInsets.only(
-                                                  right: 8,
-                                                ),
-                                                child: InkWell(
-                                                  borderRadius:
-                                                      BorderRadius.circular(10),
-                                                  onTap: () {
-                                                    statisticController
-                                                        .selectCurrency(index);
-                                                  },
-                                                  child: AnimatedContainer(
-                                                    duration: const Duration(
-                                                      milliseconds: 200,
-                                                    ),
-                                                    alignment: Alignment.center,
-                                                    padding:
-                                                        const EdgeInsets.symmetric(
-                                                          horizontal: 15,
-                                                          vertical: 8,
-                                                        ),
-                                                    decoration: BoxDecoration(
-                                                      color: isSelected
-                                                          ? const Color(
-                                                              0xFF075EAC,
-                                                            )
-                                                          : const Color(
-                                                              0xFFF1F4F8,
-                                                            ),
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                            10,
-                                                          ),
-                                                      border: Border.all(
-                                                        color: isSelected
-                                                            ? const Color(
-                                                                0xFF075EAC,
-                                                              )
-                                                            : Colors
-                                                                  .grey
-                                                                  .shade300,
-                                                      ),
-                                                      boxShadow: isSelected
-                                                          ? [
-                                                              BoxShadow(
-                                                                color:
-                                                                    const Color(
-                                                                      0xFF075EAC,
-                                                                    ).withOpacity(
-                                                                      0.20,
-                                                                    ),
-                                                                blurRadius: 8,
-                                                                offset:
-                                                                    const Offset(
-                                                                      0,
-                                                                      3,
-                                                                    ),
-                                                              ),
-                                                            ]
-                                                          : null,
-                                                    ),
-                                                    child: Text(
-                                                      currency.currencyCode ??
-                                                          '--',
-                                                      style: TextStyle(
-                                                        color: isSelected
-                                                            ? Colors.white
-                                                            : const Color(
-                                                                0xFF455160,
-                                                              ),
-                                                        fontSize: 12,
-                                                        fontWeight:
-                                                            FontWeight.w600,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ),
-                                              );
-                                            }),
-
-                                            InkWell(
-                                              borderRadius:
-                                                  BorderRadius.circular(10),
-                                              onTap: () {
-                                                Get.to(() => CurrencyScreen());
-                                              },
-                                              child: Container(
-                                                width: 60,
-                                                height: 40,
-                                                alignment: Alignment.center,
-                                                decoration: BoxDecoration(
-                                                  gradient:
-                                                      const LinearGradient(
-                                                        colors: [
-                                                          Color(0xFFFFB36B),
-                                                          Color(0xFFE74CD8),
-                                                          Color(0xFF7C5CFF),
-                                                        ],
-                                                      ),
-                                                  borderRadius:
-                                                      BorderRadius.circular(10),
-                                                  border: Border.all(
-                                                    color: const Color(
-                                                      0xFF075EAC,
-                                                    ).withOpacity(0.30),
-                                                  ),
-                                                ),
-                                                child: const Icon(
-                                                  Icons.add_rounded,
-                                                  size: 21,
-                                                  color: Colors.white,
-                                                ),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    );
-                                  },
-                                ),
-                              ),
-
-                              const SizedBox(height: 10),
-
-                              Container(
-                                padding: const EdgeInsets.all(3),
-                                decoration: const BoxDecoration(
-                                  borderRadius: BorderRadius.only(
-                                    bottomLeft: Radius.circular(16),
-                                    bottomRight: Radius.circular(16),
+                                const SizedBox(width: 8),
+                                Text(
+                                  balanceRelationText,
+                                  style: TextStyle(
+                                    color: balanceRelationColor,
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w600,
                                   ),
                                 ),
-                                child: Row(
-                                  children: [
-                                    Expanded(
-                                      child: Container(
-                                        decoration: BoxDecoration(
-                                          gradient: const LinearGradient(
-                                            colors: [
-                                              Color(0xFFFFB36B),
-                                              Color(0xFFE74CD8),
-                                              Color(0xFF7C5CFF),
-                                            ],
-                                          ),
-                                          borderRadius: BorderRadius.circular(
-                                            10,
-                                          ),
-                                        ),
-                                        child: _buildStatisticAction(
-                                          icon: Icons.add_rounded,
-                                          title: languagesController.tr(
-                                            'OFFICES',
-                                          ),
-                                          onTap: () {
-                                            Get.to(() => CreateOfficeScreen());
-                                          },
-                                        ),
-                                      ),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: Text(
+                                    formattedNetBalance,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      color: balanceRelationColor,
+                                      fontSize: 23,
+                                      fontWeight: FontWeight.w700,
                                     ),
-                                    const SizedBox(width: 6),
-                                    Expanded(
-                                      child: Container(
-                                        decoration: BoxDecoration(
-                                          gradient: const LinearGradient(
-                                            colors: [
-                                              Color(0xFFFFB36B),
-                                              Color(0xFFE74CD8),
-                                              Color(0xFF7C5CFF),
-                                            ],
-                                          ),
-                                          borderRadius: BorderRadius.circular(
-                                            10,
-                                          ),
-                                        ),
-                                        child: _buildStatisticAction(
-                                          icon: Icons.receipt_long_outlined,
-                                          title: languagesController.tr(
-                                            'COUNTER_PARTY',
-                                          ),
-                                          onTap: () {
-                                            Get.to(
-                                              () => CreateCounterparyScreen(),
-                                            );
-                                          },
-                                        ),
-                                      ),
-                                    ),
-                                    const SizedBox(width: 6),
-                                    Expanded(
-                                      child: Container(
-                                        decoration: BoxDecoration(
-                                          gradient: const LinearGradient(
-                                            colors: [
-                                              Color(0xFFFFB36B),
-                                              Color(0xFFE74CD8),
-                                              Color(0xFF7C5CFF),
-                                            ],
-                                          ),
-                                          borderRadius: BorderRadius.circular(
-                                            10,
-                                          ),
-                                        ),
-                                        child: _buildStatisticAction(
-                                          icon: Icons.bar_chart_rounded,
-                                          title: languagesController.tr(
-                                            'CURRENCY',
-                                          ),
-                                          onTap: () {
-                                            Get.to(() => CurrencyScreen());
-                                          },
-                                        ),
-                                      ),
-                                    ),
-                                  ],
+                                  ),
                                 ),
+                              ],
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              '$accountsCount ${languagesController.tr('ACCOUNTS')}  •  '
+                              '$counterpartiesCount ${languagesController.tr('COUNTER_PARTY')}',
+                              style: TextStyle(
+                                color: Colors.grey.shade600,
+                                fontSize: 12,
+                                fontWeight: FontWeight.w500,
                               ),
-                            ],
-                          ),
+                            ),
+                            const SizedBox(height: 10),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Container(
+                                    height: 72,
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 12,
+                                      vertical: 10,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: AppColors.buttonColor.withOpacity(
+                                        0.10,
+                                      ),
+                                      borderRadius: BorderRadius.circular(14),
+                                    ),
+                                    child: Row(
+                                      children: [
+                                        Container(
+                                          width: 36,
+                                          height: 36,
+                                          decoration: BoxDecoration(
+                                            color: AppColors.buttonColor
+                                                .withOpacity(0.18),
+                                            shape: BoxShape.circle,
+                                          ),
+                                          child: const Icon(
+                                            Icons.south_west_rounded,
+                                            color: AppColors.buttonColor,
+                                            size: 20,
+                                          ),
+                                        ),
+                                        const SizedBox(width: 10),
+                                        Expanded(
+                                          child: Column(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Text(
+                                                languagesController.tr(
+                                                  'TOTAL_I_RECEIVED',
+                                                ),
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis,
+                                                style: TextStyle(
+                                                  color: Colors.grey.shade700,
+                                                  fontSize: 10,
+                                                  fontWeight: FontWeight.w500,
+                                                ),
+                                              ),
+                                              const SizedBox(height: 5),
+                                              Text(
+                                                currencyCode.isEmpty
+                                                    ? _formatAmount(
+                                                        totalReceivable.abs(),
+                                                      )
+                                                    : '$currencyCode ${_formatAmount(totalReceivable.abs())}',
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis,
+                                                style: const TextStyle(
+                                                  color: AppColors.buttonColor,
+                                                  fontSize: 15,
+                                                  fontWeight: FontWeight.w700,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: Container(
+                                    height: 72,
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 12,
+                                      vertical: 10,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: const Color(0xFFFFEFF1),
+                                      borderRadius: BorderRadius.circular(14),
+                                    ),
+                                    child: Row(
+                                      children: [
+                                        Container(
+                                          width: 36,
+                                          height: 36,
+                                          decoration: const BoxDecoration(
+                                            color: Color(0xFFFFDBDE),
+                                            shape: BoxShape.circle,
+                                          ),
+                                          child: const Icon(
+                                            Icons.north_east_rounded,
+                                            color: Color(0xFFEF4444),
+                                            size: 20,
+                                          ),
+                                        ),
+                                        const SizedBox(width: 10),
+                                        Expanded(
+                                          child: Column(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Text(
+                                                languagesController.tr(
+                                                  'TOTAL_I_PAID',
+                                                ),
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis,
+                                                style: TextStyle(
+                                                  color: Colors.grey.shade700,
+                                                  fontSize: 10,
+                                                  fontWeight: FontWeight.w500,
+                                                ),
+                                              ),
+                                              const SizedBox(height: 5),
+                                              Text(
+                                                currencyCode.isEmpty
+                                                    ? _formatAmount(
+                                                        totalPayable.abs(),
+                                                      )
+                                                    : '$currencyCode ${_formatAmount(totalPayable.abs())}',
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis,
+                                                style: const TextStyle(
+                                                  color: Color(0xFFDC2626),
+                                                  fontSize: 15,
+                                                  fontWeight: FontWeight.w700,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 8),
+                            SizedBox(
+                              height: 42,
+                              child: LayoutBuilder(
+                                builder: (context, constraints) {
+                                  return SingleChildScrollView(
+                                    scrollDirection: Axis.horizontal,
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 2,
+                                    ),
+                                    child: ConstrainedBox(
+                                      constraints: BoxConstraints(
+                                        minWidth: constraints.maxWidth,
+                                      ),
+                                      child: Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          ...List.generate(currencies.length, (
+                                            index,
+                                          ) {
+                                            final currency = currencies[index];
+                                            final bool isSelected =
+                                                statisticController
+                                                    .selectedCurrencyIndex
+                                                    .value ==
+                                                index;
+
+                                            return Padding(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                    horizontal: 4,
+                                                  ),
+                                              child: InkWell(
+                                                borderRadius:
+                                                    BorderRadius.circular(10),
+                                                onTap: () {
+                                                  statisticController
+                                                      .selectCurrency(index);
+                                                },
+                                                child: AnimatedContainer(
+                                                  duration: const Duration(
+                                                    milliseconds: 200,
+                                                  ),
+                                                  alignment: Alignment.center,
+                                                  padding:
+                                                      const EdgeInsets.symmetric(
+                                                        horizontal: 22,
+                                                        vertical: 10,
+                                                      ),
+                                                  decoration: BoxDecoration(
+                                                    color: isSelected
+                                                        ? AppColors.primaryColor
+                                                        : const Color(
+                                                            0xFFF1F4F8,
+                                                          ),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                          10,
+                                                        ),
+                                                    border: Border.all(
+                                                      color: isSelected
+                                                          ? AppColors
+                                                                .primarycolor2
+                                                          : Colors
+                                                                .grey
+                                                                .shade300,
+                                                    ),
+                                                  ),
+                                                  child: Text(
+                                                    currency.currencyCode ??
+                                                        '--',
+                                                    style: TextStyle(
+                                                      color: isSelected
+                                                          ? Colors.white
+                                                          : AppColors
+                                                                .primaryColor,
+                                                      fontSize: 12,
+                                                      fontWeight:
+                                                          FontWeight.w600,
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                            );
+                                          }),
+                                          SizedBox(width: 4),
+                                          InkWell(
+                                            onTap: () {
+                                              Get.to(() => CurrencyScreen());
+                                            },
+                                            borderRadius: BorderRadius.circular(
+                                              12,
+                                            ),
+                                            child: Container(
+                                              width: 58,
+                                              height: 42,
+                                              alignment: Alignment.center,
+                                              decoration: BoxDecoration(
+                                                color: AppColors.primaryColor,
+                                                borderRadius:
+                                                    BorderRadius.circular(12),
+                                              ),
+                                              child: const Icon(
+                                                Icons.add_rounded,
+                                                size: 22,
+                                                color: Colors.white,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  );
+                                },
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                      color: AppColors.primaryColor,
+                                      borderRadius: BorderRadius.circular(14),
+                                    ),
+                                    child: _buildStatisticAction(
+                                      icon: Icons.add_business_rounded,
+                                      title: languagesController.tr('OFFICE'),
+                                      onTap: () {
+                                        Get.to(() => CreateOfficeScreen());
+                                      },
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                      color: AppColors.primaryColor,
+                                      borderRadius: BorderRadius.circular(14),
+                                    ),
+                                    child: _buildStatisticAction(
+                                      icon: Icons.person_add_alt_1_rounded,
+                                      title: languagesController.tr(
+                                        'COUNTER_PARTY',
+                                      ),
+                                      onTap: () {
+                                        Get.to(() => CreateCounterparyScreen());
+                                      },
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                      color: AppColors.primaryColor,
+                                      borderRadius: BorderRadius.circular(14),
+                                    ),
+                                    child: _buildStatisticAction(
+                                      icon: Icons.bar_chart_rounded,
+                                      title: languagesController.tr('REPORTS'),
+                                      onTap: () {
+                                        // Reports screen navigation এখানে দাও
+                                      },
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                      color: AppColors.primaryColor,
+                                      borderRadius: BorderRadius.circular(14),
+                                    ),
+                                    child: _buildStatisticAction(
+                                      icon: Icons.add_rounded,
+                                      title: languagesController.tr('CURRENCY'),
+                                      onTap: () {
+                                        Get.to(() => const CurrencyScreen());
+                                      },
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
                         ),
                       );
                     }),
-
                     SizedBox(height: 8),
 
                     Expanded(
@@ -800,7 +742,7 @@ class _OfficesState extends State<Offices> {
                                       margin: EdgeInsets.only(bottom: 5),
                                       padding: EdgeInsets.all(16),
                                       decoration: BoxDecoration(
-                                        color: Colors.white,
+                                        color: AppColors.listbuilderboxColor,
                                         borderRadius: BorderRadius.circular(12),
                                         border: Border.all(
                                           width: 1,
@@ -922,7 +864,8 @@ class _OfficesState extends State<Offices> {
                                                       child: Container(
                                                         height: 130,
                                                         width: screenWidth,
-                                                        color: Colors.white,
+                                                        color: AppColors
+                                                            .listbuilderboxColor,
                                                         child: Padding(
                                                           padding:
                                                               EdgeInsets.symmetric(
@@ -1069,7 +1012,7 @@ class _OfficesState extends State<Offices> {
         width: MediaQuery.of(context).size.width * 0.72,
         padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 24),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppColors.listbuilderboxColor,
           borderRadius: BorderRadius.circular(24),
           boxShadow: [
             BoxShadow(
@@ -1086,8 +1029,8 @@ class _OfficesState extends State<Offices> {
             _buildQuickMenuItem(
               title: "I Received Money",
               icon: Icons.south_west_rounded,
-              startColor: const Color(0xFF00B45A),
-              endColor: const Color(0xFF00B45A),
+              startColor: AppColors.buttonColor,
+              endColor: AppColors.buttonColor,
               onTap: () {
                 setState(() {
                   isQuickMenuOpen = false;
@@ -1102,8 +1045,8 @@ class _OfficesState extends State<Offices> {
             _buildQuickMenuItem(
               title: "I Gave Money",
               icon: Icons.north_east_rounded,
-              startColor: const Color(0xFFFF9A8B),
-              endColor: const Color(0xFFB45CFF),
+              startColor: AppColors.primarycolor2,
+              endColor: AppColors.primaryColor,
               onTap: () {
                 setState(() {
                   isQuickMenuOpen = false;
@@ -1118,8 +1061,8 @@ class _OfficesState extends State<Offices> {
             _buildQuickMenuItem(
               title: "Product Purchased",
               icon: Icons.shopping_cart_checkout_rounded,
-              startColor: const Color(0xFF00B45A),
-              endColor: const Color(0xFF00B45A),
+              startColor: AppColors.buttonColor,
+              endColor: AppColors.buttonColor,
               onTap: () {
                 setState(() {
                   isQuickMenuOpen = false;
@@ -1134,8 +1077,8 @@ class _OfficesState extends State<Offices> {
             _buildQuickMenuItem(
               title: "Product Sold",
               icon: Icons.sell_outlined,
-              startColor: const Color(0xFFFF9A8B),
-              endColor: const Color(0xFF8C5CFF),
+              startColor: AppColors.primarycolor2,
+              endColor: AppColors.primaryColor,
               onTap: () {
                 setState(() {
                   isQuickMenuOpen = false;
@@ -1216,31 +1159,32 @@ Widget _buildStatisticAction({
 }) {
   return Material(
     color: Colors.white.withOpacity(0.08),
-    borderRadius: BorderRadius.circular(8),
+    borderRadius: BorderRadius.circular(14),
     child: InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(8),
-      child: Container(
-        height: 48,
-        alignment: Alignment.center,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(icon, color: Colors.white, size: 22),
-            const SizedBox(width: 6),
-            Flexible(
-              child: Text(
+      borderRadius: BorderRadius.circular(14),
+      child: SizedBox(
+        height: 55,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, color: Colors.white, size: 17),
+              const SizedBox(height: 2),
+              Text(
                 title,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(
+                textAlign: TextAlign.center,
+                style: const TextStyle(
                   color: Colors.white,
                   fontSize: 10,
                   fontWeight: FontWeight.w600,
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     ),

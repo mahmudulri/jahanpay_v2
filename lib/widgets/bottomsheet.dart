@@ -20,6 +20,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../controllers/dashboard_controller.dart';
+import '../global_controller/fcm_device_token_controller.dart';
 import '../screens/change_password_screen.dart';
 import '../screens/change_pin.dart';
 import '../screens/commission_group_screen.dart';
@@ -643,14 +644,30 @@ class LogoutDialogBox extends StatelessWidget {
                   Expanded(
                     flex: 2,
                     child: GestureDetector(
-                      onTap: () {
+                      onTap: () async {
                         Navigator.pop(context);
+
+                        final FcmDeviceTokenController fcmController =
+                            Get.find<FcmDeviceTokenController>();
+
+                        final bool tokenDisabled = await fcmController
+                            .disableTokenBeforeLogout();
+
+                        debugPrint('FCM token disable result: $tokenDisabled');
+
                         signInController.usernameController.clear();
                         signInController.passwordController.clear();
 
-                        box.remove("userToken");
+                        await box.remove('userToken');
 
-                        Get.off(() => SignInScreen());
+                        await box.remove('currency_code');
+                        await box.remove('currency_symbol');
+                        await box.remove('currencyName');
+                        await box.remove('countryID');
+                        await box.remove('currencypreferenceID');
+                        await box.remove('resellerrate');
+
+                        Get.offAll(() => SignInScreen());
                       },
                       child: Container(
                         decoration: BoxDecoration(

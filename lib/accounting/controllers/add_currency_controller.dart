@@ -6,10 +6,14 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 
+import '../../global_controller/languages_controller.dart';
 import '../../utils/api_endpoints.dart';
 
 class AddCurrencyController extends GetxController {
   final GetStorage box = GetStorage();
+
+  final LanguagesController languagesController =
+      Get.find<LanguagesController>();
 
   final RxBool isLoading = false.obs;
   final RxString errorMessage = ''.obs;
@@ -23,27 +27,18 @@ class AddCurrencyController extends GetxController {
     try {
       errorMessage.value = '';
 
-      if (name.trim().isEmpty) {
-        errorMessage.value = 'Currency name is required.';
-        return false;
-      }
+      final String currencyName = name.trim();
+      final String currencyCode = code.trim();
+      final String currencySymbol = symbol.trim();
+      final String exchangeRate = exchangeRatePerUsd.trim();
 
-      if (code.trim().isEmpty) {
-        errorMessage.value = 'Currency code is required.';
-        return false;
-      }
+      // Only validation: every field must be filled.
+      if (currencyName.isEmpty ||
+          currencyCode.isEmpty ||
+          currencySymbol.isEmpty ||
+          exchangeRate.isEmpty) {
+        errorMessage.value = languagesController.tr('PLEASE_FILL_ALL_FIELDS');
 
-      if (symbol.trim().isEmpty) {
-        errorMessage.value = 'Currency symbol is required.';
-        return false;
-      }
-
-      final double? parsedExchangeRate = double.tryParse(
-        exchangeRatePerUsd.trim(),
-      );
-
-      if (parsedExchangeRate == null || parsedExchangeRate <= 0) {
-        errorMessage.value = 'Enter a valid exchange rate.';
         return false;
       }
 
@@ -51,14 +46,14 @@ class AddCurrencyController extends GetxController {
 
       final String? token = box.read('userToken');
 
-      final url = Uri.parse(ApiEndPoints.baseUrl + "accounting/currencies");
+      final Uri url = Uri.parse(ApiEndPoints.baseUrl + 'accounting/currencies');
 
       final Map<String, dynamic> requestBody = {
-        'name': name.trim(),
-        'code': code.trim().toUpperCase(),
-        'symbol': symbol.trim(),
+        'name': currencyName,
+        'code': currencyCode.toUpperCase(),
+        'symbol': currencySymbol,
         'ignore_digits_count': '2',
-        'exchange_rate_per_usd': parsedExchangeRate.toString(),
+        'exchange_rate_per_usd': exchangeRate,
       };
 
       debugPrint('Add currency URL: $url');
@@ -78,17 +73,25 @@ class AddCurrencyController extends GetxController {
       debugPrint('Add currency status: ${response.statusCode}');
       debugPrint('Add currency response: ${response.body}');
 
-      final dynamic decodedBody = response.body.isNotEmpty
-          ? jsonDecode(response.body)
-          : null;
+      dynamic decodedBody;
+
+      try {
+        decodedBody = response.body.isNotEmpty
+            ? jsonDecode(response.body)
+            : null;
+      } catch (e) {
+        decodedBody = null;
+      }
 
       if (response.statusCode == 200 || response.statusCode == 201) {
-        Fluttertoast.showToast(
-          msg: decodedBody is Map
-              ? decodedBody['message']?.toString() ??
-                    'Currency added successfully.'
-              : 'Currency added successfully.',
-        );
+        final String successMessage =
+            decodedBody is Map &&
+                decodedBody['message'] != null &&
+                decodedBody['message'].toString().trim().isNotEmpty
+            ? decodedBody['message'].toString()
+            : languagesController.tr('CURRENCY_ADDED_SUCCESSFULLY');
+
+        Fluttertoast.showToast(msg: successMessage);
 
         return true;
       }
@@ -100,7 +103,7 @@ class AddCurrencyController extends GetxController {
       debugPrint('Add currency error: $e');
       debugPrintStack(stackTrace: stackTrace);
 
-      errorMessage.value = 'Unable to add currency. Please try again.';
+      errorMessage.value = languagesController.tr('UNABLE_TO_ADD_CURRENCY');
 
       return false;
     } finally {
@@ -110,7 +113,7 @@ class AddCurrencyController extends GetxController {
 
   String _extractErrorMessage(dynamic body) {
     if (body is! Map) {
-      return 'Unable to add currency.';
+      return languagesController.tr('UNABLE_TO_ADD_CURRENCY');
     }
 
     final dynamic errors = body['errors'];
@@ -121,12 +124,18 @@ class AddCurrencyController extends GetxController {
           return value.first.toString();
         }
 
-        if (value != null) {
+        if (value != null && value.toString().trim().isNotEmpty) {
           return value.toString();
         }
       }
     }
 
-    return body['message']?.toString() ?? 'Unable to add currency.';
+    final String apiMessage = body['message']?.toString().trim() ?? '';
+
+    if (apiMessage.isNotEmpty) {
+      return apiMessage;
+    }
+
+    return languagesController.tr('UNABLE_TO_ADD_CURRENCY');
   }
 }

@@ -349,7 +349,6 @@
     "ENTER_OPENING_BALANCE": "أدخل الرصيد الافتتاحي",
     "CREATE_OFFICE_NOW": "إنشاء المكتب الآن",
     "ADD_NEW_OFFICE": "إضافة مكتب جديد",
-    "YOU_OWE": "عليك دفع",
     "OWES_YOU": "له عليك",
     "BALANCE_SETTLED": "تمت تسوية الرصيد",
     "TOTAL_RECEIVED": "إجمالي المستلم",
@@ -382,5 +381,13 @@
     "NO_CURRENCY_FOUND": "لم يتم العثور على عملة",
     "NO_OFFICE_FOUND": "لم يتم العثور على مكتب",
     "SEARCH_AMOUNT": "البحث بالمبلغ",
-    "SELECT_COUNTER_PARTY": "اختر الطرف المقابل"
+    "SELECT_COUNTER_PARTY": "اختر الطرف المقابل",
+    "OFFICE_DETAILS": "تفاصيل المكتب",
+    "TOTAL_BALANCE": "إجمالي الرصيد",
+    "YOU_OWE": "عليك دفع",
+    "YOU_ARE_OWED": "لك مستحقات",
+    "PLEASE_FILL_ALL_FIELDS": "يرجى ملء جميع الحقول",
+    "CURRENCY_ADDED_SUCCESSFULLY": "تمت إضافة العملة بنجاح",
+    "UNABLE_TO_ADD_CURRENCY": "تعذرت إضافة العملة",
+    "DESCRIPTION": "الوصف"
 }

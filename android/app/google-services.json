@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "133255234886",
+    "project_id": "jahan-pay",
+    "storage_bucket": "jahan-pay.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:133255234886:android:e06a55bc01e8d1af451147",
+        "android_client_info": {
+          "package_name": "com.jahanpay.woosat"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD7q-YUBJJBDV2bt3BP-VC_skwDAsZ6bNE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

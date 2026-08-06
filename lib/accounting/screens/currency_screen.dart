@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../global_controller/languages_controller.dart';
+import '../../utils/colors.dart';
 import '../controllers/accounting_currency_controller.dart';
 import '../controllers/add_currency_controller.dart';
 import '../controllers/delete_currency_controller.dart';
@@ -42,14 +43,14 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF4F7FB),
+      backgroundColor: AppColors.secondaryColor,
 
       appBar: AppBar(
         automaticallyImplyLeading: false,
         elevation: 0,
         scrolledUnderElevation: 0,
-        surfaceTintColor: Colors.white,
-        backgroundColor: Colors.white,
+        surfaceTintColor: AppColors.listbuilderboxColor,
+        backgroundColor: AppColors.listbuilderboxColor,
         titleSpacing: 18,
         title: Row(
           children: [
@@ -67,7 +68,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
               width: 42,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: const Color(0xFFF2F5F9),
+                color: AppColors.secondaryColor,
                 borderRadius: BorderRadius.circular(13),
               ),
               child: Image.asset(
@@ -94,7 +95,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFFFFFFFF), Color(0xFFE8F3FF)],
+            colors: [AppColors.secondaryColor, AppColors.primarycolor2],
           ),
         ),
         child: Column(
@@ -104,16 +105,12 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [
-                    Color(0xFFFFB36B),
-                    Color(0xFFE74CD8),
-                    Color(0xFF7C5CFF),
-                  ],
+                  colors: [AppColors.primaryColor, AppColors.primarycolor2],
                 ),
                 borderRadius: BorderRadius.circular(18),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xFF1769AA).withValues(alpha: 0.18),
+                    color: AppColors.primaryColor.withValues(alpha: 0.18),
                     blurRadius: 16,
                     offset: const Offset(0, 7),
                   ),
@@ -197,7 +194,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                   return const Center(
                     child: CircularProgressIndicator(
                       strokeWidth: 2.5,
-                      color: Color(0xFF1769AA),
+                      color: AppColors.primaryColor,
                     ),
                   );
                 }
@@ -217,12 +214,12 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                             height: 82,
                             width: 82,
                             decoration: BoxDecoration(
-                              color: const Color(0xFFE3F1FF),
+                              color: AppColors.secondaryColor,
                               borderRadius: BorderRadius.circular(25),
                             ),
                             child: const Icon(
                               Icons.currency_exchange_rounded,
-                              color: Color(0xFF1769AA),
+                              color: AppColors.primaryColor,
                               size: 40,
                             ),
                           ),
@@ -252,7 +249,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                 }
 
                 return RefreshIndicator(
-                  color: const Color(0xFF1769AA),
+                  color: AppColors.primaryColor,
                   onRefresh: currencyController.fetchCurrencyList,
                   child: ListView.separated(
                     physics: const AlwaysScrollableScrollPhysics(),
@@ -267,9 +264,13 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                       return Container(
                         padding: const EdgeInsets.all(15),
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: AppColors.listbuilderboxColor,
                           borderRadius: BorderRadius.circular(17),
-                          border: Border.all(color: const Color(0xFFE5EBF2)),
+                          border: Border.all(
+                            color: AppColors.primarycolor2.withValues(
+                              alpha: 0.28,
+                            ),
+                          ),
                           boxShadow: [
                             BoxShadow(
                               color: Colors.black.withValues(alpha: 0.03),
@@ -288,7 +289,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                                   width: 49,
                                   alignment: Alignment.center,
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFFE7F2FE),
+                                    color: AppColors.secondaryColor,
                                     borderRadius: BorderRadius.circular(14),
                                   ),
                                   child: Text(
@@ -298,7 +299,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: const TextStyle(
-                                      color: Color(0xFF1769AA),
+                                      color: AppColors.primaryColor,
                                       fontSize: 13,
                                       fontWeight: FontWeight.w800,
                                     ),
@@ -335,14 +336,14 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                                               vertical: 4,
                                             ),
                                             decoration: BoxDecoration(
-                                              color: const Color(0xFFE8F2FF),
+                                              color: AppColors.secondaryColor,
                                               borderRadius:
                                                   BorderRadius.circular(7),
                                             ),
                                             child: Text(
                                               currency.code ?? '---',
                                               style: const TextStyle(
-                                                color: Color(0xFF1769AA),
+                                                color: AppColors.primaryColor,
                                                 fontSize: 11,
                                                 fontWeight: FontWeight.w700,
                                               ),
@@ -376,8 +377,9 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
 
                                 PopupMenuButton<String>(
                                   padding: EdgeInsets.zero,
-                                  color: Colors.white,
-                                  surfaceTintColor: Colors.white,
+                                  color: AppColors.listbuilderboxColor,
+                                  surfaceTintColor:
+                                      AppColors.listbuilderboxColor,
                                   icon: const Icon(
                                     Icons.more_vert_rounded,
                                     color: Color(0xFF66788A),
@@ -403,7 +405,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                                             Icon(
                                               Icons.edit_outlined,
                                               size: 20,
-                                              color: Color(0xFF1769AA),
+                                              color: AppColors.primaryColor,
                                             ),
                                             SizedBox(width: 10),
                                             Text(
@@ -451,10 +453,12 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                                 vertical: 12,
                               ),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFF7F9FC),
+                                color: AppColors.secondaryColor,
                                 borderRadius: BorderRadius.circular(13),
                                 border: Border.all(
-                                  color: const Color(0xFFE9EEF4),
+                                  color: AppColors.primarycolor2.withValues(
+                                    alpha: 0.24,
+                                  ),
                                 ),
                               ),
                               child: Row(
@@ -463,12 +467,12 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                                     height: 36,
                                     width: 36,
                                     decoration: BoxDecoration(
-                                      color: const Color(0xFFE6F2FF),
+                                      color: AppColors.secondaryColor,
                                       borderRadius: BorderRadius.circular(10),
                                     ),
                                     child: const Icon(
                                       Icons.currency_exchange_rounded,
-                                      color: Color(0xFF1769AA),
+                                      color: AppColors.primaryColor,
                                       size: 20,
                                     ),
                                   ),
@@ -523,7 +527,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
         margin: const EdgeInsets.symmetric(horizontal: 18),
         decoration: BoxDecoration(
           gradient: const LinearGradient(
-            colors: [Color(0xFFFFB36B), Color(0xFFE74CD8), Color(0xFF7C5CFF)],
+            colors: [AppColors.primaryColor, AppColors.primarycolor2],
           ),
           borderRadius: BorderRadius.circular(15),
           boxShadow: [
@@ -574,7 +578,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
           constraints: const BoxConstraints(maxWidth: 460),
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: AppColors.listbuilderboxColor,
             borderRadius: BorderRadius.circular(21),
           ),
           child: SingleChildScrollView(
@@ -588,12 +592,12 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                       height: 46,
                       width: 46,
                       decoration: BoxDecoration(
-                        color: const Color(0xFFE5F2FF),
+                        color: AppColors.secondaryColor,
                         borderRadius: BorderRadius.circular(14),
                       ),
                       child: const Icon(
                         Icons.add_card_rounded,
-                        color: Color(0xFF1769AA),
+                        color: AppColors.primaryColor,
                         size: 24,
                       ),
                     ),
@@ -633,23 +637,29 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                     hintStyle: TextStyle(color: Colors.grey.shade300),
                     hintText: languagesController.tr('EXAMPLE_AFGHANI'),
                     filled: true,
-                    fillColor: const Color(0xFFF8FAFC),
+                    fillColor: AppColors.listbuilderboxColor,
                     contentPadding: const EdgeInsets.symmetric(
                       horizontal: 14,
-                      vertical: 14,
+                      vertical: 17,
                     ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(13),
-                      borderSide: const BorderSide(color: Color(0xFFDDE5ED)),
+                      borderSide: BorderSide(
+                        color: Colors.grey.shade400,
+                        width: 1,
+                      ),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(13),
-                      borderSide: const BorderSide(color: Color(0xFFDDE5ED)),
+                      borderSide: BorderSide(
+                        color: Colors.grey.shade400,
+                        width: 1,
+                      ),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(13),
                       borderSide: const BorderSide(
-                        color: Color(0xFF1769AA),
+                        color: AppColors.primaryColor,
                         width: 1.4,
                       ),
                     ),
@@ -670,29 +680,35 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                 TextField(
                   controller: codeController,
                   textCapitalization: TextCapitalization.characters,
-                  maxLength: 5,
+
                   decoration: InputDecoration(
                     hintStyle: TextStyle(color: Colors.grey.shade300),
                     hintText: languagesController.tr('EXAMPLE_AFN'),
-                    counterText: '',
+
                     filled: true,
-                    fillColor: const Color(0xFFF8FAFC),
+                    fillColor: AppColors.listbuilderboxColor,
                     contentPadding: const EdgeInsets.symmetric(
                       horizontal: 14,
-                      vertical: 14,
+                      vertical: 17,
                     ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(13),
-                      borderSide: const BorderSide(color: Color(0xFFDDE5ED)),
+                      borderSide: BorderSide(
+                        color: Colors.grey.shade400,
+                        width: 1,
+                      ),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(13),
-                      borderSide: const BorderSide(color: Color(0xFFDDE5ED)),
+                      borderSide: BorderSide(
+                        color: Colors.grey.shade400,
+                        width: 1,
+                      ),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(13),
                       borderSide: const BorderSide(
-                        color: Color(0xFF1769AA),
+                        color: AppColors.primaryColor,
                         width: 1.4,
                       ),
                     ),
@@ -712,29 +728,35 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                 const SizedBox(height: 7),
                 TextField(
                   controller: symbolController,
-                  maxLength: 10,
+
                   decoration: InputDecoration(
                     hintStyle: TextStyle(color: Colors.grey.shade300),
                     hintText: languagesController.tr('EXAMPLE_CURRENCY_SYMBOL'),
-                    counterText: '',
+
                     filled: true,
-                    fillColor: const Color(0xFFF8FAFC),
+                    fillColor: AppColors.listbuilderboxColor,
                     contentPadding: const EdgeInsets.symmetric(
                       horizontal: 14,
-                      vertical: 14,
+                      vertical: 17,
                     ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(13),
-                      borderSide: const BorderSide(color: Color(0xFFDDE5ED)),
+                      borderSide: BorderSide(
+                        color: Colors.grey.shade400,
+                        width: 1,
+                      ),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(13),
-                      borderSide: const BorderSide(color: Color(0xFFDDE5ED)),
+                      borderSide: BorderSide(
+                        color: Colors.grey.shade400,
+                        width: 1,
+                      ),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(13),
                       borderSide: const BorderSide(
-                        color: Color(0xFF1769AA),
+                        color: AppColors.primaryColor,
                         width: 1.4,
                       ),
                     ),
@@ -761,23 +783,29 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                     hintStyle: TextStyle(color: Colors.grey.shade300),
                     hintText: languagesController.tr('EXAMPLE_EXCHANGE_RATE'),
                     filled: true,
-                    fillColor: const Color(0xFFF8FAFC),
+                    fillColor: AppColors.listbuilderboxColor,
                     contentPadding: const EdgeInsets.symmetric(
                       horizontal: 14,
-                      vertical: 14,
+                      vertical: 17,
                     ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(13),
-                      borderSide: const BorderSide(color: Color(0xFFDDE5ED)),
+                      borderSide: BorderSide(
+                        color: Colors.grey.shade400,
+                        width: 1,
+                      ),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(13),
-                      borderSide: const BorderSide(color: Color(0xFFDDE5ED)),
+                      borderSide: BorderSide(
+                        color: Colors.grey.shade400,
+                        width: 1,
+                      ),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(13),
                       borderSide: const BorderSide(
-                        color: Color(0xFF1769AA),
+                        color: AppColors.primaryColor,
                         width: 1.4,
                       ),
                     ),
@@ -839,20 +867,16 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                             gradient: LinearGradient(
                               colors: isLoading
                                   ? [
-                                      const Color(
-                                        0xFFFFB36B,
-                                      ).withValues(alpha: 0.55),
-                                      const Color(
-                                        0xFFE74CD8,
-                                      ).withValues(alpha: 0.55),
-                                      const Color(
-                                        0xFF7C5CFF,
-                                      ).withValues(alpha: 0.55),
+                                      AppColors.primaryColor.withValues(
+                                        alpha: 0.55,
+                                      ),
+                                      AppColors.primarycolor2.withValues(
+                                        alpha: 0.55,
+                                      ),
                                     ]
                                   : const [
-                                      Color(0xFFFFB36B),
-                                      Color(0xFFE74CD8),
-                                      Color(0xFF7C5CFF),
+                                      AppColors.primaryColor,
+                                      AppColors.primarycolor2,
                                     ],
                             ),
                             borderRadius: BorderRadius.circular(13),
@@ -897,7 +921,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                                     width: 21,
                                     child: CircularProgressIndicator(
                                       strokeWidth: 2.2,
-                                      color: Colors.white,
+                                      color: AppColors.listbuilderboxColor,
                                     ),
                                   )
                                 : Text(
@@ -919,11 +943,6 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
       ),
       barrierDismissible: false,
     );
-
-    nameController.dispose();
-    codeController.dispose();
-    symbolController.dispose();
-    exchangeRateController.dispose();
   }
 
   Future<void> _showEditCurrencyDialog(Currency currency) async {
@@ -941,7 +960,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
           constraints: const BoxConstraints(maxWidth: 430),
           padding: const EdgeInsets.all(21),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: AppColors.listbuilderboxColor,
             borderRadius: BorderRadius.circular(21),
           ),
           child: Column(
@@ -954,12 +973,12 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                     height: 46,
                     width: 46,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFE5F2FF),
+                      color: AppColors.secondaryColor,
                       borderRadius: BorderRadius.circular(14),
                     ),
                     child: const Icon(
                       Icons.edit_outlined,
-                      color: Color(0xFF1769AA),
+                      color: AppColors.primaryColor,
                       size: 24,
                     ),
                   ),
@@ -989,7 +1008,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                 width: double.infinity,
                 padding: const EdgeInsets.all(13),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF5F8FB),
+                  color: AppColors.secondaryColor,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Row(
@@ -997,7 +1016,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                     Text(
                       currency.code ?? '---',
                       style: const TextStyle(
-                        color: Color(0xFF1769AA),
+                        color: AppColors.primaryColor,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -1035,10 +1054,10 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                 decoration: InputDecoration(
                   hintText: languagesController.tr('ENTER_EXCHANGE_RATE'),
                   filled: true,
-                  fillColor: const Color(0xFFF8FAFC),
+                  fillColor: AppColors.listbuilderboxColor,
                   contentPadding: const EdgeInsets.symmetric(
                     horizontal: 14,
-                    vertical: 14,
+                    vertical: 17,
                   ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(13),
@@ -1051,7 +1070,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(13),
                     borderSide: const BorderSide(
-                      color: Color(0xFF1769AA),
+                      color: AppColors.primaryColor,
                       width: 1.4,
                     ),
                   ),
@@ -1125,11 +1144,10 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                         style: ElevatedButton.styleFrom(
                           minimumSize: const Size(0, 48),
                           elevation: 0,
-                          backgroundColor: const Color(0xFF1769AA),
+                          backgroundColor: AppColors.primaryColor,
                           foregroundColor: Colors.white,
-                          disabledBackgroundColor: const Color(
-                            0xFF1769AA,
-                          ).withValues(alpha: 0.55),
+                          disabledBackgroundColor: AppColors.primaryColor
+                              .withValues(alpha: 0.55),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(13),
                           ),
@@ -1140,7 +1158,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                                 width: 21,
                                 child: CircularProgressIndicator(
                                   strokeWidth: 2.2,
-                                  color: Colors.white,
+                                  color: AppColors.listbuilderboxColor,
                                 ),
                               )
                             : Text(
@@ -1173,7 +1191,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
           constraints: const BoxConstraints(maxWidth: 420),
           padding: const EdgeInsets.all(22),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: AppColors.listbuilderboxColor,
             borderRadius: BorderRadius.circular(21),
           ),
           child: Column(
@@ -1291,7 +1309,7 @@ class _CurrencyScreenState extends State<CurrencyScreen> {
                                 width: 21,
                                 child: CircularProgressIndicator(
                                   strokeWidth: 2.2,
-                                  color: Colors.white,
+                                  color: AppColors.listbuilderboxColor,
                                 ),
                               )
                             : Text(

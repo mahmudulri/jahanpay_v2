@@ -30,6 +30,7 @@ import '../global_controller/page_controller.dart';
 import '../screens/order_details_screen.dart';
 import '../screens/service_screen.dart';
 import '../utils/colors.dart';
+import 'package:lottie/lottie.dart';
 
 class Homepages extends StatefulWidget {
   Homepages({super.key});
@@ -321,45 +322,45 @@ class _HomepagesState extends State<Homepages> {
                         padding: const EdgeInsets.symmetric(horizontal: 0),
                         child: Row(
                           children: [
-                            Obx(() {
-                              final profileImageUrl = dashboardController
-                                  .alldashboardData
-                                  .value
-                                  .data
-                                  ?.userInfo
-                                  ?.profileImageUrl;
+                            // Obx(() {
+                            //   final profileImageUrl = dashboardController
+                            //       .alldashboardData
+                            //       .value
+                            //       .data
+                            //       ?.userInfo
+                            //       ?.profileImageUrl;
 
-                              if (dashboardController.isLoading.value ||
-                                  profileImageUrl == null ||
-                                  profileImageUrl.isEmpty) {
-                                return Container(
-                                  height: 42,
-                                  width: 42,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(8),
-                                    color: Colors.white,
-                                  ),
-                                  child: Icon(
-                                    Icons.person,
-                                    color: Colors.grey,
-                                    size: 30,
-                                  ),
-                                );
-                              }
+                            //   if (dashboardController.isLoading.value ||
+                            //       profileImageUrl == null ||
+                            //       profileImageUrl.isEmpty) {
+                            //     return Container(
+                            //       height: 42,
+                            //       width: 42,
+                            //       decoration: BoxDecoration(
+                            //         borderRadius: BorderRadius.circular(8),
+                            //         color: Colors.white,
+                            //       ),
+                            //       child: Icon(
+                            //         Icons.person,
+                            //         color: Colors.grey,
+                            //         size: 30,
+                            //       ),
+                            //     );
+                            //   }
 
-                              return Container(
-                                height: 42,
-                                width: 42,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(3),
-                                  color: Colors.white,
-                                  image: DecorationImage(
-                                    image: NetworkImage(profileImageUrl),
-                                    fit: BoxFit.cover,
-                                  ),
-                                ),
-                              );
-                            }),
+                            //   return Container(
+                            //     height: 42,
+                            //     width: 42,
+                            //     decoration: BoxDecoration(
+                            //       borderRadius: BorderRadius.circular(3),
+                            //       color: Colors.white,
+                            //       image: DecorationImage(
+                            //         image: NetworkImage(profileImageUrl),
+                            //         fit: BoxFit.cover,
+                            //       ),
+                            //     ),
+                            //   );
+                            // }),
                             SizedBox(width: 10),
                             Obx(
                               () => dashboardController.isLoading.value == false
@@ -446,6 +447,7 @@ class _HomepagesState extends State<Homepages> {
                       ),
                     ),
                   ),
+
                   SizedBox(height: 10),
                   Expanded(
                     child: ListView(
@@ -1288,41 +1290,69 @@ class _HomepagesState extends State<Homepages> {
                                                         ],
                                                       ),
                                                     ),
+
+                                                    // Expanded(
+                                                    //   flex: 2,
+                                                    //   child: Container(
+                                                    //     child: Column(
+                                                    //       mainAxisAlignment:
+                                                    //           MainAxisAlignment
+                                                    //               .center,
+                                                    //       children: [
+                                                    //         Text(
+                                                    //           data.status
+                                                    //                       .toString() ==
+                                                    //                   "0"
+                                                    //               ? languagesController.tr(
+                                                    //                   "PENDING",
+                                                    //                 )
+                                                    //               : data.status
+                                                    //                         .toString() ==
+                                                    //                     "1"
+                                                    //               ? languagesController.tr(
+                                                    //                   "CONFIRMED",
+                                                    //                 )
+                                                    //               : languagesController.tr(
+                                                    //                   "REJECTED",
+                                                    //                 ),
+                                                    //           style: TextStyle(
+                                                    //             fontSize: 12,
+                                                    //             color: Colors
+                                                    //                 .black,
+                                                    //             fontWeight:
+                                                    //                 FontWeight
+                                                    //                     .w600,
+                                                    //           ),
+                                                    //         ),
+                                                    //       ],
+                                                    //     ),
+                                                    //   ),
+                                                    // ),
                                                     Expanded(
                                                       flex: 2,
-                                                      child: Container(
-                                                        child: Column(
-                                                          mainAxisAlignment:
-                                                              MainAxisAlignment
-                                                                  .center,
-                                                          children: [
-                                                            Text(
-                                                              data.status
-                                                                          .toString() ==
-                                                                      "0"
-                                                                  ? languagesController.tr(
-                                                                      "PENDING",
-                                                                    )
-                                                                  : data.status
-                                                                            .toString() ==
+                                                      child: Center(
+                                                        child:
+                                                            data.status
+                                                                    .toString() ==
+                                                                "0"
+                                                            ? Lottie.asset(
+                                                                "assets/loties/pending.json",
+                                                                width: 45,
+                                                                height: 45,
+                                                                fit: BoxFit
+                                                                    .contain,
+                                                                repeat: true,
+                                                              )
+                                                            : Image.asset(
+                                                                data.status.toString() ==
                                                                         "1"
-                                                                  ? languagesController.tr(
-                                                                      "CONFIRMED",
-                                                                    )
-                                                                  : languagesController.tr(
-                                                                      "REJECTED",
-                                                                    ),
-                                                              style: TextStyle(
-                                                                fontSize: 12,
-                                                                color: Colors
-                                                                    .black,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w600,
+                                                                    ? "assets/icons/confirmed.png"
+                                                                    : "assets/icons/rejected.png",
+                                                                width: 32,
+                                                                height: 32,
+                                                                fit: BoxFit
+                                                                    .contain,
                                                               ),
-                                                            ),
-                                                          ],
-                                                        ),
                                                       ),
                                                     ),
                                                   ],
@@ -1611,6 +1641,7 @@ class _HomepagesState extends State<Homepages> {
                                   ),
                           ),
                         ),
+
                         SizedBox(height: 80),
                       ],
                     ),

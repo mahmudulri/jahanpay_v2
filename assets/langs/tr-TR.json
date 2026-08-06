@@ -350,7 +350,6 @@
     "ENTER_OPENING_BALANCE": "Açılış Bakiyesini Girin",
     "CREATE_OFFICE_NOW": "Ofisi Şimdi Oluştur",
     "ADD_NEW_OFFICE": "Yeni Ofis Ekle",
-    "YOU_OWE": "Borcunuz Var",
     "OWES_YOU": "Size Borçlu",
     "BALANCE_SETTLED": "Bakiye Kapatıldı",
     "TOTAL_RECEIVED": "Toplam Alınan",
@@ -383,5 +382,13 @@
     "NO_CURRENCY_FOUND": "Para birimi bulunamadı",
     "NO_OFFICE_FOUND": "Ofis bulunamadı",
     "SEARCH_AMOUNT": "Tutar ara",
-    "SELECT_COUNTER_PARTY": "Karşı tarafı seçin"
+    "SELECT_COUNTER_PARTY": "Karşı tarafı seçin",
+    "OFFICE_DETAILS": "Ofis Detayları",
+    "TOTAL_BALANCE": "Toplam Bakiye",
+    "YOU_OWE": "Borcunuz Var",
+    "YOU_ARE_OWED": "Alacağınız var",
+    "PLEASE_FILL_ALL_FIELDS": "Lütfen tüm alanları doldurun",
+    "CURRENCY_ADDED_SUCCESSFULLY": "Para birimi başarıyla eklendi",
+    "UNABLE_TO_ADD_CURRENCY": "Para birimi eklenemedi",
+    "DESCRIPTION": "Açıklama"
 }

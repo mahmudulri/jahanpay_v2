@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:jahanpay/global_controller/languages_controller.dart';
+import 'package:jahanpay/utils/colors.dart';
 import 'package:jahanpay/widgets/accountextfield.dart';
 import 'controllers/accounting_currency_controller.dart';
 import 'controllers/counter_party_controller.dart';
@@ -26,8 +27,12 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
   final OfficeListController officeListController =
       Get.find<OfficeListController>();
 
-  final CounterPartyController counterPartyController =
-      Get.find<CounterPartyController>();
+  // final CounterPartyController counterPartyController =
+  //     Get.find<CounterPartyController>();
+
+  final CounterPartyController counterPartyController = Get.put(
+    CounterPartyController(),
+  );
 
   final LanguagesController languageController =
       Get.find<LanguagesController>();
@@ -55,7 +60,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
     final double screenWidth = MediaQuery.of(context).size.width;
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.listbuilderboxColor,
       appBar: AppBar(
         title: Text(
           languageController.tr("CREATE_NEW_ACCOUNT"),
@@ -66,9 +71,9 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
           ),
         ),
         scrolledUnderElevation: 0,
-        surfaceTintColor: Colors.white,
+        surfaceTintColor: AppColors.listbuilderboxColor,
         elevation: 0,
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.listbuilderboxColor,
         centerTitle: true,
       ),
       body: Container(
@@ -78,7 +83,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFFFFFFFF), Color(0xFFC5E3FF)],
+            colors: [AppColors.secondaryColor, AppColors.primarycolor2],
           ),
         ),
         child: SafeArea(
@@ -104,27 +109,63 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
 
               const SizedBox(height: 15),
 
-              Accountextfield(
-                controller: formController.nameController,
-                label: languageController.tr("ACCOUNT_NAME"),
-                hint: languageController.tr("ENTER_ACCOUNT_NAME"),
-                height: 55,
-              ),
-
-              const SizedBox(height: 15),
-
-              Accountextfield(
-                keyboardType: const TextInputType.numberWithOptions(
-                  decimal: true,
-                  signed: false,
+              Container(
+                decoration: BoxDecoration(
+                  color: AppColors.listbuilderboxColor,
+                  borderRadius: BorderRadius.circular(12),
                 ),
-                controller: formController.openingBalanceController,
-                label: languageController.tr("OPENING_BALANCE"),
-                hint: languageController.tr("ENTER_OPENING_BALANCE"),
-                height: 55,
+                child: Theme(
+                  data: Theme.of(context).copyWith(
+                    inputDecorationTheme: const InputDecorationTheme(
+                      border: InputBorder.none,
+                      enabledBorder: InputBorder.none,
+                      focusedBorder: InputBorder.none,
+                      disabledBorder: InputBorder.none,
+                      errorBorder: InputBorder.none,
+                      focusedErrorBorder: InputBorder.none,
+                    ),
+                  ),
+                  child: Accountextfield(
+                    controller: formController.nameController,
+                    label: languageController.tr("ACCOUNT_NAME"),
+                    hint: languageController.tr("ENTER_ACCOUNT_NAME"),
+                    height: 68,
+                  ),
+                ),
               ),
 
-              const SizedBox(height: 15),
+              const SizedBox(height: 18),
+
+              Container(
+                decoration: BoxDecoration(
+                  color: AppColors.listbuilderboxColor,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Theme(
+                  data: Theme.of(context).copyWith(
+                    inputDecorationTheme: const InputDecorationTheme(
+                      border: InputBorder.none,
+                      enabledBorder: InputBorder.none,
+                      focusedBorder: InputBorder.none,
+                      disabledBorder: InputBorder.none,
+                      errorBorder: InputBorder.none,
+                      focusedErrorBorder: InputBorder.none,
+                    ),
+                  ),
+                  child: Accountextfield(
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                      signed: false,
+                    ),
+                    controller: formController.openingBalanceController,
+                    label: languageController.tr("OPENING_BALANCE"),
+                    hint: languageController.tr("ENTER_OPENING_BALANCE"),
+                    height: 68,
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 18),
 
               _buildNotesField(),
 
@@ -139,11 +180,19 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                     height: 55,
                     width: screenWidth,
                     decoration: BoxDecoration(
-                      image: const DecorationImage(
-                        image: AssetImage("assets/svg/abutton.webp"),
-                        fit: BoxFit.fill,
-                      ),
+                      color: AppColors.primaryColor,
                       borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: AppColors.primarycolor2,
+                        width: 1.3,
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppColors.primaryColor.withOpacity(0.28),
+                          blurRadius: 12,
+                          offset: const Offset(0, 5),
+                        ),
+                      ],
                     ),
                     child: Center(
                       child: formController.isLoading.value
@@ -161,7 +210,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                               languageController.tr("CREATE_NOW"),
                               style: TextStyle(
                                 color: Colors.white,
-                                fontWeight: FontWeight.w600,
+                                fontWeight: FontWeight.w700,
                                 fontSize: 18,
                               ),
                             ),
@@ -204,11 +253,11 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
               children: [
                 CircleAvatar(
                   radius: 17,
-                  backgroundColor: const Color(0xFFE4F2FF),
+                  backgroundColor: AppColors.secondaryColor,
                   child: Text(
                     _firstLetter(counterparty.name?.toString()),
                     style: TextStyle(
-                      color: const Color(0xFF075EAC),
+                      color: AppColors.primaryColor,
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                     ),
@@ -270,13 +319,13 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                   height: 34,
                   width: 34,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFE8F5E9),
+                    color: AppColors.buttonColor.withOpacity(0.12),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: const Icon(
                     Icons.business_rounded,
                     size: 19,
-                    color: Colors.green,
+                    color: AppColors.buttonColor,
                   ),
                 ),
 
@@ -337,13 +386,13 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                     vertical: 5,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFE4F2FF),
+                    color: AppColors.secondaryColor,
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Text(
                     currency.code ?? "--",
                     style: TextStyle(
-                      color: const Color(0xFF075EAC),
+                      color: AppColors.primaryColor,
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                     ),
@@ -416,7 +465,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
       style: TextStyle(color: Colors.black87, fontSize: 14),
       decoration: InputDecoration(
         filled: true,
-        fillColor: Colors.white,
+        fillColor: AppColors.listbuilderboxColor,
         labelText: languageController.tr("NOTES"),
         hintText: languageController.tr("ENTER_ACCOUNT_NOTES"),
         alignLabelWithHint: true,
@@ -428,11 +477,16 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: Colors.grey.shade400),
+          borderSide: BorderSide(
+            color: AppColors.primarycolor2.withOpacity(0.55),
+          ),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: Color(0xFF075EAC), width: 1.4),
+          borderSide: const BorderSide(
+            color: AppColors.primaryColor,
+            width: 1.4,
+          ),
         ),
       ),
     );
@@ -444,7 +498,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
   }) {
     return InputDecoration(
       filled: true,
-      fillColor: Colors.white,
+      fillColor: AppColors.listbuilderboxColor,
       labelText: label,
       hintText: hint,
       floatingLabelBehavior: FloatingLabelBehavior.always,
@@ -455,11 +509,13 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
       border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: Colors.grey.shade400),
+        borderSide: BorderSide(
+          color: AppColors.primarycolor2.withOpacity(0.55),
+        ),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: Color(0xFF075EAC), width: 1.4),
+        borderSide: const BorderSide(color: AppColors.primaryColor, width: 1.4),
       ),
     );
   }
@@ -469,7 +525,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
       height: 58,
       padding: const EdgeInsets.symmetric(horizontal: 13),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.listbuilderboxColor,
         border: Border.all(color: Colors.grey.shade400),
         borderRadius: BorderRadius.circular(12),
       ),
@@ -484,7 +540,10 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
           const SizedBox(
             height: 21,
             width: 21,
-            child: CircularProgressIndicator(strokeWidth: 2),
+            child: CircularProgressIndicator(
+              strokeWidth: 2,
+              color: AppColors.primaryColor,
+            ),
           ),
         ],
       ),

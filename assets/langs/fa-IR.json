@@ -350,7 +350,6 @@
     "ENTER_OPENING_BALANCE": "موجودی ابتدایی را وارد کنید",
     "CREATE_OFFICE_NOW": "اکنون دفتر را ایجاد کنید",
     "ADD_NEW_OFFICE": "افزودن دفتر جدید",
-    "YOU_OWE": "شما بدهکار هستید",
     "OWES_YOU": "به شما بدهکار است",
     "BALANCE_SETTLED": "حساب تسویه شده",
     "TOTAL_RECEIVED": "مجموع دریافتی",
@@ -383,5 +382,13 @@
     "NO_CURRENCY_FOUND": "هیچ ارزی یافت نشد",
     "NO_OFFICE_FOUND": "هیچ دفتری یافت نشد",
     "SEARCH_AMOUNT": "جستجوی مبلغ",
-    "SELECT_COUNTER_PARTY": "طرف حساب را انتخاب کنید"
+    "SELECT_COUNTER_PARTY": "طرف حساب را انتخاب کنید",
+    "OFFICE_DETAILS": "جزئیات دفتر",
+    "TOTAL_BALANCE": "مجموع موجودی",
+    "YOU_OWE": "من بدهکارم",
+    "YOU_ARE_OWED": "من طلبکارم",
+    "PLEASE_FILL_ALL_FIELDS": "لطفاً تمام فیلدها را تکمیل کنید",
+    "CURRENCY_ADDED_SUCCESSFULLY": "ارز با موفقیت اضافه شد",
+    "UNABLE_TO_ADD_CURRENCY": "افزودن ارز امکان‌پذیر نیست",
+    "DESCRIPTION": "توضیحات"
 }

@@ -4,8 +4,10 @@ import 'package:get_storage/get_storage.dart';
 import 'package:jahanpay/accounting/controllers/office_details_controller.dart';
 import 'package:jahanpay/accounting/screens/account_details_screen.dart';
 import '../global_controller/languages_controller.dart';
+import '../utils/colors.dart';
 import 'controllers/accounts_of_office_controller.dart';
 import 'controllers/transactions_of_office_controller.dart';
+import 'screens/create_account_screen2.dart';
 import 'screens/transaction_details_screen.dart';
 
 class ViewOfficeScreen extends StatefulWidget {
@@ -58,10 +60,10 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
 
   final GetStorage box = GetStorage();
 
-  static const Color primaryColor = Color(0xFF075EAC);
-  static const Color backgroundBlue = Color(0xFFC5E3FF);
-  static const Color softBlue = Color(0xFFD8EEFF);
-  static const Color greenColor = Color(0xFF159A67);
+  static const Color primaryColor = AppColors.primaryColor;
+  static const Color backgroundBlue = AppColors.primarycolor2;
+  static const Color softBlue = AppColors.secondaryColor;
+  static const Color greenColor = AppColors.buttonColor;
   static const Color redColor = Color(0xFFE74C5E);
   static const Color orangeColor = Color(0xFFFF8A3D);
 
@@ -276,7 +278,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
           width: double.infinity,
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: AppColors.listbuilderboxColor,
             borderRadius: BorderRadius.circular(18),
           ),
           child: SingleChildScrollView(
@@ -289,12 +291,12 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
                       width: 46,
                       height: 46,
                       decoration: BoxDecoration(
-                        color: const Color(0xFFE8F4FF),
+                        color: AppColors.secondaryColor,
                         borderRadius: BorderRadius.circular(13),
                       ),
                       child: const Icon(
                         Icons.business_rounded,
-                        color: primaryColor,
+                        color: AppColors.primaryColor,
                         size: 25,
                       ),
                     ),
@@ -389,7 +391,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
                             const Icon(
                               Icons.notes_rounded,
                               size: 17,
-                              color: primaryColor,
+                              color: AppColors.primaryColor,
                             ),
                             const SizedBox(width: 7),
                             Text(
@@ -447,7 +449,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
             maxHeight: MediaQuery.of(context).size.height * 0.82,
           ),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: AppColors.listbuilderboxColor,
             borderRadius: BorderRadius.circular(18),
           ),
           child: Column(
@@ -775,7 +777,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
     return DefaultTabController(
       length: 2,
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.listbuilderboxColor,
         appBar: _buildAppBar(),
         body: SafeArea(
           child: Container(
@@ -785,7 +787,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [Color(0xFFFFFFFF), backgroundBlue],
+                colors: [AppColors.secondaryColor, AppColors.primarycolor2],
               ),
             ),
             child: Obx(() {
@@ -813,7 +815,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
               }
 
               return RefreshIndicator(
-                color: primaryColor,
+                color: AppColors.primaryColor,
                 onRefresh: () async {
                   await Future.wait([
                     accountsofOfficeController.fetchdata(widget.id),
@@ -828,6 +830,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
                       _buildBalanceSummaryCard(
                         officeDetails ?? office,
                         officeBalanceSummary,
+                        officeDetailsData?.summary?.counts,
                       ),
                       const SizedBox(height: 12),
                       _buildTabBar(),
@@ -840,7 +843,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
                               if (transactionlistController.isLoading.value) {
                                 return const Center(
                                   child: CircularProgressIndicator(
-                                    color: primaryColor,
+                                    color: AppColors.primaryColor,
                                   ),
                                 );
                               }
@@ -860,22 +863,36 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
                       ),
                       GestureDetector(
                         onTap: () {
-                          // Get.to(() => CreateAccountScreen());
+                          Get.to(
+                            () => CreateAccountScreen2(
+                              officeId: int.parse(widget.id.toString()),
+                            ),
+                          );
                         },
                         child: Container(
                           height: 55,
                           width: double.maxFinite,
                           decoration: BoxDecoration(
-                            image: DecorationImage(
-                              image: AssetImage("assets/svg/abutton.webp"),
+                            color: AppColors.primaryColor,
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(
+                              color: AppColors.primarycolor2,
+                              width: 1.3,
                             ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: AppColors.primaryColor.withOpacity(0.28),
+                                blurRadius: 12,
+                                offset: const Offset(0, 5),
+                              ),
+                            ],
                           ),
                           child: Center(
                             child: Text(
                               languagesController.tr("ADD_NEW_ACCOUNT"),
                               style: TextStyle(
                                 color: Colors.white,
-                                fontWeight: FontWeight.w600,
+                                fontWeight: FontWeight.w700,
                                 fontSize: 18,
                               ),
                             ),
@@ -898,8 +915,8 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
     return AppBar(
       elevation: 0,
       scrolledUnderElevation: 0,
-      surfaceTintColor: Colors.white,
-      backgroundColor: Colors.white,
+      surfaceTintColor: AppColors.listbuilderboxColor,
+      backgroundColor: AppColors.listbuilderboxColor,
       leading: IconButton(
         onPressed: Get.back,
         icon: const Icon(
@@ -910,7 +927,9 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
       ),
       titleSpacing: 0,
       title: Text(
-        _text(widget.officeName, fallback: "Office Details"),
+        widget.officeName?.trim().isNotEmpty == true
+            ? widget.officeName!
+            : languagesController.tr("OFFICE_DETAILS"),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: const TextStyle(
@@ -925,74 +944,212 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
   Widget _buildBalanceSummaryCard(
     dynamic office,
     List<dynamic> balanceSummary,
+    dynamic counts,
   ) {
     if (balanceSummary.isEmpty) {
+      final int accountsCount = counts?.accounts ?? 0;
+      final int counterpartiesCount = counts?.counterparties ?? 0;
+
       return Container(
         width: double.infinity,
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(15),
-          border: Border.all(color: Colors.white),
+          color: AppColors.listbuilderboxColor,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: Colors.grey.shade200),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.07),
-              blurRadius: 12,
-              offset: const Offset(0, 4),
+              color: Colors.black.withOpacity(0.05),
+              blurRadius: 14,
+              offset: const Offset(0, 5),
             ),
           ],
         ),
         child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
-                Container(
-                  width: 35,
-                  height: 35,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFE8F4FF),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: const Icon(
-                    Icons.account_balance_wallet_outlined,
-                    color: primaryColor,
-                    size: 20,
-                  ),
+                const Icon(
+                  Icons.check_circle_outline_rounded,
+                  color: Color(0xFF667085),
+                  size: 21,
                 ),
-                const SizedBox(width: 9),
+                const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    languagesController.tr("BALANCE_SUMMARY"),
+                    languagesController.tr("BALANCE_SETTLED"),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                      color: Color(0xFF1D2733),
-                      fontSize: 13,
+                      color: Color(0xFF667085),
+                      fontSize: 15,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
                 ),
-                InkWell(
-                  onTap: () => _showOfficeDetails(office),
-                  borderRadius: BorderRadius.circular(20),
-                  child: Container(
-                    width: 35,
-                    height: 35,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFF1F6FA),
-                      shape: BoxShape.circle,
-                      border: Border.all(color: Colors.grey.shade200),
-                    ),
-                    child: const Icon(
-                      Icons.info_outline_rounded,
-                      color: primaryColor,
-                      size: 20,
+                Material(
+                  color: AppColors.secondaryColor,
+                  borderRadius: BorderRadius.circular(10),
+                  child: InkWell(
+                    onTap: () => _showOfficeDetails(office),
+                    borderRadius: BorderRadius.circular(10),
+                    child: const SizedBox(
+                      width: 38,
+                      height: 38,
+                      child: Icon(
+                        Icons.info_outline_rounded,
+                        color: Color(0xFF475467),
+                        size: 21,
+                      ),
                     ),
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 8),
+            Text(
+              "$accountsCount ${languagesController.tr("ACCOUNTS")}  •  "
+              "$counterpartiesCount ${languagesController.tr("COUNTER_PARTY")}",
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                color: Colors.grey.shade600,
+                fontSize: 12,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                Expanded(
+                  child: Container(
+                    height: 72,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 10,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.buttonColor.withOpacity(0.10),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 36,
+                          height: 36,
+                          decoration: BoxDecoration(
+                            color: AppColors.buttonColor.withOpacity(0.18),
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Icon(
+                            Icons.south_west_rounded,
+                            color: AppColors.buttonColor,
+                            size: 20,
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                languagesController.tr("TOTAL_I_RECEIVED"),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  color: Colors.grey.shade700,
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                              const SizedBox(height: 5),
+                              const Text(
+                                "0",
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  color: AppColors.buttonColor,
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Container(
+                    height: 72,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 10,
+                    ),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFFEFF1),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 36,
+                          height: 36,
+                          decoration: const BoxDecoration(
+                            color: Color(0xFFFFDBDE),
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Icon(
+                            Icons.north_east_rounded,
+                            color: Color(0xFFEF4444),
+                            size: 20,
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                languagesController.tr("TOTAL_I_PAID"),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  color: Colors.grey.shade700,
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                              const SizedBox(height: 5),
+                              const Text(
+                                "0",
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  color: Color(0xFFDC2626),
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
             Text(
               languagesController.tr("NO_BALANCE_SUMMARY_FOUND"),
+              textAlign: TextAlign.center,
               style: TextStyle(color: Colors.grey.shade500, fontSize: 11),
             ),
           ],
@@ -1010,114 +1167,116 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
 
       final String currencyCode = _text(
         selectedBalance.currencyCode,
-        fallback: "--",
+        fallback: "",
       );
 
       final double netBalance =
           double.tryParse(selectedBalance.netBalance?.toString() ?? "0") ?? 0;
+
       final double receivableBalance =
           double.tryParse(
             selectedBalance.receivableBalance?.toString() ?? "0",
           ) ??
           0;
+
       final double payableBalance =
           double.tryParse(selectedBalance.payableBalance?.toString() ?? "0") ??
           0;
 
-      final bool isReceivable = netBalance >= 0;
+      final bool isSettled = netBalance == 0;
+      final bool youAreOwed = netBalance > 0;
+
+      final String formattedNetBalance = currencyCode.isEmpty
+          ? _number(netBalance.abs())
+          : "${_number(netBalance.abs())} $currencyCode";
+
+      final String balanceRelationText;
+      final Color balanceRelationColor;
+      final IconData balanceRelationIcon;
+
+      if (isSettled) {
+        balanceRelationText = languagesController.tr("BALANCE_SETTLED");
+        balanceRelationColor = const Color(0xFF667085);
+        balanceRelationIcon = Icons.check_circle_outline_rounded;
+      } else if (youAreOwed) {
+        balanceRelationText = languagesController.tr("YOU_ARE_OWED");
+        balanceRelationColor = const Color(0xFF159455);
+        balanceRelationIcon = Icons.south_west_rounded;
+      } else {
+        balanceRelationText = languagesController.tr("YOU_OWE");
+        balanceRelationColor = const Color(0xFFD92D20);
+        balanceRelationIcon = Icons.north_east_rounded;
+      }
+
+      final int accountsCount =
+          counts?.accounts ??
+          int.tryParse(_number(selectedBalance.accountsCount)) ??
+          0;
+
+      final int counterpartiesCount = counts?.counterparties ?? 0;
 
       return Container(
         width: double.infinity,
-        padding: const EdgeInsets.fromLTRB(12, 12, 12, 10),
+        padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(15),
-          border: Border.all(color: Colors.white),
+          color: AppColors.listbuilderboxColor,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: Colors.grey.shade200),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.07),
-              blurRadius: 12,
-              offset: const Offset(0, 4),
+              color: Colors.black.withOpacity(0.05),
+              blurRadius: 14,
+              offset: const Offset(0, 5),
             ),
           ],
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
-                Container(
-                  width: 35,
-                  height: 35,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFE8F4FF),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: const Icon(
-                    Icons.account_balance_wallet_outlined,
-                    color: primaryColor,
-                    size: 20,
+                Icon(
+                  balanceRelationIcon,
+                  color: balanceRelationColor,
+                  size: 21,
+                ),
+                const SizedBox(width: 8),
+                Text(
+                  balanceRelationText,
+                  style: TextStyle(
+                    color: balanceRelationColor,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
-                const SizedBox(width: 9),
+                const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    languagesController.tr("BALANCE_SUMMARY"),
-                    style: const TextStyle(
-                      color: Color(0xFF1D2733),
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-                InkWell(
-                  onTap: () => _showOfficeDetails(office),
-                  borderRadius: BorderRadius.circular(20),
-                  child: Container(
-                    width: 35,
-                    height: 35,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFF1F6FA),
-                      shape: BoxShape.circle,
-                      border: Border.all(color: Colors.grey.shade200),
-                    ),
-                    child: const Icon(
-                      Icons.info_outline_rounded,
-                      color: primaryColor,
-                      size: 20,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Flexible(
-                  child: Text(
-                    "$currencyCode ${_number(netBalance.abs())}",
+                    isSettled ? formattedNetBalance : formattedNetBalance,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: Color(0xFF414C5B),
-                      fontSize: 27,
+                    style: TextStyle(
+                      color: balanceRelationColor,
+                      fontSize: 23,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
                 ),
-                const SizedBox(width: 8),
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 4),
-                  child: Text(
-                    isReceivable
-                        ? languagesController.tr("TOTAL_I_PAID")
-                        : languagesController.tr("TOTAL_I_RECEIVED"),
-                    style: const TextStyle(
-                      color: Color(0xFF455160),
-                      fontSize: 14,
-                      fontWeight: FontWeight.w400,
+                Material(
+                  color: AppColors.secondaryColor,
+                  borderRadius: BorderRadius.circular(10),
+                  child: InkWell(
+                    onTap: () => _showOfficeDetails(office),
+                    borderRadius: BorderRadius.circular(10),
+                    child: const SizedBox(
+                      width: 38,
+                      height: 38,
+                      child: Icon(
+                        Icons.info_outline_rounded,
+                        color: Color(0xFF475467),
+                        size: 21,
+                      ),
                     ),
                   ),
                 ),
@@ -1125,76 +1284,157 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
             ),
             const SizedBox(height: 8),
             Text(
-              "${_number(selectedBalance.accountsCount)} ${languagesController.tr("ACCOUNTS")}",
+              "$accountsCount ${languagesController.tr("ACCOUNTS")}  •  "
+              "$counterpartiesCount ${languagesController.tr("COUNTER_PARTY")}",
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 color: Colors.grey.shade600,
-                fontSize: 11,
-                fontWeight: FontWeight.w400,
+                fontSize: 12,
+                fontWeight: FontWeight.w500,
               ),
             ),
-            const SizedBox(height: 14),
-            Container(
-              decoration: BoxDecoration(
-                color: const Color(0xFFF8FAFD),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              clipBehavior: Clip.antiAlias,
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 12,
-                      ),
-                      color: const Color(0xFFFFC107),
-                      child: Text(
-                        "${_number(payableBalance)} ${languagesController.tr("RECEIVED")}",
-                        textAlign: TextAlign.center,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          color: Color(0xFF344054),
-                          fontSize: 14,
-                          fontWeight: FontWeight.w500,
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                Expanded(
+                  child: Container(
+                    height: 72,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 10,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.buttonColor.withOpacity(0.10),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 36,
+                          height: 36,
+                          decoration: BoxDecoration(
+                            color: AppColors.buttonColor.withOpacity(0.18),
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Icon(
+                            Icons.south_west_rounded,
+                            color: AppColors.buttonColor,
+                            size: 20,
+                          ),
                         ),
-                      ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                languagesController.tr("TOTAL_I_RECEIVED"),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  color: Colors.grey.shade700,
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                              const SizedBox(height: 5),
+                              Text(
+                                currencyCode.isEmpty
+                                    ? _number(receivableBalance.abs())
+                                    : "$currencyCode ${_number(receivableBalance.abs())}",
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  color: AppColors.buttonColor,
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                  Expanded(
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 12,
-                      ),
-                      color: Colors.white,
-                      child: Text(
-                        "${_number(receivableBalance)} ${languagesController.tr("PAID")}",
-                        textAlign: TextAlign.center,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          color: Color(0xFF455160),
-                          fontSize: 14,
-                          fontWeight: FontWeight.w500,
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Container(
+                    height: 72,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 10,
+                    ),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFFEFF1),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 36,
+                          height: 36,
+                          decoration: const BoxDecoration(
+                            color: Color(0xFFFFDBDE),
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Icon(
+                            Icons.north_east_rounded,
+                            color: Color(0xFFEF4444),
+                            size: 20,
+                          ),
                         ),
-                      ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                languagesController.tr("TOTAL_I_PAID"),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  color: Colors.grey.shade700,
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                              const SizedBox(height: 5),
+                              Text(
+                                currencyCode.isEmpty
+                                    ? _number(payableBalance.abs())
+                                    : "$currencyCode ${_number(payableBalance.abs())}",
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  color: Color(0xFFDC2626),
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
-            const SizedBox(height: 11),
+            const SizedBox(height: 10),
             SizedBox(
-              height: 40,
+              height: 42,
               child: LayoutBuilder(
                 builder: (context, constraints) {
                   return SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
-                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    padding: const EdgeInsets.symmetric(horizontal: 2),
                     child: ConstrainedBox(
                       constraints: BoxConstraints(
-                        minWidth: constraints.maxWidth - 16,
+                        minWidth: constraints.maxWidth,
                       ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -1204,9 +1444,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
                               selectedBalanceCurrencyIndex.value == index;
 
                           return Padding(
-                            padding: EdgeInsets.only(
-                              right: index == balanceSummary.length - 1 ? 0 : 8,
-                            ),
+                            padding: const EdgeInsets.symmetric(horizontal: 4),
                             child: InkWell(
                               onTap: () {
                                 selectedBalanceCurrencyIndex.value = index;
@@ -1216,37 +1454,28 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
                                 duration: const Duration(milliseconds: 200),
                                 alignment: Alignment.center,
                                 padding: const EdgeInsets.symmetric(
-                                  horizontal: 16,
-                                  vertical: 8,
+                                  horizontal: 22,
+                                  vertical: 10,
                                 ),
                                 decoration: BoxDecoration(
                                   color: isSelected
-                                      ? primaryColor
-                                      : const Color(0xFFF1F4F8),
+                                      ? AppColors.primaryColor
+                                      : AppColors.secondaryColor,
                                   borderRadius: BorderRadius.circular(10),
                                   border: Border.all(
                                     color: isSelected
-                                        ? primaryColor
-                                        : Colors.grey.shade300,
-                                  ),
-                                  boxShadow: isSelected
-                                      ? [
-                                          BoxShadow(
-                                            color: primaryColor.withOpacity(
-                                              0.20,
-                                            ),
-                                            blurRadius: 8,
-                                            offset: const Offset(0, 3),
+                                        ? AppColors.primaryColor
+                                        : AppColors.primarycolor2.withOpacity(
+                                            0.35,
                                           ),
-                                        ]
-                                      : null,
+                                  ),
                                 ),
                                 child: Text(
                                   _text(balance.currencyCode, fallback: "--"),
                                   style: TextStyle(
                                     color: isSelected
                                         ? Colors.white
-                                        : const Color(0xFF455160),
+                                        : AppColors.primaryColor,
                                     fontSize: 12,
                                     fontWeight: FontWeight.w600,
                                   ),
@@ -1273,14 +1502,14 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
       width: double.infinity,
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
-        color: softBlue,
+        color: AppColors.secondaryColor,
         borderRadius: BorderRadius.circular(12),
       ),
       child: TabBar(
         indicatorSize: TabBarIndicatorSize.tab,
         dividerColor: Colors.transparent,
         labelColor: Colors.white,
-        unselectedLabelColor: primaryColor,
+        unselectedLabelColor: AppColors.primaryColor,
         labelStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
         unselectedLabelStyle: const TextStyle(
           fontSize: 14,
@@ -1290,7 +1519,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
           gradient: const LinearGradient(
             begin: Alignment.centerLeft,
             end: Alignment.centerRight,
-            colors: [Color(0xFFFFB36B), Color(0xFFE74CD8), Color(0xFF7C5CFF)],
+            colors: [AppColors.primaryColor, AppColors.primarycolor2],
           ),
           borderRadius: BorderRadius.circular(9),
           boxShadow: [
@@ -1370,9 +1599,9 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
             margin: const EdgeInsets.only(bottom: 9),
             padding: const EdgeInsets.all(13),
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.95),
+              color: AppColors.listbuilderboxColor.withOpacity(0.95),
               borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: Colors.white),
+              border: Border.all(color: AppColors.listbuilderboxColor),
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withOpacity(0.05),
@@ -1387,7 +1616,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
                   width: 46,
                   height: 46,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFE8F4FF),
+                    color: AppColors.secondaryColor,
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Center(
@@ -1396,7 +1625,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        color: primaryColor,
+                        color: AppColors.primaryColor,
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
                       ),
@@ -1432,7 +1661,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
                       Text(
                         accountType.toUpperCase(),
                         style: const TextStyle(
-                          color: primaryColor,
+                          color: AppColors.primaryColor,
                           fontSize: 9,
                           fontWeight: FontWeight.w600,
                         ),
@@ -1525,9 +1754,9 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
             margin: const EdgeInsets.only(bottom: 9),
             padding: const EdgeInsets.all(13),
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.95),
+              color: AppColors.listbuilderboxColor.withOpacity(0.95),
               borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: Colors.white),
+              border: Border.all(color: AppColors.listbuilderboxColor),
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withOpacity(0.05),
@@ -1655,7 +1884,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
 
   Widget _buildErrorView() {
     return RefreshIndicator(
-      color: primaryColor,
+      color: AppColors.primaryColor,
       onRefresh: () async {
         await Future.wait([
           accountsofOfficeController.fetchdata(widget.id),
@@ -1703,7 +1932,7 @@ class _ViewOfficeScreenState extends State<ViewOfficeScreen> {
                   },
                   style: ElevatedButton.styleFrom(
                     elevation: 0,
-                    backgroundColor: primaryColor,
+                    backgroundColor: AppColors.primaryColor,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(
                       horizontal: 18,

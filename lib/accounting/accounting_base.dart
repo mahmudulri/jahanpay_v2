@@ -36,7 +36,7 @@ class _AccountingBaseScreenState extends State<AccountingBaseScreen> {
     AccountsPage(),
     CounterParty(),
     Alltransactions(),
-    Inventory(),
+    // Inventory(),
   ];
 
   @override
@@ -156,13 +156,13 @@ class _AccountingBaseScreenState extends State<AccountingBaseScreen> {
                         label: languagesController.tr("TRANSACTIONS"),
                       ),
                     ),
-                    Expanded(
-                      child: _navItem(
-                        icon: Icons.inventory_2,
-                        index: 4,
-                        label: languagesController.tr("INVENTORY"),
-                      ),
-                    ),
+                    // Expanded(
+                    //   child: _navItem(
+                    //     icon: Icons.inventory_2,
+                    //     index: 4,
+                    //     label: languagesController.tr("INVENTORY"),
+                    //   ),
+                    // ),
                   ],
                 ),
               ),

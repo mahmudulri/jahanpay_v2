@@ -4,12 +4,7 @@ import 'package:get/get.dart';
 import '../global_controller/languages_controller.dart';
 
 class DefaultButton extends StatelessWidget {
-  DefaultButton({
-    super.key,
-    this.buttonName,
-    this.mycolor,
-    this.onpressed,
-  });
+  DefaultButton({super.key, this.buttonName, this.mycolor, this.onpressed});
 
   String? buttonName;
   Color? mycolor;
@@ -44,12 +39,7 @@ class DefaultButton extends StatelessWidget {
 }
 
 class CreditButton extends StatelessWidget {
-  CreditButton({
-    super.key,
-    this.buttonName,
-    this.mycolor,
-    this.onpressed,
-  });
+  CreditButton({super.key, this.buttonName, this.mycolor, this.onpressed});
 
   String? buttonName;
   Color? mycolor;
@@ -76,9 +66,7 @@ class CreditButton extends StatelessWidget {
                 "assets/icons/credit-transfer.png",
                 width: screenWidth * 0.10,
               ),
-              SizedBox(
-                width: 10,
-              ),
+              SizedBox(width: 10),
               Text(
                 buttonName.toString(),
                 style: TextStyle(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:jahanpay/global_controller/languages_controller.dart';
+import 'package:jahanpay/utils/colors.dart';
 import 'controllers/party_accountslist_controller.dart';
 
 class ViewCounterPartyScreen extends StatefulWidget {
@@ -61,16 +62,16 @@ class _ViewCounterPartyScreenState extends State<ViewCounterPartyScreen> {
 
     switch (type) {
       case 'customer':
-        return const Color(0xFF2678E9);
+        return AppColors.primaryColor;
 
       case 'supplier':
-        return const Color(0xFFE78A24);
+        return AppColors.primarycolor2;
 
       case 'both':
-        return const Color(0xFF7557D5);
+        return AppColors.primarycolor2;
 
       default:
-        return const Color(0xFF527086);
+        return AppColors.primaryColor;
     }
   }
 
@@ -83,7 +84,7 @@ class _ViewCounterPartyScreenState extends State<ViewCounterPartyScreen> {
     }
 
     if (parsedBalance > 0) {
-      return const Color(0xFF15885D);
+      return AppColors.buttonColor;
     }
 
     return const Color(0xFF536170);
@@ -95,7 +96,7 @@ class _ViewCounterPartyScreenState extends State<ViewCounterPartyScreen> {
       width: 40,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: const Color(0xFFF3F6F9),
+        color: AppColors.secondaryColor,
         borderRadius: BorderRadius.circular(12),
       ),
       child: Image.asset(assetPath, height: 23, width: 23),
@@ -113,9 +114,11 @@ class _ViewCounterPartyScreenState extends State<ViewCounterPartyScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8FAFC),
+        color: AppColors.secondaryColor,
         borderRadius: BorderRadius.circular(13),
-        border: Border.all(color: const Color(0xFFEDF1F5)),
+        border: Border.all(
+          color: AppColors.primarycolor2.withValues(alpha: 0.20),
+        ),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -127,7 +130,7 @@ class _ViewCounterPartyScreenState extends State<ViewCounterPartyScreen> {
             decoration: BoxDecoration(
               color:
                   iconBackground ??
-                  const Color(0xFF2678E9).withValues(alpha: 0.08),
+                  AppColors.primaryColor.withValues(alpha: 0.08),
               borderRadius: BorderRadius.circular(10),
             ),
             child: Icon(
@@ -175,9 +178,11 @@ class _ViewCounterPartyScreenState extends State<ViewCounterPartyScreen> {
       width: double.infinity,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.listbuilderboxColor,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFE7EDF3)),
+        border: Border.all(
+          color: AppColors.primarycolor2.withValues(alpha: 0.28),
+        ),
         boxShadow: [
           BoxShadow(
             color: const Color(0xFF41617D).withValues(alpha: 0.07),
@@ -250,7 +255,7 @@ class _ViewCounterPartyScreenState extends State<ViewCounterPartyScreen> {
                               style: TextStyle(
                                 fontSize: 11.5,
                                 fontWeight: FontWeight.w500,
-                                color: const Color(0xFF0D8A63),
+                                color: AppColors.buttonColor,
                               ),
                             ),
                           ),
@@ -294,10 +299,8 @@ class _ViewCounterPartyScreenState extends State<ViewCounterPartyScreen> {
                   icon: Icons.payments_outlined,
                   label: languagesController.tr("CURRENCY"),
                   value: _displayValue(widget.defaultCurrency),
-                  iconColor: const Color(0xFF16855C),
-                  iconBackground: const Color(
-                    0xFF16855C,
-                  ).withValues(alpha: 0.08),
+                  iconColor: AppColors.buttonColor,
+                  iconBackground: AppColors.buttonColor.withValues(alpha: 0.08),
                 ),
               ),
             ],
@@ -333,13 +336,13 @@ class _ViewCounterPartyScreenState extends State<ViewCounterPartyScreen> {
             height: 34,
             width: 34,
             decoration: BoxDecoration(
-              color: const Color(0xFF2678E9).withValues(alpha: 0.09),
+              color: AppColors.primaryColor.withValues(alpha: 0.09),
               borderRadius: BorderRadius.circular(10),
             ),
             child: const Icon(
               Icons.account_balance_wallet_outlined,
               size: 19,
-              color: Color(0xFF2678E9),
+              color: AppColors.primaryColor,
             ),
           ),
           const SizedBox(width: 9),
@@ -380,7 +383,7 @@ class _ViewCounterPartyScreenState extends State<ViewCounterPartyScreen> {
               height: 76,
               width: 76,
               decoration: BoxDecoration(
-                color: const Color(0xFFF2F6FA),
+                color: AppColors.secondaryColor,
                 borderRadius: BorderRadius.circular(23),
               ),
               child: const Icon(
@@ -414,9 +417,11 @@ class _ViewCounterPartyScreenState extends State<ViewCounterPartyScreen> {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
-        color: const Color(0xFFFAFCFE),
+        color: AppColors.listbuilderboxColor,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE6ECF2)),
+        border: Border.all(
+          color: AppColors.primarycolor2.withValues(alpha: 0.24),
+        ),
       ),
       child: Material(
         color: Colors.transparent,
@@ -431,13 +436,13 @@ class _ViewCounterPartyScreenState extends State<ViewCounterPartyScreen> {
                     height: 43,
                     width: 43,
                     decoration: BoxDecoration(
-                      color: const Color(0xFF2678E9).withValues(alpha: 0.09),
+                      color: AppColors.primaryColor.withValues(alpha: 0.09),
                       borderRadius: BorderRadius.circular(13),
                     ),
                     child: const Icon(
                       Icons.account_balance_wallet_outlined,
                       size: 22,
-                      color: Color(0xFF2678E9),
+                      color: AppColors.primaryColor,
                     ),
                   ),
                   const SizedBox(width: 11),
@@ -480,7 +485,10 @@ class _ViewCounterPartyScreenState extends State<ViewCounterPartyScreen> {
                 ],
               ),
               const SizedBox(height: 11),
-              Container(height: 1, color: const Color(0xFFEDF1F5)),
+              Container(
+                height: 1,
+                color: AppColors.primarycolor2.withValues(alpha: 0.18),
+              ),
               const SizedBox(height: 10),
               Row(
                 children: [
@@ -549,9 +557,11 @@ class _ViewCounterPartyScreenState extends State<ViewCounterPartyScreen> {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.listbuilderboxColor,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFE7EDF3)),
+        border: Border.all(
+          color: AppColors.primarycolor2.withValues(alpha: 0.28),
+        ),
         boxShadow: [
           BoxShadow(
             color: const Color(0xFF41617D).withValues(alpha: 0.06),
@@ -568,7 +578,11 @@ class _ViewCounterPartyScreenState extends State<ViewCounterPartyScreen> {
             Expanded(
               child: Obx(() {
                 if (accountslistController.isLoading.value) {
-                  return const Center(child: CircularProgressIndicator());
+                  return const Center(
+                    child: CircularProgressIndicator(
+                      color: AppColors.primaryColor,
+                    ),
+                  );
                 }
 
                 if (accountslistController.accountlist.isEmpty) {
@@ -598,11 +612,11 @@ class _ViewCounterPartyScreenState extends State<ViewCounterPartyScreen> {
     final Size screenSize = MediaQuery.of(context).size;
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.listbuilderboxColor,
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
+        backgroundColor: AppColors.listbuilderboxColor,
+        surfaceTintColor: AppColors.listbuilderboxColor,
         scrolledUnderElevation: 0,
         elevation: 0,
         titleSpacing: 13,
@@ -617,7 +631,7 @@ class _ViewCounterPartyScreenState extends State<ViewCounterPartyScreen> {
                 width: 39,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF3F6F9),
+                  color: AppColors.secondaryColor,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: const Icon(
@@ -659,7 +673,7 @@ class _ViewCounterPartyScreenState extends State<ViewCounterPartyScreen> {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFFFFFFFF), Color(0xFFD3E9FC)],
+            colors: [AppColors.secondaryColor, AppColors.primarycolor2],
           ),
         ),
         child: SafeArea(

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:jahanpay/global_controller/languages_controller.dart';
+import 'package:jahanpay/utils/colors.dart';
 import '../controllers/account_details_controller.dart';
 import '../controllers/make_transaction_controller.dart';
 import '../controllers/transactions_of_account_controller.dart';
@@ -62,7 +63,7 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
     return SafeArea(
       top: false,
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.listbuilderboxColor,
         appBar: AppBar(
           title: Text(
             languageController.tr("ACCOUNT_DETAILS"),
@@ -72,8 +73,8 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
               fontWeight: FontWeight.w500,
             ),
           ),
-          backgroundColor: Colors.white,
-          surfaceTintColor: Colors.white,
+          backgroundColor: AppColors.listbuilderboxColor,
+          surfaceTintColor: AppColors.listbuilderboxColor,
           scrolledUnderElevation: 0,
           elevation: 0,
           centerTitle: true,
@@ -85,7 +86,7 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [Color(0xFFFFFFFF), Color(0xFFC5E3FF)],
+              colors: [AppColors.secondaryColor, AppColors.primarycolor2],
             ),
           ),
           child: Padding(
@@ -98,13 +99,13 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                       height: 190,
                       width: double.infinity,
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: AppColors.listbuilderboxColor,
                         borderRadius: BorderRadius.circular(13),
                         border: Border.all(color: Colors.grey.shade200),
                       ),
                       child: const Center(
                         child: CircularProgressIndicator(
-                          color: Color(0xFF075EAC),
+                          color: AppColors.primaryColor,
                         ),
                       ),
                     );
@@ -122,7 +123,7 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                         vertical: 30,
                       ),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: AppColors.listbuilderboxColor,
                         borderRadius: BorderRadius.circular(13),
                         border: Border.all(color: Colors.grey.shade200),
                       ),
@@ -133,12 +134,12 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                             height: 54,
                             width: 54,
                             decoration: BoxDecoration(
-                              color: const Color(0xFFEAF4FF),
+                              color: AppColors.secondaryColor,
                               borderRadius: BorderRadius.circular(15),
                             ),
                             child: const Icon(
                               Icons.account_balance_wallet_outlined,
-                              color: Color(0xFF075EAC),
+                              color: AppColors.primaryColor,
                               size: 27,
                             ),
                           ),
@@ -209,46 +210,35 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                           (balanceStatus.isEmpty && currentBalance < 0));
 
                   final String balanceRelationText;
+                  final Color balanceRelationColor;
+                  final IconData balanceRelationIcon;
 
                   if (isBalanceSettled) {
                     balanceRelationText = languagesController.tr(
                       "BALANCE_SETTLED",
                     );
+                    balanceRelationColor = const Color(0xFF667085);
+                    balanceRelationIcon = Icons.check_circle_outline_rounded;
                   } else if (youOweCounterparty) {
-                    balanceRelationText =
-                        "${languagesController.tr("YOU_OWE")} $accountName";
-                  } else if (counterpartyOwesYou) {
-                    balanceRelationText =
-                        "$accountName ${languagesController.tr("OWES_YOU")}";
+                    balanceRelationText = languagesController.tr("YOU_OWE");
+                    balanceRelationColor = const Color(0xFFD92D20);
+                    balanceRelationIcon = Icons.north_east_rounded;
                   } else {
                     balanceRelationText = languagesController.tr(
-                      "BALANCE_SETTLED",
+                      "YOU_ARE_OWED",
                     );
+                    balanceRelationColor = AppColors.buttonColor;
+                    balanceRelationIcon = Icons.south_west_rounded;
                   }
 
-                  final Color balanceRelationColor = isBalanceSettled
-                      ? const Color(0xFF667085)
-                      : youOweCounterparty
-                      ? const Color(0xFFE08A00)
-                      : const Color(0xFF159455);
-
-                  final Color balanceRelationBackground = isBalanceSettled
-                      ? const Color(0xFFF2F4F7)
-                      : youOweCounterparty
-                      ? const Color(0xFFFFF4E5)
-                      : const Color(0xFFE9F9F0);
-
-                  final IconData balanceRelationIcon = isBalanceSettled
-                      ? Icons.check_circle_outline_rounded
-                      : youOweCounterparty
-                      ? Icons.error_rounded
-                      : Icons.check_circle_rounded;
+                  final String formattedCurrentBalance =
+                      "$currencyCode ${_formatAmount(currentBalance.abs())}";
 
                   return Container(
                     width: double.infinity,
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: AppColors.listbuilderboxColor,
                       borderRadius: BorderRadius.circular(13),
                       border: Border.all(color: Colors.grey.shade200),
                       boxShadow: [
@@ -268,13 +258,13 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                               height: 42,
                               width: 42,
                               decoration: BoxDecoration(
-                                color: const Color(0xFFEAF4FF),
+                                color: AppColors.secondaryColor,
                                 borderRadius: BorderRadius.circular(11),
                               ),
                               child: const Icon(
                                 Icons.account_balance_wallet_outlined,
-                                color: Color(0xFF075EAC),
-                                size: 22,
+                                color: AppColors.primaryColor,
+                                size: 24,
                               ),
                             ),
                             const SizedBox(width: 11),
@@ -306,7 +296,7 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                               ),
                             ),
                             Material(
-                              color: const Color(0xFFF2F4F7),
+                              color: AppColors.secondaryColor,
                               borderRadius: BorderRadius.circular(10),
                               child: InkWell(
                                 onTap: () {
@@ -330,60 +320,33 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                           ],
                         ),
                         const SizedBox(height: 14),
-                        Column(
+                        Row(
                           children: [
+                            Icon(
+                              balanceRelationIcon,
+                              color: balanceRelationColor,
+                              size: 21,
+                            ),
+                            const SizedBox(width: 8),
                             Text(
-                              "${languagesController.tr("CURRENT_BALANCE")}",
+                              balanceRelationText,
                               style: TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w500,
-                                color: Colors.grey.shade600,
+                                color: balanceRelationColor,
+                                fontSize: 15,
+                                fontWeight: FontWeight.w600,
                               ),
                             ),
-                            const SizedBox(height: 3),
-                            Text(
-                              "$currencyCode ${_formatAmount(currentBalance.abs())}",
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                color: Color(0xFF344054),
-                                fontSize: 29,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                            const SizedBox(height: 8),
-                            Container(
-                              constraints: const BoxConstraints(maxWidth: 260),
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 12,
-                                vertical: 6,
-                              ),
-                              decoration: BoxDecoration(
-                                color: balanceRelationBackground,
-                                borderRadius: BorderRadius.circular(30),
-                              ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Icon(
-                                    balanceRelationIcon,
-                                    color: balanceRelationColor,
-                                    size: 17,
-                                  ),
-                                  const SizedBox(width: 5),
-                                  Flexible(
-                                    child: Text(
-                                      balanceRelationText,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: TextStyle(
-                                        color: balanceRelationColor,
-                                        fontSize: 11,
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                    ),
-                                  ),
-                                ],
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                formattedCurrentBalance,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  color: balanceRelationColor,
+                                  fontSize: 23,
+                                  fontWeight: FontWeight.w700,
+                                ),
                               ),
                             ),
                           ],
@@ -391,7 +354,7 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                         const SizedBox(height: 12),
                         Container(
                           decoration: BoxDecoration(
-                            color: const Color(0xFFF8FAFD),
+                            color: AppColors.secondaryColor,
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: Row(
@@ -406,7 +369,7 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                                     children: [
                                       const Icon(
                                         Icons.south_west_rounded,
-                                        color: Color(0xFF159455),
+                                        color: AppColors.buttonColor,
                                         size: 18,
                                       ),
                                       const SizedBox(width: 7),
@@ -431,7 +394,7 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                                               maxLines: 1,
                                               overflow: TextOverflow.ellipsis,
                                               style: TextStyle(
-                                                color: const Color(0xFF159455),
+                                                color: AppColors.buttonColor,
                                                 fontSize: 12,
                                                 fontWeight: FontWeight.w700,
                                               ),
@@ -483,7 +446,7 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                                               maxLines: 1,
                                               overflow: TextOverflow.ellipsis,
                                               style: TextStyle(
-                                                color: const Color(0xFF075EAC),
+                                                color: AppColors.primaryColor,
                                                 fontSize: 12,
                                                 fontWeight: FontWeight.w700,
                                               ),
@@ -539,13 +502,13 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                           vertical: 5,
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFEAF4FF),
+                          color: AppColors.secondaryColor,
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Text(
                           totalItems.toString(),
                           style: TextStyle(
-                            color: const Color(0xFF075EAC),
+                            color: AppColors.primaryColor,
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
                           ),
@@ -560,7 +523,7 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                     if (transactionListController.isLoading.value) {
                       return const Center(
                         child: CircularProgressIndicator(
-                          color: Color(0xFF075EAC),
+                          color: AppColors.primaryColor,
                         ),
                       );
                     }
@@ -581,7 +544,7 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                           vertical: 30,
                         ),
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: AppColors.listbuilderboxColor,
                           borderRadius: BorderRadius.circular(13),
                           border: Border.all(color: Colors.grey.shade200),
                         ),
@@ -592,12 +555,12 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                               height: 54,
                               width: 54,
                               decoration: BoxDecoration(
-                                color: const Color(0xFFEAF4FF),
+                                color: AppColors.secondaryColor,
                                 borderRadius: BorderRadius.circular(15),
                               ),
                               child: const Icon(
                                 Icons.receipt_long_outlined,
-                                color: Color(0xFF075EAC),
+                                color: AppColors.primaryColor,
                                 size: 27,
                               ),
                             ),
@@ -672,7 +635,7 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                           margin: const EdgeInsets.only(bottom: 7),
                           padding: const EdgeInsets.all(13),
                           decoration: BoxDecoration(
-                            color: Colors.white,
+                            color: AppColors.listbuilderboxColor,
                             borderRadius: BorderRadius.circular(13),
                             border: Border.all(color: Colors.grey.shade200),
                             boxShadow: [
@@ -696,7 +659,7 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                                 child: Icon(
                                   visual.icon,
                                   color: visual.iconColor,
-                                  size: 22,
+                                  size: 24,
                                 ),
                               ),
                               const SizedBox(width: 11),
@@ -801,7 +764,7 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                                         vertical: 8,
                                       ),
                                       decoration: BoxDecoration(
-                                        color: const Color(0xFFF8FAFD),
+                                        color: AppColors.secondaryColor,
                                         borderRadius: BorderRadius.circular(9),
                                       ),
                                       child: Row(
@@ -916,24 +879,31 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                 ),
                 Obx(
                   () => Container(
-                    height: 50,
+                    height: 56,
                     width: screenWidth,
                     child: Row(
                       children: [
                         Expanded(
                           child: Container(
                             decoration: BoxDecoration(
-                              gradient: const LinearGradient(
-                                colors: [
-                                  Color(0xFFFFB36B),
-                                  Color(0xFFE74CD8),
-                                  Color(0xFF7C5CFF),
-                                ],
+                              color: AppColors.primaryColor,
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(
+                                color: AppColors.primarycolor2,
+                                width: 1.4,
                               ),
-                              borderRadius: BorderRadius.circular(10),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: AppColors.primaryColor.withOpacity(
+                                    0.30,
+                                  ),
+                                  blurRadius: 12,
+                                  offset: const Offset(0, 5),
+                                ),
+                              ],
                             ),
                             child: Material(
-                              color: Colors.white.withOpacity(0.08),
+                              color: Colors.transparent,
                               borderRadius: BorderRadius.circular(8),
                               child: InkWell(
                                 onTap: () {
@@ -943,7 +913,7 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                                 },
                                 borderRadius: BorderRadius.circular(8),
                                 child: Container(
-                                  height: 48,
+                                  height: 52,
                                   alignment: Alignment.center,
                                   child: Row(
                                     mainAxisAlignment: MainAxisAlignment.center,
@@ -953,13 +923,13 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                                         color: Colors.white,
                                         size: 22,
                                       ),
-                                      const SizedBox(width: 6),
+                                      const SizedBox(width: 8),
                                       Text(
                                         "${languagesController.tr("I_PAY")}",
                                         style: TextStyle(
                                           color: Colors.white,
-                                          fontSize: 10,
-                                          fontWeight: FontWeight.w600,
+                                          fontSize: 13,
+                                          fontWeight: FontWeight.w700,
                                         ),
                                       ),
                                     ],
@@ -969,21 +939,28 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                             ),
                           ),
                         ),
-                        const SizedBox(width: 6),
+                        const SizedBox(width: 8),
                         Expanded(
                           child: Container(
                             decoration: BoxDecoration(
-                              gradient: const LinearGradient(
-                                colors: [
-                                  Color(0xFFFFB36B),
-                                  Color(0xFFE74CD8),
-                                  Color(0xFF7C5CFF),
-                                ],
+                              color: AppColors.buttonColor,
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(
+                                color: AppColors.buttonColor.withOpacity(0.75),
+                                width: 1.4,
                               ),
-                              borderRadius: BorderRadius.circular(10),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: AppColors.buttonColor.withOpacity(
+                                    0.30,
+                                  ),
+                                  blurRadius: 12,
+                                  offset: const Offset(0, 5),
+                                ),
+                              ],
                             ),
                             child: Material(
-                              color: Colors.white.withOpacity(0.08),
+                              color: Colors.transparent,
                               borderRadius: BorderRadius.circular(8),
                               child: InkWell(
                                 onTap: () {
@@ -993,7 +970,7 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                                 },
                                 borderRadius: BorderRadius.circular(8),
                                 child: Container(
-                                  height: 48,
+                                  height: 52,
                                   alignment: Alignment.center,
                                   child: Row(
                                     mainAxisAlignment: MainAxisAlignment.center,
@@ -1008,8 +985,8 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                                         "${languagesController.tr("I_RECEIVE")}",
                                         style: TextStyle(
                                           color: Colors.white,
-                                          fontSize: 10,
-                                          fontWeight: FontWeight.w600,
+                                          fontSize: 13,
+                                          fontWeight: FontWeight.w700,
                                         ),
                                       ),
                                     ],
@@ -1088,7 +1065,7 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
             width: double.infinity,
             constraints: const BoxConstraints(maxWidth: 480),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: AppColors.listbuilderboxColor,
               borderRadius: BorderRadius.circular(20),
             ),
             child: Form(
@@ -1281,12 +1258,12 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                         ),
                         suffixText: currencyCode,
                         suffixStyle: TextStyle(
-                          color: const Color(0xFF075EAC),
+                          color: AppColors.primaryColor,
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
                         ),
                         filled: true,
-                        fillColor: const Color(0xFFF8FAFD),
+                        fillColor: AppColors.secondaryColor,
                         contentPadding: const EdgeInsets.symmetric(
                           horizontal: 14,
                           vertical: 14,
@@ -1298,7 +1275,7 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(11),
                           borderSide: const BorderSide(
-                            color: Color(0xFF075EAC),
+                            color: AppColors.primaryColor,
                             width: 1.3,
                           ),
                         ),
@@ -1371,7 +1348,7 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                           "WRITE_TRANSACTION_DESCRIPTION",
                         ),
                         filled: true,
-                        fillColor: const Color(0xFFF8FAFD),
+                        fillColor: AppColors.secondaryColor,
                         contentPadding: const EdgeInsets.all(14),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(11),
@@ -1380,7 +1357,7 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(11),
                           borderSide: const BorderSide(
-                            color: Color(0xFF075EAC),
+                            color: AppColors.primaryColor,
                             width: 1.3,
                           ),
                         ),
@@ -1492,8 +1469,8 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                                 style: ElevatedButton.styleFrom(
                                   elevation: 0,
                                   backgroundColor: isPayable
-                                      ? const Color(0xFFE08A00)
-                                      : const Color(0xFF159455),
+                                      ? AppColors.primarycolor2
+                                      : AppColors.buttonColor,
                                   foregroundColor: Colors.white,
                                   disabledBackgroundColor: Colors.grey.shade300,
                                   shape: RoundedRectangleBorder(
@@ -1506,7 +1483,7 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                                         width: 21,
                                         child: CircularProgressIndicator(
                                           strokeWidth: 2.3,
-                                          color: Colors.white,
+                                          color: AppColors.listbuilderboxColor,
                                         ),
                                       )
                                     : Row(
@@ -1669,7 +1646,7 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
           child: Container(
             constraints: const BoxConstraints(maxHeight: 620),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: AppColors.listbuilderboxColor,
               borderRadius: BorderRadius.circular(18),
             ),
             child: Column(
@@ -1683,12 +1660,12 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                         height: 40,
                         width: 40,
                         decoration: BoxDecoration(
-                          color: const Color(0xFFEAF4FF),
+                          color: AppColors.secondaryColor,
                           borderRadius: BorderRadius.circular(11),
                         ),
                         child: const Icon(
                           Icons.account_balance_wallet_outlined,
-                          color: Color(0xFF075EAC),
+                          color: AppColors.primaryColor,
                           size: 21,
                         ),
                       ),
@@ -1731,7 +1708,7 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                                   height: 35,
                                   width: 35,
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFFF2F4F7),
+                                    color: AppColors.secondaryColor,
                                     borderRadius: BorderRadius.circular(9),
                                   ),
                                   child: Icon(
@@ -1795,7 +1772,7 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
                       },
                       style: ElevatedButton.styleFrom(
                         elevation: 0,
-                        backgroundColor: const Color(0xFF075EAC),
+                        backgroundColor: AppColors.primaryColor,
                         foregroundColor: Colors.white,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(11),
@@ -1827,14 +1804,14 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
       case "OPENING_BALANCE":
         return const TransactionVisual(
           icon: Icons.account_balance_wallet_outlined,
-          iconColor: Color(0xFF075EAC),
-          backgroundColor: Color(0xFFEAF4FF),
+          iconColor: AppColors.primaryColor,
+          backgroundColor: AppColors.secondaryColor,
         );
       case "RECEIVABLE":
-        return const TransactionVisual(
+        return TransactionVisual(
           icon: Icons.south_west_rounded,
-          iconColor: Color(0xFF159455),
-          backgroundColor: Color(0xFFE9F9F0),
+          iconColor: AppColors.buttonColor,
+          backgroundColor: AppColors.buttonColor.withOpacity(0.10),
         );
       case "RECEIVABLE_PAYMENT":
         return const TransactionVisual(
@@ -1845,14 +1822,14 @@ class _AccountDetailsScreenState extends State<AccountDetailsScreen> {
       case "PAYABLE":
         return const TransactionVisual(
           icon: Icons.north_east_rounded,
-          iconColor: Color(0xFFE08A00),
+          iconColor: AppColors.primarycolor2,
           backgroundColor: Color(0xFFFFF4E5),
         );
       case "PAYABLE_PAYMENT":
         return const TransactionVisual(
           icon: Icons.payment_rounded,
-          iconColor: Color(0xFF075EAC),
-          backgroundColor: Color(0xFFEAF4FF),
+          iconColor: AppColors.primaryColor,
+          backgroundColor: AppColors.secondaryColor,
         );
       case "ADJUSTMENT":
         return const TransactionVisual(

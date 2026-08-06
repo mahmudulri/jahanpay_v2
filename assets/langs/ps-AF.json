@@ -350,7 +350,6 @@
     "ENTER_OPENING_BALANCE": "پیل بیلانس دننه کړئ",
     "CREATE_OFFICE_NOW": "اوس دفتر جوړ کړئ",
     "ADD_NEW_OFFICE": "نوی دفتر اضافه کړئ",
-    "YOU_OWE": "تاسو پوروړي یاست",
     "OWES_YOU": "تاسو ته پوروړی دی",
     "BALANCE_SETTLED": "حساب تصفیه شوی",
     "TOTAL_RECEIVED": "ټول ترلاسه شوي",
@@ -383,5 +382,13 @@
     "NO_CURRENCY_FOUND": "هیڅ اسعار ونه موندل شول",
     "NO_OFFICE_FOUND": "هیڅ دفتر ونه موندل شو",
     "SEARCH_AMOUNT": "مبلغ ولټوئ",
-    "SELECT_COUNTER_PARTY": "حساب لوری وټاکئ"
+    "SELECT_COUNTER_PARTY": "حساب لوری وټاکئ",
+    "OFFICE_DETAILS": "د دفتر معلومات",
+    "TOTAL_BALANCE": "ټوله بیلانس",
+    "YOU_ARE_OWED": "تاسو طلبکار یاست",
+    "PLEASE_FILL_ALL_FIELDS": "مهرباني وکړئ ټولې خانې ډکې کړئ",
+    "CURRENCY_ADDED_SUCCESSFULLY": "اسعار په بریالیتوب سره اضافه شول",
+    "UNABLE_TO_ADD_CURRENCY": "د اسعارو اضافه کول ممکن نه دي",
+    "YOU_OWE": "تاسو پوروړي یاست",
+    "DESCRIPTION": "تفصیل"
 }

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:jahanpay/helpers/language_changer.dart';
 
 import '../../global_controller/languages_controller.dart';
+import '../../utils/colors.dart';
 import '../controllers/accounting_currency_controller.dart';
 import '../controllers/allaccount_list_controller.dart';
 import '../controllers/counter_party_controller.dart';
@@ -49,14 +51,14 @@ class _AccountsPageState extends State<AccountsPage> {
     return SafeArea(
       top: false,
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.listbuilderboxColor,
 
         appBar: AppBar(
           automaticallyImplyLeading: false,
           elevation: 0,
           scrolledUnderElevation: 0,
-          backgroundColor: Colors.white,
-          surfaceTintColor: Colors.white,
+          backgroundColor: AppColors.listbuilderboxColor,
+          surfaceTintColor: AppColors.listbuilderboxColor,
           titleSpacing: 15,
 
           title: Row(
@@ -87,11 +89,7 @@ class _AccountsPageState extends State<AccountsPage> {
               // ),
 
               // const SizedBox(width: 5),
-              CircleAvatar(
-                radius: 20,
-                backgroundColor: Colors.grey.shade100,
-                child: Image.asset("assets/icons/gridmenu.png", height: 25),
-              ),
+              const LanguageSelectorButton(size: 42, iconSize: 25),
             ],
           ),
         ),
@@ -104,7 +102,7 @@ class _AccountsPageState extends State<AccountsPage> {
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [Color(0xFFFFFFFF), Color(0xFFC5E3FF)],
+              colors: [AppColors.secondaryColor, AppColors.primarycolor2],
             ),
           ),
 
@@ -126,7 +124,7 @@ class _AccountsPageState extends State<AccountsPage> {
                         Expanded(
                           child: Container(
                             decoration: BoxDecoration(
-                              color: Colors.grey.shade200,
+                              color: AppColors.secondaryColor,
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: Center(
@@ -161,7 +159,7 @@ class _AccountsPageState extends State<AccountsPage> {
                           height: 55,
                           width: 55,
                           decoration: BoxDecoration(
-                            color: Colors.grey.shade200,
+                            color: AppColors.secondaryColor,
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: Padding(
@@ -195,12 +193,13 @@ class _AccountsPageState extends State<AccountsPage> {
                                           height: 72,
                                           width: 72,
                                           decoration: BoxDecoration(
-                                            color: Colors.white,
+                                            color:
+                                                AppColors.listbuilderboxColor,
                                             borderRadius: BorderRadius.circular(
                                               18,
                                             ),
                                             border: Border.all(
-                                              color: Colors.grey.shade200,
+                                              color: AppColors.secondaryColor,
                                             ),
                                           ),
                                           child: Icon(
@@ -257,10 +256,10 @@ class _AccountsPageState extends State<AccountsPage> {
                                       vertical: 10,
                                     ),
                                     decoration: BoxDecoration(
-                                      color: Colors.white,
+                                      color: AppColors.listbuilderboxColor,
                                       borderRadius: BorderRadius.circular(12),
                                       border: Border.all(
-                                        color: Colors.grey.shade200,
+                                        color: AppColors.secondaryColor,
                                         width: 1,
                                       ),
                                       boxShadow: [
@@ -278,7 +277,7 @@ class _AccountsPageState extends State<AccountsPage> {
                                           height: 44,
                                           alignment: Alignment.center,
                                           decoration: BoxDecoration(
-                                            color: const Color(0xFFEAF4FF),
+                                            color: AppColors.secondaryColor,
                                             borderRadius: BorderRadius.circular(
                                               11,
                                             ),
@@ -288,7 +287,7 @@ class _AccountsPageState extends State<AccountsPage> {
                                             maxLines: 1,
                                             overflow: TextOverflow.ellipsis,
                                             style: TextStyle(
-                                              color: const Color(0xFF075EAC),
+                                              color: AppColors.primaryColor,
                                               fontSize: 11,
                                               fontWeight: FontWeight.w600,
                                             ),
@@ -367,7 +366,7 @@ class _AccountsPageState extends State<AccountsPage> {
                                               maxLines: 1,
                                               overflow: TextOverflow.ellipsis,
                                               style: TextStyle(
-                                                color: const Color(0xFF075EAC),
+                                                color: AppColors.primaryColor,
                                                 fontSize: 14,
                                                 fontWeight: FontWeight.w700,
                                               ),
@@ -399,9 +398,8 @@ class _AccountsPageState extends State<AccountsPage> {
                       height: 55,
                       width: screenWidth,
                       decoration: BoxDecoration(
-                        image: DecorationImage(
-                          image: AssetImage("assets/svg/abutton.webp"),
-                        ),
+                        color: AppColors.buttonColor,
+                        borderRadius: BorderRadius.circular(12),
                       ),
                       child: Center(
                         child: Text(
@@ -436,7 +434,7 @@ class _AccountsPageState extends State<AccountsPage> {
           padding: const EdgeInsets.fromLTRB(18, 12, 18, 25),
 
           decoration: const BoxDecoration(
-            color: Colors.white,
+            color: AppColors.listbuilderboxColor,
             borderRadius: BorderRadius.only(
               topLeft: Radius.circular(22),
               topRight: Radius.circular(22),
@@ -462,12 +460,12 @@ class _AccountsPageState extends State<AccountsPage> {
                   children: [
                     CircleAvatar(
                       radius: 25,
-                      backgroundColor: const Color(0xFFE4F2FF),
+                      backgroundColor: AppColors.secondaryColor,
 
                       child: Text(
                         account.currencyCode ?? "--",
                         style: TextStyle(
-                          color: const Color(0xFF075EAC),
+                          color: AppColors.primaryColor,
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
                         ),
