@@ -54,6 +54,7 @@ class _SetSubresellerPinState extends State<SetSubresellerPin> {
     // ignore: deprecated_member_use
     return Scaffold(
       backgroundColor: Colors.white,
+      drawer: DrawerWidget(),
       key: _scaffoldKey,
       body: Container(
         height: screenHeight,
@@ -99,22 +100,26 @@ class _SetSubresellerPinState extends State<SetSubresellerPin> {
                         ),
                       ),
                       Spacer(),
-                      GestureDetector(
-                        onTap: () {
-                          CustomFullScreenSheet.show(context);
+                      Builder(
+                        builder: (context) {
+                          return GestureDetector(
+                            onTap: () {
+                              Scaffold.of(context).openDrawer();
+                            },
+                            child: Container(
+                              height: 42,
+                              width: 42,
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: Padding(
+                                padding: const EdgeInsets.all(8.0),
+                                child: Icon(Icons.menu, color: Colors.black),
+                              ),
+                            ),
+                          );
                         },
-                        child: Container(
-                          height: 42,
-                          width: 42,
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: Icon(Icons.menu, color: Colors.black),
-                          ),
-                        ),
                       ),
                     ],
                   ),

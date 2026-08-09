@@ -49,13 +49,6 @@ class _InternetPackState extends State<InternetPack> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    SystemChrome.setSystemUIOverlayStyle(
-      SystemUiOverlayStyle(
-        statusBarColor: Color(0xff011A52), // Status bar background color
-        statusBarIconBrightness: Brightness.light, // For Android
-        statusBarBrightness: Brightness.light, // For iOS
-      ),
-    );
   }
 
   @override
@@ -64,6 +57,7 @@ class _InternetPackState extends State<InternetPack> {
     var screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
       key: scaffoldKey,
+      drawer: DrawerWidget(),
       body: Container(
         height: screenHeight,
         width: screenWidth,
@@ -113,22 +107,22 @@ class _InternetPackState extends State<InternetPack> {
                         ),
                       ),
                       Spacer(),
-                      GestureDetector(
-                        onTap: () {
-                          CustomFullScreenSheet.show(context);
+                      Builder(
+                        builder: (context) {
+                          return GestureDetector(
+                            onTap: () {
+                              Scaffold.of(context).openDrawer();
+                            },
+                            child: const Padding(
+                              padding: EdgeInsets.all(8.0),
+                              child: Icon(
+                                Icons.menu,
+                                color: Colors.white,
+                                size: 30,
+                              ),
+                            ),
+                          );
                         },
-                        child: Container(
-                          height: 42,
-                          width: 42,
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: Icon(Icons.menu, color: Colors.black),
-                          ),
-                        ),
                       ),
                     ],
                   ),
@@ -218,9 +212,9 @@ class _InternetPackState extends State<InternetPack> {
                                       box.write("validity_type", "");
                                       box.write("company_id", "");
                                       box.write("search_tag", "");
-                                      mypagecontroller.openSubPage(
-                                        RechargeScreen(),
-                                      );
+                                      // mypagecontroller.openSubPage(
+                                      //   RechargeScreen(),
+                                      // );
                                     },
                                     child: Container(
                                       decoration: BoxDecoration(

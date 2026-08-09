@@ -25,6 +25,7 @@ class Termscondition extends StatelessWidget {
     var screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
       key: _scaffoldKey,
+      drawer: DrawerWidget(),
 
       onDrawerChanged: (isOpen) {
         drawerController.isOpen.value = isOpen;
@@ -77,14 +78,26 @@ class Termscondition extends StatelessWidget {
                         ),
                       ),
                       Spacer(),
-                      GestureDetector(
-                        onTap: () {
-                          _scaffoldKey.currentState?.openDrawer();
+                      Builder(
+                        builder: (context) {
+                          return GestureDetector(
+                            onTap: () {
+                              Scaffold.of(context).openDrawer();
+                            },
+                            child: Container(
+                              height: 42,
+                              width: 42,
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: Padding(
+                                padding: const EdgeInsets.all(8.0),
+                                child: Icon(Icons.menu, color: Colors.black),
+                              ),
+                            ),
+                          );
                         },
-                        child: Image.asset(
-                          "assets/icons/drawericon.png",
-                          height: 40,
-                        ),
                       ),
                     ],
                   ),

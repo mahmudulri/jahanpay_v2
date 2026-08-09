@@ -56,6 +56,7 @@ class _ChangeBalanceState extends State<ChangeBalance> {
     return Scaffold(
       backgroundColor: Colors.white,
       key: _scaffoldKey,
+      drawer: DrawerWidget(),
       body: Container(
         height: screenHeight,
         width: screenWidth,
@@ -102,22 +103,22 @@ class _ChangeBalanceState extends State<ChangeBalance> {
                         ),
                       ),
                       Spacer(),
-                      GestureDetector(
-                        onTap: () {
-                          CustomFullScreenSheet.show(context);
+                      Builder(
+                        builder: (context) {
+                          return GestureDetector(
+                            onTap: () {
+                              Scaffold.of(context).openDrawer();
+                            },
+                            child: const Padding(
+                              padding: EdgeInsets.all(8.0),
+                              child: Icon(
+                                Icons.menu,
+                                color: Colors.white,
+                                size: 30,
+                              ),
+                            ),
+                          );
                         },
-                        child: Container(
-                          height: 42,
-                          width: 42,
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: Icon(Icons.menu, color: Colors.black),
-                          ),
-                        ),
                       ),
                     ],
                   ),

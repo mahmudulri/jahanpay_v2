@@ -19,6 +19,7 @@ import 'package:jahanpay/pages/homepages.dart';
 import 'package:jahanpay/utils/colors.dart';
 import 'package:jahanpay/widgets/authtextfield.dart';
 import 'package:jahanpay/widgets/bottomsheet.dart';
+import 'package:jahanpay/widgets/drawer.dart';
 import '../controllers/commission_group_controller.dart';
 import '../widgets/custom_text.dart';
 
@@ -98,6 +99,7 @@ class _AddNewUserState extends State<AddNewUser> {
     return Scaffold(
       resizeToAvoidBottomInset: false,
       key: _scaffoldKey,
+      drawer: DrawerWidget(),
       body: Container(
         height: screenHeight,
         width: screenWidth,
@@ -144,22 +146,22 @@ class _AddNewUserState extends State<AddNewUser> {
                         ),
                       ),
                       Spacer(),
-                      GestureDetector(
-                        onTap: () {
-                          CustomFullScreenSheet.show(context);
+                      Builder(
+                        builder: (context) {
+                          return GestureDetector(
+                            onTap: () {
+                              Scaffold.of(context).openDrawer();
+                            },
+                            child: const Padding(
+                              padding: EdgeInsets.all(8.0),
+                              child: Icon(
+                                Icons.menu,
+                                color: Colors.white,
+                                size: 30,
+                              ),
+                            ),
+                          );
                         },
-                        child: Container(
-                          height: 42,
-                          width: 42,
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: Icon(Icons.menu, color: Colors.black),
-                          ),
-                        ),
                       ),
                     ],
                   ),

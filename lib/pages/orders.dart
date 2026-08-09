@@ -250,6 +250,7 @@ class _OrdersState extends State<Orders> {
         return Scaffold(
           resizeToAvoidBottomInset: false,
           key: _scaffoldKey,
+          drawer: DrawerWidget(),
           backgroundColor: Colors.white,
           body: Container(
             height: screenHeight,
@@ -318,18 +319,29 @@ class _OrdersState extends State<Orders> {
                             ),
                           ),
                           Spacer(),
-                          GestureDetector(
-                            onTap: () {
-                              CustomFullScreenSheet.show(context);
+                          Builder(
+                            builder: (context) {
+                              return GestureDetector(
+                                onTap: () {
+                                  Scaffold.of(context).openDrawer();
+                                },
+                                child: Container(
+                                  height: 42,
+                                  width: 42,
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: Icon(
+                                      Icons.menu,
+                                      color: Colors.black,
+                                    ),
+                                  ),
+                                ),
+                              );
                             },
-                            child: Padding(
-                              padding: const EdgeInsets.all(8.0),
-                              child: Icon(
-                                Icons.menu,
-                                color: Colors.white,
-                                size: 30,
-                              ),
-                            ),
                           ),
                         ],
                       ),

@@ -8,6 +8,7 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:jahanpay/controllers/drawer_controller.dart';
 import 'package:jahanpay/widgets/bottomsheet.dart';
+import 'package:jahanpay/widgets/drawer.dart';
 import 'package:lottie/lottie.dart';
 import 'package:jahanpay/controllers/country_list_controller.dart';
 import 'package:jahanpay/controllers/custom_history_controller.dart';
@@ -129,6 +130,7 @@ class _CreditTransferState extends State<CreditTransfer> {
       top: false,
       child: Scaffold(
         resizeToAvoidBottomInset: false,
+        drawer: DrawerWidget(),
         key: _scaffoldKey,
         body: Container(
           height: screenHeight,
@@ -181,22 +183,26 @@ class _CreditTransferState extends State<CreditTransfer> {
                           ),
                         ),
                         Spacer(),
-                        GestureDetector(
-                          onTap: () {
-                            CustomFullScreenSheet.show(context);
+                        Builder(
+                          builder: (context) {
+                            return GestureDetector(
+                              onTap: () {
+                                Scaffold.of(context).openDrawer();
+                              },
+                              child: Container(
+                                height: 42,
+                                width: 42,
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Icon(Icons.menu, color: Colors.black),
+                                ),
+                              ),
+                            );
                           },
-                          child: Container(
-                            height: 42,
-                            width: 42,
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: Padding(
-                              padding: const EdgeInsets.all(8.0),
-                              child: Icon(Icons.menu, color: Colors.black),
-                            ),
-                          ),
                         ),
                       ],
                     ),

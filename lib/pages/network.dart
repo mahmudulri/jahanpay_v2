@@ -192,6 +192,7 @@ class _NetworkState extends State<Network> {
         return Scaffold(
           resizeToAvoidBottomInset: false,
           key: _scaffoldKey,
+          drawer: DrawerWidget(),
           backgroundColor: Color(0xffF1F3FF),
           body: Container(
             height: screenHeight,
@@ -260,18 +261,29 @@ class _NetworkState extends State<Network> {
                             ),
                           ),
                           Spacer(),
-                          GestureDetector(
-                            onTap: () {
-                              CustomFullScreenSheet.show(context);
+                          Builder(
+                            builder: (context) {
+                              return GestureDetector(
+                                onTap: () {
+                                  Scaffold.of(context).openDrawer();
+                                },
+                                child: Container(
+                                  height: 42,
+                                  width: 42,
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: Icon(
+                                      Icons.menu,
+                                      color: Colors.black,
+                                    ),
+                                  ),
+                                ),
+                              );
                             },
-                            child: Padding(
-                              padding: const EdgeInsets.all(8.0),
-                              child: Icon(
-                                Icons.menu,
-                                color: Colors.white,
-                                size: 30,
-                              ),
-                            ),
                           ),
                         ],
                       ),

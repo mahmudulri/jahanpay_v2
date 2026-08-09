@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:intl/intl.dart';
+import 'package:jahanpay/widgets/drawer.dart';
 import '../global_controller/time_zone_controller.dart';
 import '../helpers/capture_image_helper.dart';
 import '../helpers/localtime_helper.dart';
@@ -61,6 +62,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
     var screenHeight = MediaQuery.of(context).size.height;
     var screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
+      drawer: DrawerWidget(),
       backgroundColor: Colors.grey[700],
       body: Container(
         decoration: BoxDecoration(

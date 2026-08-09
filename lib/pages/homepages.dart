@@ -25,7 +25,6 @@ import '../accounting/accounting_base.dart';
 import '../controllers/categories_list_controller.dart';
 import '../controllers/company_controller.dart';
 import '../controllers/conversation_controller.dart';
-import '../controllers/custom_recharge_controller.dart';
 import '../controllers/history_controller.dart';
 import '../controllers/slider_controller.dart';
 import '../global_controller/balance_controller.dart';
@@ -310,6 +309,7 @@ class _HomepagesState extends State<Homepages> {
         return SafeArea(
           top: false,
           child: Scaffold(
+            drawer: DrawerWidget(),
             key: _scaffoldKey,
             body: Container(
               height: screenHeight,
@@ -329,45 +329,45 @@ class _HomepagesState extends State<Homepages> {
                         padding: const EdgeInsets.symmetric(horizontal: 0),
                         child: Row(
                           children: [
-                            // Obx(() {
-                            //   final profileImageUrl = dashboardController
-                            //       .alldashboardData
-                            //       .value
-                            //       .data
-                            //       ?.userInfo
-                            //       ?.profileImageUrl;
+                            Obx(() {
+                              final profileImageUrl = dashboardController
+                                  .alldashboardData
+                                  .value
+                                  .data
+                                  ?.userInfo
+                                  ?.profileImageUrl;
 
-                            //   if (dashboardController.isLoading.value ||
-                            //       profileImageUrl == null ||
-                            //       profileImageUrl.isEmpty) {
-                            //     return Container(
-                            //       height: 42,
-                            //       width: 42,
-                            //       decoration: BoxDecoration(
-                            //         borderRadius: BorderRadius.circular(8),
-                            //         color: Colors.white,
-                            //       ),
-                            //       child: Icon(
-                            //         Icons.person,
-                            //         color: Colors.grey,
-                            //         size: 30,
-                            //       ),
-                            //     );
-                            //   }
+                              if (dashboardController.isLoading.value ||
+                                  profileImageUrl == null ||
+                                  profileImageUrl.isEmpty) {
+                                return Container(
+                                  height: 42,
+                                  width: 42,
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(8),
+                                    color: Colors.white,
+                                  ),
+                                  child: Icon(
+                                    Icons.person,
+                                    color: Colors.grey,
+                                    size: 30,
+                                  ),
+                                );
+                              }
 
-                            //   return Container(
-                            //     height: 42,
-                            //     width: 42,
-                            //     decoration: BoxDecoration(
-                            //       borderRadius: BorderRadius.circular(3),
-                            //       color: Colors.white,
-                            //       image: DecorationImage(
-                            //         image: NetworkImage(profileImageUrl),
-                            //         fit: BoxFit.cover,
-                            //       ),
-                            //     ),
-                            //   );
-                            // }),
+                              return Container(
+                                height: 42,
+                                width: 42,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(3),
+                                  color: Colors.white,
+                                  image: DecorationImage(
+                                    image: NetworkImage(profileImageUrl),
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
+                              );
+                            }),
                             SizedBox(width: 10),
                             Obx(
                               () => dashboardController.isLoading.value == false
@@ -496,18 +496,30 @@ class _HomepagesState extends State<Homepages> {
                                 color: Colors.white,
                               ),
                             ),
-                            GestureDetector(
-                              onTap: () {
-                                CustomFullScreenSheet.show(context);
+
+                            Builder(
+                              builder: (context) {
+                                return GestureDetector(
+                                  onTap: () {
+                                    Scaffold.of(context).openDrawer();
+                                  },
+                                  child: Container(
+                                    height: 42,
+                                    width: 42,
+                                    decoration: BoxDecoration(
+                                      color: Colors.white,
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: Icon(
+                                        Icons.menu,
+                                        color: Colors.black,
+                                      ),
+                                    ),
+                                  ),
+                                );
                               },
-                              child: Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Icon(
-                                  Icons.menu,
-                                  color: Colors.white,
-                                  size: 30,
-                                ),
-                              ),
                             ),
                           ],
                         ),

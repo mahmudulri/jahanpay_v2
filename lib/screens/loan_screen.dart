@@ -12,6 +12,7 @@ import 'package:jahanpay/global_controller/languages_controller.dart';
 import 'package:jahanpay/global_controller/page_controller.dart';
 import 'package:jahanpay/screens/add_new_user.dart';
 import 'package:jahanpay/widgets/bottomsheet.dart';
+import 'package:jahanpay/widgets/drawer.dart';
 import '../controllers/loanlist_controller.dart';
 import '../controllers/payments_controller.dart';
 import '../controllers/request_loan_controller.dart';
@@ -65,6 +66,7 @@ class _RequestLoanScreenState extends State<RequestLoanScreen> {
     var screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
       resizeToAvoidBottomInset: false,
+      drawer: DrawerWidget(),
       key: _scaffoldKey,
       backgroundColor: Color(0xffF1F3FF),
       body: Container(
@@ -112,22 +114,26 @@ class _RequestLoanScreenState extends State<RequestLoanScreen> {
                         ),
                       ),
                       Spacer(),
-                      GestureDetector(
-                        onTap: () {
-                          CustomFullScreenSheet.show(context);
+                      Builder(
+                        builder: (context) {
+                          return GestureDetector(
+                            onTap: () {
+                              Scaffold.of(context).openDrawer();
+                            },
+                            child: Container(
+                              height: 42,
+                              width: 42,
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: Padding(
+                                padding: const EdgeInsets.all(8.0),
+                                child: Icon(Icons.menu, color: Colors.black),
+                              ),
+                            ),
+                          );
                         },
-                        child: Container(
-                          height: 42,
-                          width: 42,
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: Icon(Icons.menu, color: Colors.black),
-                          ),
-                        ),
                       ),
                     ],
                   ),

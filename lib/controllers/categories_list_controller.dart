@@ -42,6 +42,11 @@ class CategorisListController extends GetxController {
             for (var service in category.services ?? []) {
               final String? country = service.company?.country?.countryName;
               final String? countryId = service.company?.countryId.toString();
+              final String? enableoperatorlookup = service
+                  .company
+                  ?.country
+                  .enableOperatorLookup
+                  .toString();
               final String? countryImage =
                   service.company?.country?.countryFlagImageUrl;
               final String? phoneNumberLength = service
@@ -56,6 +61,7 @@ class CategorisListController extends GetxController {
                     'countryName': country,
                     'countryId': countryId.toString(),
                     'countryImage': countryImage,
+                    'enable_operator_lookup': enableoperatorlookup.toString(),
                     'phoneNumberLength': phoneNumberLength.toString(),
                     'categories':
                         <Map<String, dynamic>>[], // Initialize category list

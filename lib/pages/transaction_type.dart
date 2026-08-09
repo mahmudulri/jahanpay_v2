@@ -10,6 +10,7 @@ import 'package:get/get.dart';
 import 'package:jahanpay/global_controller/languages_controller.dart';
 import 'package:jahanpay/utils/colors.dart';
 import 'package:jahanpay/widgets/bottomsheet.dart';
+import 'package:jahanpay/widgets/drawer.dart';
 import '../controllers/dashboard_controller.dart';
 import '../controllers/drawer_controller.dart';
 import '../global_controller/page_controller.dart';
@@ -164,6 +165,7 @@ class _TransactionsTypeState extends State<TransactionsType> {
         return Scaffold(
           resizeToAvoidBottomInset: false,
           key: _scaffoldKey,
+          drawer: DrawerWidget(),
           backgroundColor: Colors.white,
           body: Container(
             height: screenHeight,
@@ -232,18 +234,29 @@ class _TransactionsTypeState extends State<TransactionsType> {
                             ),
                           ),
                           Spacer(),
-                          GestureDetector(
-                            onTap: () {
-                              CustomFullScreenSheet.show(context);
+                          Builder(
+                            builder: (context) {
+                              return GestureDetector(
+                                onTap: () {
+                                  Scaffold.of(context).openDrawer();
+                                },
+                                child: Container(
+                                  height: 42,
+                                  width: 42,
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: Icon(
+                                      Icons.menu,
+                                      color: Colors.black,
+                                    ),
+                                  ),
+                                ),
+                              );
                             },
-                            child: Padding(
-                              padding: const EdgeInsets.all(8.0),
-                              child: Icon(
-                                Icons.menu,
-                                color: Colors.white,
-                                size: 30,
-                              ),
-                            ),
                           ),
                         ],
                       ),
