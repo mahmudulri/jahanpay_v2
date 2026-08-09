@@ -343,19 +343,31 @@ class _ReceiptsScreenState extends State<ReceiptsScreen> {
                                             17,
                                           ),
                                         ),
-                                        contentPadding: EdgeInsets.all(0),
+                                        contentPadding: EdgeInsets.zero,
                                         content: PaymentDialog(
-                                          status: data.status,
+                                          status: data.status?.toString() ?? "",
                                           paymentmethod:
-                                              data.paymentMethod!.methodName,
-                                          amount: data.amount,
-                                          performedByName: data.performedByName,
-                                          currency: data.currency!.code,
-                                          notes: data.notes,
-                                          date: data.paymentDate.toString(),
-                                          image1: data.paymentImageUrl,
-                                          image2: data.extraImage1Url,
-                                          image3: data.extraImage2Url,
+                                              data.paymentMethod?.methodName
+                                                  ?.toString() ??
+                                              "",
+                                          amount: data.amount?.toString() ?? "",
+                                          performedByName:
+                                              data.performedByName
+                                                  ?.toString() ??
+                                              "",
+                                          currency:
+                                              data.currency?.code?.toString() ??
+                                              "",
+                                          notes: data.notes?.toString() ?? "",
+                                          date:
+                                              data.paymentDate?.toString() ??
+                                              "",
+                                          image1: data.paymentImageUrl
+                                              ?.toString(),
+                                          image2: data.extraImage1Url
+                                              ?.toString(),
+                                          image3: data.extraImage2Url
+                                              ?.toString(),
                                         ),
                                       );
                                     },
@@ -369,69 +381,103 @@ class _ReceiptsScreenState extends State<ReceiptsScreen> {
                                     border: Border.all(
                                       width: 1,
                                       color: data.status.toString() == "pending"
-                                          ? Color(0xffFFC107)
+                                          ? const Color(0xffFFC107)
                                           : data.status.toString() ==
                                                 "completed"
                                           ? Colors.green
-                                          : Color(0xffFF4842),
+                                          : const Color(0xffFF4842),
                                     ),
                                   ),
                                   child: Column(
                                     children: [
+                                      /// ================================
+                                      /// AMOUNT HEADER
+                                      /// ================================
                                       Expanded(
                                         flex: 1,
                                         child: Container(
+                                          width: double.infinity,
                                           decoration: BoxDecoration(
                                             color:
                                                 data.status.toString() ==
                                                     "pending"
-                                                ? Color(
+                                                ? const Color(
                                                     0xffFFC107,
                                                   ).withOpacity(0.12)
                                                 : data.status.toString() ==
                                                       "completed"
                                                 ? Colors.green.withOpacity(0.12)
-                                                : Color(
+                                                : const Color(
                                                     0xffFF4842,
                                                   ).withOpacity(0.4),
-                                            borderRadius: BorderRadius.only(
-                                              topRight: Radius.circular(10),
-                                              topLeft: Radius.circular(10),
-                                            ),
+                                            borderRadius:
+                                                const BorderRadius.only(
+                                                  topRight: Radius.circular(10),
+                                                  topLeft: Radius.circular(10),
+                                                ),
                                           ),
                                           child: Padding(
                                             padding: const EdgeInsets.symmetric(
                                               horizontal: 8,
                                             ),
                                             child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
                                               children: [
-                                                KText(
-                                                  text: languagesController.tr(
-                                                    "AMOUNT",
-                                                  ),
-                                                  fontWeight: FontWeight.w700,
-                                                ),
-                                                Spacer(),
-                                                Text(
-                                                  data.amount.toString(),
-                                                  style: TextStyle(
+                                                Expanded(
+                                                  child: KText(
+                                                    text: languagesController
+                                                        .tr("AMOUNT"),
                                                     fontWeight: FontWeight.w700,
                                                   ),
                                                 ),
-                                                SizedBox(width: 4),
-                                                KText(
-                                                  text: data.currency!.symbol
-                                                      .toString(),
-                                                  fontWeight: FontWeight.w700,
+
+                                                const SizedBox(width: 8),
+
+                                                Flexible(
+                                                  child: Row(
+                                                    mainAxisSize:
+                                                        MainAxisSize.min,
+                                                    children: [
+                                                      Flexible(
+                                                        child: Text(
+                                                          data.amount
+                                                                  ?.toString() ??
+                                                              "",
+                                                          maxLines: 1,
+                                                          overflow: TextOverflow
+                                                              .ellipsis,
+                                                          style:
+                                                              const TextStyle(
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w700,
+                                                              ),
+                                                        ),
+                                                      ),
+
+                                                      const SizedBox(width: 4),
+
+                                                      KText(
+                                                        text:
+                                                            data
+                                                                .currency
+                                                                ?.symbol
+                                                                ?.toString() ??
+                                                            "",
+                                                        fontWeight:
+                                                            FontWeight.w700,
+                                                      ),
+                                                    ],
+                                                  ),
                                                 ),
                                               ],
                                             ),
                                           ),
                                         ),
                                       ),
+
+                                      /// ================================
+                                      /// PAYMENT DETAILS
+                                      /// ================================
                                       Expanded(
                                         flex: 4,
                                         child: Padding(
@@ -439,294 +485,184 @@ class _ReceiptsScreenState extends State<ReceiptsScreen> {
                                             horizontal: 8,
                                           ),
                                           child: Column(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceEvenly,
                                             children: [
-                                              Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
-                                                children: [
-                                                  KText(
-                                                    text: languagesController
-                                                        .tr("PAYMENT_METHOD"),
-                                                  ),
-                                                  Text(
+                                              /// PAYMENT METHOD
+                                              _paymentInfoRow(
+                                                label: languagesController.tr(
+                                                  "PAYMENT_METHOD",
+                                                ),
+                                                value:
                                                     data
-                                                        .paymentMethod!
-                                                        .methodName
-                                                        .toString(),
-                                                  ),
-                                                ],
+                                                        .paymentMethod
+                                                        ?.methodName
+                                                        ?.toString() ??
+                                                    "",
                                               ),
-                                              Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
-                                                children: [
-                                                  KText(
-                                                    text: languagesController
-                                                        .tr("PERFORMED_BY"),
-                                                  ),
-                                                  KText(
-                                                    text: data.performedByName
-                                                        .toString(),
-                                                  ),
-                                                ],
+
+                                              /// PERFORMED BY
+                                              _paymentInfoRow(
+                                                label: languagesController.tr(
+                                                  "PERFORMED_BY",
+                                                ),
+                                                value:
+                                                    data.performedByName
+                                                        ?.toString() ??
+                                                    "",
                                               ),
+
+                                              /// NOTES
+                                              _paymentInfoRow(
+                                                label: languagesController.tr(
+                                                  "NOTES",
+                                                ),
+                                                value:
+                                                    data.notes?.toString() ??
+                                                    "",
+                                              ),
+
+                                              /// STATUS
                                               Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.center,
                                                 children: [
-                                                  KText(
-                                                    text: languagesController
-                                                        .tr("NOTES"),
-                                                  ),
-                                                  SizedBox(width: 100),
                                                   Expanded(
-                                                    child: Text(
-                                                      data.notes.toString(),
-                                                      maxLines: 1,
-                                                      overflow:
-                                                          TextOverflow.ellipsis,
-                                                      textAlign:
-                                                          TextAlign.right,
+                                                    flex: 4,
+                                                    child: KText(
+                                                      text: languagesController
+                                                          .tr("STATUS"),
                                                     ),
                                                   ),
-                                                ],
-                                              ),
-                                              Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
-                                                children: [
-                                                  KText(
-                                                    text: languagesController
-                                                        .tr("STATUS"),
-                                                  ),
-                                                  Container(
-                                                    decoration: BoxDecoration(
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                            8,
-                                                          ),
-                                                      color:
-                                                          data.status
-                                                                  .toString() ==
-                                                              "pending"
-                                                          ? Colors.grey
-                                                          : data.status
-                                                                    .toString() ==
-                                                                "completed"
-                                                          ? Colors.green
-                                                          : Color(
-                                                              0xffFF4842,
-                                                            ).withOpacity(0.4),
-                                                    ),
-                                                    child: Padding(
-                                                      padding:
-                                                          const EdgeInsets.symmetric(
-                                                            horizontal: 5,
-                                                            vertical: 2,
-                                                          ),
-                                                      child: KText(
-                                                        text: data.status
-                                                            .toString(),
-                                                        color:
-                                                            data.status
-                                                                    .toString() ==
-                                                                "pending"
-                                                            ? Colors.white
-                                                            : data.status
+
+                                                  const SizedBox(width: 8),
+
+                                                  Flexible(
+                                                    flex: 6,
+                                                    child: Align(
+                                                      alignment:
+                                                          Alignment.centerRight,
+                                                      child: Container(
+                                                        constraints:
+                                                            const BoxConstraints(
+                                                              maxWidth: 140,
+                                                            ),
+                                                        padding:
+                                                            const EdgeInsets.symmetric(
+                                                              horizontal: 7,
+                                                              vertical: 3,
+                                                            ),
+                                                        decoration: BoxDecoration(
+                                                          borderRadius:
+                                                              BorderRadius.circular(
+                                                                8,
+                                                              ),
+                                                          color:
+                                                              data.status
                                                                       .toString() ==
-                                                                  "completed"
-                                                            ? Colors.white
-                                                            : Colors.white,
-                                                        fontSize: 12,
+                                                                  "pending"
+                                                              ? Colors.grey
+                                                              : data.status
+                                                                        .toString() ==
+                                                                    "completed"
+                                                              ? Colors.green
+                                                              : const Color(
+                                                                  0xffFF4842,
+                                                                ).withOpacity(
+                                                                  0.4,
+                                                                ),
+                                                        ),
+                                                        child: Text(
+                                                          data.status
+                                                                  ?.toString() ??
+                                                              "",
+                                                          maxLines: 1,
+                                                          overflow: TextOverflow
+                                                              .ellipsis,
+                                                          textAlign:
+                                                              TextAlign.center,
+                                                          style:
+                                                              const TextStyle(
+                                                                color: Colors
+                                                                    .white,
+                                                                fontSize: 12,
+                                                              ),
+                                                        ),
                                                       ),
                                                     ),
                                                   ),
                                                 ],
                                               ),
-                                              Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
-                                                children: [
-                                                  KText(
-                                                    text: languagesController
-                                                        .tr("DATE"),
-                                                  ),
-                                                  Text(
-                                                    DateFormat(
-                                                      'dd MMM yyyy',
-                                                    ).format(
-                                                      DateTime.parse(
+
+                                              /// DATE
+                                              _paymentInfoRow(
+                                                label: languagesController.tr(
+                                                  "DATE",
+                                                ),
+                                                value:
+                                                    data.paymentDate == null ||
                                                         data.paymentDate
-                                                            .toString(),
+                                                            .toString()
+                                                            .isEmpty
+                                                    ? ""
+                                                    : DateFormat(
+                                                        'dd MMM yyyy',
+                                                      ).format(
+                                                        DateTime.parse(
+                                                          data.paymentDate
+                                                              .toString(),
+                                                        ),
                                                       ),
-                                                    ),
-                                                    style: TextStyle(
-                                                      fontSize: 13,
-                                                    ),
-                                                  ),
-                                                ],
                                               ),
                                             ],
                                           ),
                                         ),
                                       ),
+
+                                      /// ================================
+                                      /// PAYMENT IMAGES
+                                      /// ================================
                                       Expanded(
                                         flex: 2,
-                                        child: Container(
+                                        child: SizedBox(
                                           width: screenWidth,
-                                          // color: Colors.green,
                                           child: Padding(
                                             padding: const EdgeInsets.symmetric(
-                                              horizontal: 8.0,
+                                              horizontal: 8,
                                             ),
                                             child: ListView(
                                               scrollDirection: Axis.horizontal,
+                                              physics:
+                                                  const BouncingScrollPhysics(),
                                               children: [
-                                                Container(
-                                                  width: 120,
-                                                  height: 100,
-                                                  decoration: BoxDecoration(
-                                                    color: Colors.grey.shade300,
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                          8,
-                                                        ),
-                                                  ),
-                                                  child: ClipRRect(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                          8,
-                                                        ),
-                                                    child:
-                                                        (data.paymentImageUrl ==
-                                                                null ||
-                                                            data.paymentImageUrl
-                                                                .toString()
-                                                                .isEmpty)
-                                                        ? Image.asset(
-                                                            'assets/icons/no_image.png', // ✅ your local image
-                                                            fit: BoxFit.contain,
-                                                          )
-                                                        : Image.network(
-                                                            data.paymentImageUrl
-                                                                .toString(),
-                                                            fit: BoxFit.contain,
-                                                            errorBuilder:
-                                                                (
-                                                                  context,
-                                                                  error,
-                                                                  stackTrace,
-                                                                ) {
-                                                                  return Image.asset(
-                                                                    'assets/icons/no_image.png', // ✅ fallback asset image
-                                                                    fit: BoxFit
-                                                                        .contain,
-                                                                  );
-                                                                },
-                                                          ),
-                                                  ),
+                                                /// PAYMENT IMAGE
+                                                _paymentImageBox(
+                                                  imageUrl: data.paymentImageUrl
+                                                      ?.toString(),
                                                 ),
-                                                SizedBox(width: 5),
-                                                Container(
-                                                  width: 120,
-                                                  height: 100,
-                                                  decoration: BoxDecoration(
-                                                    color: Colors.grey.shade300,
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                          8,
-                                                        ),
-                                                  ),
-                                                  child: ClipRRect(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                          8,
-                                                        ),
-                                                    child:
-                                                        (data.paymentImageUrl ==
-                                                                null ||
-                                                            data.extraImage1Url
-                                                                .toString()
-                                                                .isEmpty)
-                                                        ? Image.asset(
-                                                            'assets/icons/no_image.png', // ✅ your local image
-                                                            fit: BoxFit.contain,
-                                                          )
-                                                        : Image.network(
-                                                            data.extraImage1Url
-                                                                .toString(),
-                                                            fit: BoxFit.contain,
-                                                            errorBuilder:
-                                                                (
-                                                                  context,
-                                                                  error,
-                                                                  stackTrace,
-                                                                ) {
-                                                                  return Image.asset(
-                                                                    'assets/icons/no_image.png', // ✅ fallback asset image
-                                                                    fit: BoxFit
-                                                                        .contain,
-                                                                  );
-                                                                },
-                                                          ),
-                                                  ),
+
+                                                const SizedBox(width: 5),
+
+                                                /// EXTRA IMAGE 1
+                                                _paymentImageBox(
+                                                  imageUrl: data.extraImage1Url
+                                                      ?.toString(),
                                                 ),
-                                                SizedBox(width: 5),
-                                                Container(
-                                                  width: 120,
-                                                  height: 100,
-                                                  decoration: BoxDecoration(
-                                                    color: Colors.grey.shade300,
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                          8,
-                                                        ),
-                                                  ),
-                                                  child: ClipRRect(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                          8,
-                                                        ),
-                                                    child:
-                                                        (data.paymentImageUrl ==
-                                                                null ||
-                                                            data.extraImage2Url
-                                                                .toString()
-                                                                .isEmpty)
-                                                        ? Image.asset(
-                                                            'assets/icons/no_image.png', // ✅ your local image
-                                                            fit: BoxFit.contain,
-                                                          )
-                                                        : Image.network(
-                                                            data.extraImage2Url
-                                                                .toString(),
-                                                            fit: BoxFit.contain,
-                                                            errorBuilder:
-                                                                (
-                                                                  context,
-                                                                  error,
-                                                                  stackTrace,
-                                                                ) {
-                                                                  return Image.asset(
-                                                                    'assets/icons/no_image.png', // ✅ fallback asset image
-                                                                    fit: BoxFit
-                                                                        .contain,
-                                                                  );
-                                                                },
-                                                          ),
-                                                  ),
+
+                                                const SizedBox(width: 5),
+
+                                                /// EXTRA IMAGE 2
+                                                _paymentImageBox(
+                                                  imageUrl: data.extraImage2Url
+                                                      ?.toString(),
                                                 ),
                                               ],
                                             ),
                                           ),
                                         ),
                                       ),
-                                      SizedBox(height: 5),
+
+                                      const SizedBox(height: 5),
                                     ],
                                   ),
                                 ),
@@ -741,6 +677,66 @@ class _ReceiptsScreenState extends State<ReceiptsScreen> {
             SizedBox(height: 80),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _paymentInfoRow({required String label, required String value}) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        /// LEFT LABEL
+        Expanded(
+          flex: 4,
+          child: Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(fontSize: 13),
+          ),
+        ),
+
+        const SizedBox(width: 8),
+
+        /// RIGHT VALUE
+        Expanded(
+          flex: 6,
+          child: Text(
+            value,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.right,
+            style: const TextStyle(fontSize: 13),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _paymentImageBox({String? imageUrl}) {
+    final String url = imageUrl?.trim() ?? "";
+
+    return Container(
+      width: 120,
+      height: 100,
+      decoration: BoxDecoration(
+        color: Colors.grey.shade300,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(8),
+        child: url.isEmpty
+            ? Image.asset('assets/icons/no_image.png', fit: BoxFit.contain)
+            : Image.network(
+                url,
+                fit: BoxFit.contain,
+                errorBuilder: (context, error, stackTrace) {
+                  return Image.asset(
+                    'assets/icons/no_image.png',
+                    fit: BoxFit.contain,
+                  );
+                },
+              ),
       ),
     );
   }
@@ -776,7 +772,8 @@ class PaymentDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var screenWidth = MediaQuery.of(context).size.width;
+    final screenWidth = MediaQuery.of(context).size.width;
+
     return Container(
       height: 500,
       width: screenWidth,
@@ -785,278 +782,393 @@ class PaymentDialog extends StatelessWidget {
         borderRadius: BorderRadius.circular(17),
       ),
       child: Padding(
-        padding: const EdgeInsets.all(8.0),
+        padding: const EdgeInsets.all(8),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
             Container(
               height: 420,
+              width: double.infinity,
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(10),
                 border: Border.all(
                   width: 1,
                   color: status.toString() == "pending"
-                      ? Color(0xffFFC107)
+                      ? const Color(0xffFFC107)
                       : status.toString() == "completed"
                       ? Colors.green
-                      : Color(0xffFF4842),
+                      : const Color(0xffFF4842),
                 ),
               ),
-              child: Center(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 5,
-                  ),
-                  child: Column(
-                    children: [
-                      Container(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+                child: Column(
+                  children: [
+                    /// STATUS IMAGE
+                    Container(
+                      height: 60,
+                      width: 60,
+                      padding: const EdgeInsets.all(5),
+                      child: Image.asset(
+                        status.toString() == "pending"
+                            ? "assets/icons/pending.png"
+                            : status.toString() == "completed"
+                            ? "assets/icons/successful.png"
+                            : "assets/icons/rejected.png",
                         height: 60,
-                        width: 60,
-                        padding: const EdgeInsets.all(5.0),
-                        child: Image.asset(
-                          status.toString() == "pending"
-                              ? "assets/icons/pending.png"
+                      ),
+                    ),
+
+                    /// STATUS TEXT
+                    KText(
+                      text: status.toString() == "pending"
+                          ? languagesController.tr("PENDING")
+                          : status.toString() == "completed"
+                          ? languagesController.tr("COMPLETED")
+                          : languagesController.tr("REJECTED"),
+                      color: status.toString() == "pending"
+                          ? const Color(0xffFFC107)
+                          : status.toString() == "completed"
+                          ? Colors.green
+                          : Colors.red,
+                      fontWeight: FontWeight.w500,
+                    ),
+
+                    const SizedBox(height: 10),
+
+                    /// IMAGES
+                    SizedBox(
+                      height: 80,
+                      width: double.infinity,
+                      child: ListView(
+                        scrollDirection: Axis.horizontal,
+                        physics: const BouncingScrollPhysics(),
+                        children: [
+                          Container(
+                            width: 120,
+                            height: 80,
+                            decoration: BoxDecoration(
+                              color: Colors.grey.shade300,
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(8),
+                              child:
+                                  image1 == null ||
+                                      image1.toString().trim().isEmpty
+                                  ? Image.asset(
+                                      'assets/icons/no_image.png',
+                                      fit: BoxFit.contain,
+                                    )
+                                  : Image.network(
+                                      image1.toString(),
+                                      fit: BoxFit.contain,
+                                      errorBuilder:
+                                          (context, error, stackTrace) {
+                                            return Image.asset(
+                                              'assets/icons/no_image.png',
+                                              fit: BoxFit.contain,
+                                            );
+                                          },
+                                    ),
+                            ),
+                          ),
+
+                          const SizedBox(width: 5),
+
+                          Container(
+                            width: 120,
+                            height: 80,
+                            decoration: BoxDecoration(
+                              color: Colors.grey.shade300,
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(8),
+                              child:
+                                  image2 == null ||
+                                      image2.toString().trim().isEmpty
+                                  ? Image.asset(
+                                      'assets/icons/no_image.png',
+                                      fit: BoxFit.contain,
+                                    )
+                                  : Image.network(
+                                      image2.toString(),
+                                      fit: BoxFit.contain,
+                                      errorBuilder:
+                                          (context, error, stackTrace) {
+                                            return Image.asset(
+                                              'assets/icons/no_image.png',
+                                              fit: BoxFit.contain,
+                                            );
+                                          },
+                                    ),
+                            ),
+                          ),
+
+                          const SizedBox(width: 5),
+
+                          Container(
+                            width: 120,
+                            height: 80,
+                            decoration: BoxDecoration(
+                              color: Colors.grey.shade300,
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(8),
+                              child:
+                                  image3 == null ||
+                                      image3.toString().trim().isEmpty
+                                  ? Image.asset(
+                                      'assets/icons/no_image.png',
+                                      fit: BoxFit.contain,
+                                    )
+                                  : Image.network(
+                                      image3.toString(),
+                                      fit: BoxFit.contain,
+                                      errorBuilder:
+                                          (context, error, stackTrace) {
+                                            return Image.asset(
+                                              'assets/icons/no_image.png',
+                                              fit: BoxFit.contain,
+                                            );
+                                          },
+                                    ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    const SizedBox(height: 35),
+
+                    /// PAYMENT METHOD
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Expanded(
+                          flex: 4,
+                          child: Text(
+                            languagesController.tr("PAYMENT_METHOD"),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: Color(0xff637381),
+                              fontSize: 15,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          flex: 6,
+                          child: Text(
+                            paymentmethod?.toString() ?? "",
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            textAlign: TextAlign.right,
+                            style: TextStyle(
+                              color: const Color(0xff637381),
+                              fontSize: 15,
+                              fontFamily:
+                                  box.read("language").toString() == "Fa"
+                                  ? Get.find<FontController>().currentFont
+                                  : null,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    const SizedBox(height: 8),
+
+                    /// AMOUNT
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Expanded(
+                          flex: 4,
+                          child: Text(
+                            languagesController.tr("AMOUNT"),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: Color(0xff637381),
+                              fontSize: 15,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          flex: 6,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  amount?.toString() ?? "",
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    color: Color(0xff637381),
+                                    fontSize: 15,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 4),
+                              Flexible(
+                                child: Text(
+                                  currency?.toString() ?? "",
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    color: Color(0xff637381),
+                                    fontSize: 15,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    const SizedBox(height: 8),
+
+                    /// PERFORMED BY
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Expanded(
+                          flex: 4,
+                          child: Text(
+                            languagesController.tr("PERFORMED_BY"),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: Color(0xff637381),
+                              fontSize: 15,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          flex: 6,
+                          child: Text(
+                            performedByName?.toString() ?? "",
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            textAlign: TextAlign.right,
+                            style: TextStyle(
+                              color: const Color(0xff637381),
+                              fontSize: 15,
+                              fontFamily:
+                                  box.read("language").toString() == "Fa"
+                                  ? Get.find<FontController>().currentFont
+                                  : null,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    const SizedBox(height: 8),
+
+                    /// NOTES
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Expanded(
+                          flex: 4,
+                          child: Text(
+                            languagesController.tr("NOTES"),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: Color(0xff637381),
+                              fontSize: 15,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          flex: 6,
+                          child: Text(
+                            notes?.toString() ?? "",
+                            style: TextStyle(
+                              color: const Color(0xff637381),
+                              fontSize: 15,
+                              fontFamily:
+                                  box.read("language").toString() == "Fa"
+                                  ? Get.find<FontController>().currentFont
+                                  : null,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            textAlign: TextAlign.right,
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    const SizedBox(height: 10),
+
+                    /// DATE
+                    Container(
+                      height: 50,
+                      width: double.infinity,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(
+                          width: 1,
+                          color: status.toString() == "pending"
+                              ? const Color(0xffFFC107)
                               : status.toString() == "completed"
-                              ? "assets/icons/successful.png"
-                              : "assets/icons/rejected.png",
-                          height: 60,
+                              ? Colors.green
+                              : Colors.red,
                         ),
                       ),
-                      KText(
-                        text: status.toString() == "pending"
-                            ? languagesController.tr("PENDING")
-                            : status.toString() == "completed"
-                            ? languagesController.tr("COMPLETED")
-                            : languagesController.tr("REJECTED"),
-                        color: status.toString() == "pending"
-                            ? Color(0xffFFC107)
-                            : status.toString() == "completed"
-                            ? Colors.green
-                            : Colors.red,
-                        fontWeight: FontWeight.w500,
-                      ),
-                      SizedBox(height: 10),
-                      Container(
-                        height: 80,
-                        width: screenWidth,
-                        // color: Colors.red,
-                        child: ListView(
-                          scrollDirection: Axis.horizontal,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        child: Row(
                           children: [
-                            Container(
-                              width: 120,
-                              height: 80,
-                              decoration: BoxDecoration(
-                                color: Colors.grey.shade300,
-                                borderRadius: BorderRadius.circular(8),
-                              ),
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(8),
-                                child:
-                                    (image1 == null ||
-                                        image1.toString().isEmpty)
-                                    ? Image.asset(
-                                        'assets/icons/no_image.png', // ✅ your local fallback image
-                                        fit: BoxFit.contain,
-                                      )
-                                    : Image.network(
-                                        image1.toString(),
-                                        fit: BoxFit.contain,
-                                        errorBuilder: (context, error, stackTrace) {
-                                          return Image.asset(
-                                            'assets/icons/no_image.png', // ✅ fallback asset image
-                                            fit: BoxFit.contain,
-                                          );
-                                        },
-                                      ),
+                            Expanded(
+                              flex: 4,
+                              child: Text(
+                                languagesController.tr("DATE"),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
                             ),
-                            SizedBox(width: 5),
-                            Container(
-                              width: 120,
-                              height: 80,
-                              decoration: BoxDecoration(
-                                color: Colors.grey.shade300,
-                                borderRadius: BorderRadius.circular(8),
-                              ),
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(8),
-                                child:
-                                    (image2 == null ||
-                                        image2.toString().isEmpty)
-                                    ? Image.asset(
-                                        'assets/icons/no_image.png', // ✅ your local fallback image
-                                        fit: BoxFit.contain,
-                                      )
-                                    : Image.network(
-                                        image2.toString(),
-                                        fit: BoxFit.contain,
-                                        errorBuilder: (context, error, stackTrace) {
-                                          return Image.asset(
-                                            'assets/icons/no_image.png', // ✅ fallback asset image
-                                            fit: BoxFit.contain,
-                                          );
-                                        },
-                                      ),
-                              ),
-                            ),
-                            SizedBox(width: 5),
-                            Container(
-                              width: 120,
-                              height: 80,
-                              decoration: BoxDecoration(
-                                color: Colors.grey.shade300,
-                                borderRadius: BorderRadius.circular(8),
-                              ),
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(8),
-                                child:
-                                    (image3 == null ||
-                                        image3.toString().isEmpty)
-                                    ? Image.asset(
-                                        'assets/icons/no_image.png', // ✅ your local fallback image
-                                        fit: BoxFit.contain,
-                                      )
-                                    : Image.network(
-                                        image3.toString(),
-                                        fit: BoxFit.contain,
-                                        errorBuilder: (context, error, stackTrace) {
-                                          return Image.asset(
-                                            'assets/icons/no_image.png', // ✅ fallback asset image
-                                            fit: BoxFit.contain,
-                                          );
-                                        },
-                                      ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              flex: 6,
+                              child: Text(
+                                date == null || date.toString().trim().isEmpty
+                                    ? ""
+                                    : DateFormat(
+                                        'dd MMM yyyy',
+                                      ).format(DateTime.parse(date.toString())),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                textAlign: TextAlign.right,
                               ),
                             ),
                           ],
                         ),
                       ),
-                      SizedBox(height: 40),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          KText(
-                            text: languagesController.tr("PAYMENT_METHOD"),
-                            color: Color(0xff637381),
-                            fontSize: 15,
-                          ),
-                          KText(
-                            text: paymentmethod.toString(),
-                            color: Color(0xff637381),
-                            fontSize: 15,
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: 8),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          KText(
-                            text: languagesController.tr("AMOUNT"),
-                            color: Color(0xff637381),
-                            fontSize: 15,
-                          ),
-                          Spacer(),
-                          Text(
-                            amount.toString(),
-                            style: TextStyle(
-                              color: Color(0xff637381),
-                              fontSize: 15,
-                            ),
-                          ),
-                          SizedBox(width: 4),
-                          KText(
-                            text: currency.toString(),
-                            color: Color(0xff637381),
-                            fontSize: 15,
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: 8),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          KText(
-                            text: languagesController.tr("PERFORMED_BY"),
-                            color: Color(0xff637381),
-                            fontSize: 15,
-                          ),
-                          KText(
-                            text: performedByName.toString(),
-                            color: Color(0xff637381),
-                            fontSize: 15,
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: 8),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          KText(
-                            text: languagesController.tr("NOTES"),
-                            color: Color(0xff637381),
-                            fontSize: 15,
-                          ),
-                          Expanded(
-                            child: Text(
-                              notes.toString(),
-                              style: TextStyle(
-                                color: Color(0xff637381),
-                                fontSize: 15,
-                                fontFamily:
-                                    box.read("language").toString() == "Fa"
-                                    ? Get.find<FontController>().currentFont
-                                    : null,
-                              ),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              textAlign: TextAlign.right,
-                            ),
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: 10),
-                      Container(
-                        height: 50,
-                        width: screenWidth,
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(10),
-                          border: Border.all(
-                            width: 1,
-                            color: status.toString() == "pending"
-                                ? Color(0xffFFC107)
-                                : status.toString() == "completed"
-                                ? Colors.green
-                                : Colors.red,
-                          ),
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 12),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              KText(
-                                text: languagesController.tr("DATE"),
-                                fontWeight: FontWeight.w600,
-                              ),
-                              Text(
-                                DateFormat(
-                                  'dd MMM yyyy',
-                                ).format(DateTime.parse(date.toString())),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
             ),
+
+            /// CLOSE BUTTON
             GestureDetector(
               onTap: () {
                 Navigator.pop(context);

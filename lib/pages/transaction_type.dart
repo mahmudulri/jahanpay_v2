@@ -2,6 +2,7 @@ import 'package:jahanpay/screens/hawala_list_screen.dart';
 import 'package:jahanpay/screens/hawala_rates_screen.dart';
 import 'package:jahanpay/screens/loan_screen.dart';
 import 'package:jahanpay/screens/receipts_screen.dart';
+import 'package:jahanpay/screens/withdraw_screen.dart';
 import 'package:jahanpay/widgets/custom_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -353,6 +354,15 @@ class _TransactionsTypeState extends State<TransactionsType> {
                               mypagecontroller.openSubPage(
                                 CommissionTransferScreen(),
                               );
+                            },
+                          ),
+                          SizedBox(height: 10),
+                          PaymentButton(
+                            buttonName: languagesController.tr("WITHDRAW"),
+                            imagelink: "assets/icons/wallet.png",
+                            mycolor: Color(0xFF4CAF50),
+                            onpressed: () {
+                              mypagecontroller.openSubPage(WithdrawScreen());
                             },
                           ),
                         ],

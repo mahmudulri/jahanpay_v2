@@ -13,6 +13,7 @@ import 'package:jahanpay/widgets/authtextfield.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../widgets/bottomsheet.dart';
 import '../widgets/socialbuttonbox.dart';
+import 'sign_up_screen.dart';
 
 class SignInScreen extends StatefulWidget {
   SignInScreen({super.key});
@@ -226,10 +227,15 @@ class _SignInScreenState extends State<SignInScreen> {
                             fontSize: 14,
                           ),
                           SizedBox(width: 8),
-                          KText(
-                            text: languagesController.tr("REGISTER"),
-                            color: Colors.white,
-                            fontSize: 14,
+                          GestureDetector(
+                            onTap: () {
+                              Get.to(() => SignUpScreen());
+                            },
+                            child: KText(
+                              text: languagesController.tr("REGISTER"),
+                              color: Colors.white,
+                              fontSize: 14,
+                            ),
                           ),
                         ],
                       ),
