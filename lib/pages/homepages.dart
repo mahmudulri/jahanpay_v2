@@ -426,6 +426,7 @@ class _HomepagesState extends State<Homepages> {
                                   : SizedBox(),
                             ),
                             Spacer(),
+
                             Obx(() {
                               final unreadCount =
                                   notificationController.unreadlength.value;
@@ -485,6 +486,7 @@ class _HomepagesState extends State<Homepages> {
                                 ),
                               );
                             }),
+
                             SizedBox(width: 8),
                             GestureDetector(
                               onTap: () {

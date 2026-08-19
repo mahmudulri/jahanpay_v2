@@ -421,5 +421,16 @@
     "ACCOUNT_NUMBER": "অ্যাকাউন্ট নম্বর",
     "ACCOUNT_HOLDER_NAME": "অ্যাকাউন্টধারীর নাম",
     "NOTIFICATIONS": "নোটিফিকেশন",
-    "VIEW_ALL": "সব দেখুন"
+    "VIEW_ALL": "সব দেখুন",
+    "REFRESH": "রিফ্রেশ",
+    "EXCHANGE_RATES": "বিনিময় হার",
+    "LIVE_RATES_ARE_UPDATED_EVERY_60_SECONDS": "লাইভ রেট প্রতি ৬০ সেকেন্ডে আপডেট হয়",
+    "LIVE": "লাইভ",
+    "UPDATED_NOW": "এখনই আপডেট হয়েছে",
+    "UPDATED_JUST_NOW": "এইমাত্র আপডেট হয়েছে",
+    "SELLER": "বিক্রেতা",
+    "CURRENCY_AFN": "আফগানি",
+    "CURRENCY_IRR": "তোমান",
+    "CURRENCY_LIR": "তুর্কি লিরা",
+    "IN_LETTER": "কথায়"
 }

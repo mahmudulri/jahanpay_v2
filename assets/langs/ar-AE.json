@@ -420,5 +420,16 @@
     "ACCOUNT_NUMBER": "رقم الحساب",
     "ACCOUNT_HOLDER_NAME": "اسم صاحب الحساب",
     "NOTIFICATIONS": "الإشعارات",
-    "VIEW_ALL": "عرض الكل"
+    "VIEW_ALL": "عرض الكل",
+    "REFRESH": "تحديث",
+    "EXCHANGE_RATES": "أسعار الصرف",
+    "LIVE_RATES_ARE_UPDATED_EVERY_60_SECONDS": "يتم تحديث الأسعار المباشرة كل 60 ثانية",
+    "LIVE": "مباشر",
+    "UPDATED_NOW": "تم التحديث الآن",
+    "UPDATED_JUST_NOW": "تم التحديث للتو",
+    "SELLER": "البائع",
+    "CURRENCY_AFN": "أفغاني",
+    "CURRENCY_IRR": "تومان",
+    "CURRENCY_LIR": "الليرة التركية",
+    "IN_LETTER": "المبلغ كتابةً"
 }

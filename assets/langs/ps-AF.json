@@ -421,5 +421,16 @@
     "ACCOUNT_NUMBER": "د حساب شمېره",
     "ACCOUNT_HOLDER_NAME": "د حساب خاوند نوم",
     "NOTIFICATIONS": "خبرتیاوې",
-    "VIEW_ALL": "ټول وګورئ"
+    "VIEW_ALL": "ټول وګورئ",
+    "REFRESH": "تازه کول",
+    "EXCHANGE_RATES": "د تبادلې نرخونه",
+    "LIVE_RATES_ARE_UPDATED_EVERY_60_SECONDS": "ژوندي نرخونه هر ۶۰ ثانیو کې تازه کېږي",
+    "LIVE": "ژوندی",
+    "UPDATED_NOW": "اوس تازه شو",
+    "UPDATED_JUST_NOW": "همدا اوس تازه شو",
+    "SELLER": "پلورونکی",
+    "CURRENCY_AFN": "افغانۍ",
+    "CURRENCY_IRR": "تومان",
+    "CURRENCY_LIR": "ترکي لیره",
+    "IN_LETTER": "په تورو"
 }

@@ -133,12 +133,6 @@ class _RechargeScreenState extends State<RechargeScreen> {
     await bundleController.fetchallbundles();
   }
 
-  int get _maximumPhoneLength {
-    final dynamic storedLength = box.read("maxlength");
-
-    return int.tryParse(storedLength?.toString() ?? "") ?? 0;
-  }
-
   void _onTextChanged() {
     if (!mounted) return;
 
@@ -376,6 +370,12 @@ class _RechargeScreenState extends State<RechargeScreen> {
     }
   }
 
+  int get _maximumPhoneLength {
+    final dynamic storedLength = box.read("maxlength");
+
+    return int.tryParse(storedLength?.toString() ?? "") ?? 0;
+  }
+
   @override
   void initState() {
     super.initState();
@@ -520,6 +520,7 @@ class _RechargeScreenState extends State<RechargeScreen> {
                           ),
                         ),
                         SizedBox(height: 15),
+
                         Container(
                           height: 62,
                           color: Colors.transparent,

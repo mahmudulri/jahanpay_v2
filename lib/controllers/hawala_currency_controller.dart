@@ -22,7 +22,8 @@ class HawalaCurrencyController extends GetxController {
         allcurrencylist.value = value;
 
         // ✅ Filter: শুধু from_currency.code মিলে এমনগুলো
-        List<Rate> filteredRates = value.data?.rates
+        List<Rate> filteredRates =
+            value.data?.rates
                 ?.where((rate) => rate.fromCurrency?.code == code)
                 .toList() ??
             [];

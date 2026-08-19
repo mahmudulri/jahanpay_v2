@@ -3,8 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:jahanpay/controllers/bundle_controller.dart';
-import 'package:jahanpay/controllers/service_controller.dart';
 import 'package:jahanpay/utils/colors.dart';
 
 import '../global_controller/font_controller.dart';

@@ -1,5 +1,6 @@
-import 'dart:convert';
+// reference sign in controller
 
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
@@ -140,11 +141,6 @@ class SignInController extends GetxController {
         userInfo['reseller'],
       );
 
-      /*
-       * প্রথমে login token save করা জরুরি।
-       * কারণ FCM device-token endpoint-এ
-       * Authorization Bearer token প্রয়োজন হবে।
-       */
       await box.write('userToken', apiToken);
 
       await box.write('currency_code', currency['code']?.toString() ?? '');

@@ -421,5 +421,16 @@
     "ACCOUNT_NUMBER": "Account Number",
     "ACCOUNT_HOLDER_NAME": "Account Holder Name",
     "NOTIFICATIONS": "Notifications",
-    "VIEW_ALL": "View All"
+    "VIEW_ALL": "View All",
+    "REFRESH": "Refresh",
+    "EXCHANGE_RATES": "Exchange Rates",
+    "LIVE_RATES_ARE_UPDATED_EVERY_60_SECONDS": "Live rates are updated every 60 seconds",
+    "LIVE": "Live",
+    "UPDATED_NOW": "Updated Now",
+    "UPDATED_JUST_NOW": "Updated Just Now",
+    "SELLER": "Seller",
+    "CURRENCY_AFN": "Afghani",
+    "CURRENCY_IRR": "Toman",
+    "CURRENCY_LIR": "Turkish Lira",
+    "IN_LETTER": "In Letter"
 }

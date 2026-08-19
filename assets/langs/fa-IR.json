@@ -421,5 +421,16 @@
     "ACCOUNT_NUMBER": "شماره حساب",
     "ACCOUNT_HOLDER_NAME": "نام صاحب حساب",
     "NOTIFICATIONS": "اعلان‌ها",
-    "VIEW_ALL": "مشاهده همه"
+    "VIEW_ALL": "مشاهده همه",
+    "REFRESH": "بروزرسانی",
+    "EXCHANGE_RATES": "نرخ ارز",
+    "LIVE_RATES_ARE_UPDATED_EVERY_60_SECONDS": "نرخ‌های زنده هر ۶۰ ثانیه بروزرسانی می‌شوند",
+    "LIVE": "زنده",
+    "UPDATED_NOW": "اکنون بروزرسانی شد",
+    "UPDATED_JUST_NOW": "لحظاتی پیش بروزرسانی شد",
+    "SELLER": "فروشنده",
+    "CURRENCY_AFN": "افغانی",
+    "CURRENCY_IRR": "تومان",
+    "CURRENCY_LIR": "لیر ترکیه",
+    "IN_LETTER": "به حروف"
 }

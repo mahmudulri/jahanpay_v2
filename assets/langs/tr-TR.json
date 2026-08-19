@@ -421,5 +421,16 @@
     "ACCOUNT_NUMBER": "Hesap Numarası",
     "ACCOUNT_HOLDER_NAME": "Hesap Sahibinin Adı",
     "NOTIFICATIONS": "Bildirimler",
-    "VIEW_ALL": "Tümünü Gör"
+    "VIEW_ALL": "Tümünü Gör",
+    "REFRESH": "Yenile",
+    "EXCHANGE_RATES": "Döviz Kurları",
+    "LIVE_RATES_ARE_UPDATED_EVERY_60_SECONDS": "Canlı kurlar her 60 saniyede güncellenir",
+    "LIVE": "Canlı",
+    "UPDATED_NOW": "Şimdi Güncellendi",
+    "UPDATED_JUST_NOW": "Az Önce Güncellendi",
+    "SELLER": "Satıcı",
+    "CURRENCY_AFN": "Afganistan Afganisi",
+    "CURRENCY_IRR": "Tümen",
+    "CURRENCY_LIR": "Türk Lirası",
+    "IN_LETTER": "Yazıyla"
 }
