@@ -387,6 +387,8 @@
     "TOTAL_BALANCE": "মোট ব্যালেন্স",
     "YOU_OWE": "আপনার দেনা",
     "YOU_ARE_OWED": "আপনি পাওনা আছেন",
+    "HE_OWE": "সে দেনাদার",
+    "HE_OWED": "সে পাওনাদার",
     "PLEASE_FILL_ALL_FIELDS": "অনুগ্রহ করে সব ঘর পূরণ করুন",
     "CURRENCY_ADDED_SUCCESSFULLY": "মুদ্রা সফলভাবে যোগ করা হয়েছে",
     "UNABLE_TO_ADD_CURRENCY": "মুদ্রা যোগ করা যায়নি",
@@ -432,5 +434,17 @@
     "CURRENCY_AFN": "আফগানি",
     "CURRENCY_IRR": "তোমান",
     "CURRENCY_LIR": "তুর্কি লিরা",
-    "IN_LETTER": "কথায়"
+    "IN_LETTER": "কথায়",
+    "COPPIED": "কপি হয়েছে",
+    "ACCOUNT_INFORMATION_COPIED_TO_CLIPBOARD": "অ্যাকাউন্টের তথ্য ক্লিপবোর্ডে কপি হয়েছে",
+    "COPY_AS_TEXT": "টেক্সট হিসেবে কপি করুন",
+    "SEND_TO_WHATSAPP": "হোয়াটসঅ্যাপে পাঠান",
+    "GENERATE_IMAGE": "ছবি তৈরি করুন",
+    "GENERATE_PDF": "PDF তৈরি করুন",
+    "ENTER_PIN": "PIN লিখুন",
+    "INVALID_PIN": "ভুল PIN",
+    "PIN_MUST_BE_AT_LEASET_4_DIGITv": "PIN কমপক্ষে ৪ সংখ্যার হতে হবে",
+    "CALCULATING": "হিসাব করা হচ্ছে",
+    "FINANCIAL_REPORT": "আর্থিক প্রতিবেদন",
+    "SEE_ALL": "সব দেখুন"
 }

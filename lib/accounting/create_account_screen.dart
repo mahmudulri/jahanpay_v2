@@ -319,13 +319,13 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                   height: 34,
                   width: 34,
                   decoration: BoxDecoration(
-                    color: AppColors.buttonColor.withOpacity(0.12),
+                    color: AppColors.primaryColor.withOpacity(0.12),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: const Icon(
                     Icons.business_rounded,
                     size: 19,
-                    color: AppColors.buttonColor,
+                    color: AppColors.primaryColor,
                   ),
                 ),
 

@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'package:jahanpay/helpers/language_changer.dart';
-
 import '../../global_controller/languages_controller.dart';
 import '../../utils/colors.dart';
 import '../controllers/accounting_currency_controller.dart';
 import '../controllers/allaccount_list_controller.dart';
-import '../controllers/counter_party_controller.dart';
 import '../controllers/office_list_controller.dart';
 import '../create_account_screen.dart';
 import '../models/allaccount_model.dart';
@@ -73,22 +72,18 @@ class _AccountsPageState extends State<AccountsPage> {
               ),
 
               const Spacer(),
+              GestureDetector(
+                onTap: () {
+                  Get.back();
+                },
+                child: CircleAvatar(
+                  radius: 20,
+                  backgroundColor: AppColors.fontColor,
+                  child: Image.asset("assets/icons/telecom.png", height: 25),
+                ),
+              ),
+              SizedBox(width: 5),
 
-              // CircleAvatar(
-              //   radius: 20,
-              //   backgroundColor: Colors.grey.shade100,
-              //   child: Image.asset("assets/icons/headphone.png", height: 25),
-              // ),
-
-              // const SizedBox(width: 5),
-
-              // CircleAvatar(
-              //   radius: 20,
-              //   backgroundColor: Colors.grey.shade100,
-              //   child: Image.asset("assets/icons/bell.png", height: 25),
-              // ),
-
-              // const SizedBox(width: 5),
               const LanguageSelectorButton(size: 42, iconSize: 25),
             ],
           ),
@@ -240,6 +235,35 @@ class _AccountsPageState extends State<AccountsPage> {
                               itemBuilder: (context, index) {
                                 final Account account = accounts[index];
 
+                                final double balanceValue =
+                                    double.tryParse(
+                                      account.currentBalance?.toString() ?? "0",
+                                    ) ??
+                                    0;
+
+                                final bool isBalanceSettled = balanceValue == 0;
+                                final bool heOwes = balanceValue < 0;
+
+                                final String balanceRelationText =
+                                    isBalanceSettled
+                                    ? languagesController.tr("BALANCE_SETTLED")
+                                    : heOwes
+                                    ? languagesController.tr("HE_OWE")
+                                    : languagesController.tr("HE_OWED");
+
+                                final Color balanceColor = isBalanceSettled
+                                    ? const Color(0xFF667085)
+                                    : heOwes
+                                    ? const Color(0xFFD92D20)
+                                    : AppColors.greenColor;
+
+                                final IconData balanceRelationIcon =
+                                    isBalanceSettled
+                                    ? Icons.check_circle_outline_rounded
+                                    : heOwes
+                                    ? Icons.south_west_rounded
+                                    : Icons.north_east_rounded;
+
                                 return InkWell(
                                   onTap: () {
                                     Get.to(
@@ -350,26 +374,39 @@ class _AccountsPageState extends State<AccountsPage> {
                                               CrossAxisAlignment.end,
                                           mainAxisSize: MainAxisSize.min,
                                           children: [
-                                            // Text(
-                                            //   languagesController.tr("BALANCE"),
-                                            //   style: TextStyle(
-                                            //     color: Colors.grey.shade500,
-                                            //     fontSize: 10,
-                                            //     fontWeight: FontWeight.w400,
-                                            //   ),
-                                            // ),
-
-                                            // const SizedBox(height: 5),
                                             Text(
-                                              "${account.currency?.symbol ?? account.currencyCode ?? ""} "
+                                              // "${account.currency?.symbol ?? account.currencyCode ?? ""} "
                                               "${_formatAmount(account.currentBalance)}",
                                               maxLines: 1,
                                               overflow: TextOverflow.ellipsis,
                                               style: TextStyle(
-                                                color: AppColors.primaryColor,
+                                                color: balanceColor,
                                                 fontSize: 14,
                                                 fontWeight: FontWeight.w700,
                                               ),
+                                            ),
+                                            const SizedBox(height: 3),
+                                            Row(
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                Icon(
+                                                  balanceRelationIcon,
+                                                  size: 12,
+                                                  color: balanceColor,
+                                                ),
+                                                const SizedBox(width: 4),
+                                                Text(
+                                                  balanceRelationText,
+                                                  maxLines: 1,
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
+                                                  style: TextStyle(
+                                                    color: balanceColor,
+                                                    fontSize: 10.5,
+                                                    fontWeight: FontWeight.w500,
+                                                  ),
+                                                ),
+                                              ],
                                             ),
                                           ],
                                         ),
@@ -398,7 +435,7 @@ class _AccountsPageState extends State<AccountsPage> {
                       height: 55,
                       width: screenWidth,
                       decoration: BoxDecoration(
-                        color: AppColors.buttonColor,
+                        color: AppColors.primaryColor,
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Center(
@@ -423,217 +460,15 @@ class _AccountsPageState extends State<AccountsPage> {
     );
   }
 
-  void _showAccountDetails(Account account) {
-    Get.bottomSheet(
-      SafeArea(
-        child: Container(
-          width: double.infinity,
-          constraints: BoxConstraints(
-            maxHeight: MediaQuery.of(context).size.height * 0.80,
-          ),
-          padding: const EdgeInsets.fromLTRB(18, 12, 18, 25),
+  // String _formatAmount(String? value) {
+  //   final double amount = double.tryParse(value ?? "0") ?? 0;
 
-          decoration: const BoxDecoration(
-            color: AppColors.listbuilderboxColor,
-            borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(22),
-              topRight: Radius.circular(22),
-            ),
-          ),
-
-          child: SingleChildScrollView(
-            physics: BouncingScrollPhysics(),
-            child: Column(
-              children: [
-                Container(
-                  width: 45,
-                  height: 5,
-                  decoration: BoxDecoration(
-                    color: Colors.grey.shade300,
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                ),
-
-                const SizedBox(height: 5),
-
-                Row(
-                  children: [
-                    CircleAvatar(
-                      radius: 25,
-                      backgroundColor: AppColors.secondaryColor,
-
-                      child: Text(
-                        account.currencyCode ?? "--",
-                        style: TextStyle(
-                          color: AppColors.primaryColor,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-
-                    const SizedBox(width: 12),
-
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            account.name ?? "---",
-                            style: TextStyle(
-                              color: Colors.black,
-                              fontSize: 17,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-
-                          const SizedBox(height: 4),
-
-                          Text(
-                            account.accountType ?? "---",
-                            style: TextStyle(
-                              color: Colors.grey.shade600,
-                              fontSize: 12,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    IconButton(
-                      onPressed: () {
-                        Get.back();
-                      },
-                      icon: const Icon(Icons.close),
-                    ),
-                  ],
-                ),
-
-                const SizedBox(height: 18),
-
-                _detailRow(
-                  title: languagesController.tr("ACCOUNT_NAME"),
-                  value: account.name ?? "---",
-                ),
-
-                _detailRow(
-                  title: languagesController.tr("ACCOUNT_TYPE"),
-                  value: account.accountType ?? "---",
-                ),
-
-                _detailRow(
-                  title: languagesController.tr("CURRENCY"),
-                  value:
-                      "${account.currency?.name ?? "---"} (${account.currencyCode ?? "---"})",
-                ),
-
-                _detailRow(
-                  title: languagesController.tr("OPENING_BALANCE"),
-                  value:
-                      "${account.currency?.symbol ?? account.currencyCode ?? ""} ${_formatAmount(account.openingBalance)}",
-                ),
-
-                _detailRow(
-                  title: languagesController.tr("CURRENT_BALANCE"),
-                  value:
-                      "${account.currency?.symbol ?? account.currencyCode ?? ""} ${_formatAmount(account.currentBalance)}",
-                ),
-
-                _detailRow(
-                  title: languagesController.tr("COUNTER_PARTY"),
-                  value: account.counterparty?.name ?? "---",
-                ),
-
-                _detailRow(
-                  title: languagesController.tr("PHONE"),
-                  value: account.counterparty?.phone ?? "---",
-                ),
-
-                _detailRow(
-                  title: languagesController.tr("EMAIL"),
-                  value: account.counterparty?.email ?? "---",
-                ),
-
-                _detailRow(
-                  title: languagesController.tr("OFFICE"),
-                  value: account.office?.name ?? "---",
-                ),
-
-                _detailRow(
-                  title: languagesController.tr("OFFICE_CODE"),
-                  value: account.office?.code ?? "---",
-                ),
-
-                _detailRow(
-                  title: languagesController.tr("LOCATION"),
-                  value: account.office?.location ?? "---",
-                ),
-
-                _detailRow(
-                  title: languagesController.tr("ADDRESS"),
-                  value: account.office?.address ?? "---",
-                ),
-
-                _detailRow(
-                  title: languagesController.tr("NOTES"),
-                  value: account.notes ?? "---",
-                  showDivider: false,
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-    );
-  }
-
-  Widget _detailRow({
-    required String title,
-    required String value,
-    bool showDivider = true,
-  }) {
-    return Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 11),
-
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(
-                width: 125,
-                child: Text(
-                  title,
-                  style: TextStyle(color: Colors.grey.shade600, fontSize: 12),
-                ),
-              ),
-
-              Expanded(
-                child: Text(
-                  value,
-                  textAlign: TextAlign.end,
-                  style: TextStyle(
-                    color: Colors.black87,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w500,
-                    height: 1.4,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-
-        if (showDivider) Divider(height: 1, color: Colors.grey.shade200),
-      ],
-    );
-  }
+  //   return amount.toStringAsFixed(2);
+  // }
 
   String _formatAmount(String? value) {
     final double amount = double.tryParse(value ?? "0") ?? 0;
 
-    return amount.toStringAsFixed(2);
+    return NumberFormat('#,##0.00').format(amount);
   }
 }

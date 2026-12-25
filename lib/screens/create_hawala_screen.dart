@@ -127,7 +127,7 @@ class _HawalaScreenState extends State<HawalaScreen> {
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Center(
-                            child: Icon(FontAwesomeIcons.chevronLeft),
+                            child: FaIcon(FontAwesomeIcons.chevronLeft),
                           ),
                         ),
                       ),
@@ -586,7 +586,7 @@ class _HawalaScreenState extends State<HawalaScreen> {
                                                 .primaryColor
                                                 .withOpacity(0.7),
                                             radius: 15,
-                                            child: Icon(
+                                            child: FaIcon(
                                               FontAwesomeIcons.chevronDown,
                                               color: Colors.white,
                                               size: 17,
@@ -726,7 +726,7 @@ class _HawalaScreenState extends State<HawalaScreen> {
                                   backgroundColor: AppColors.primaryColor
                                       .withOpacity(0.7),
                                   radius: 15,
-                                  child: Icon(
+                                  child: FaIcon(
                                     FontAwesomeIcons.chevronDown,
                                     color: Colors.white,
                                     size: 17,
@@ -918,7 +918,7 @@ class _HawalaScreenState extends State<HawalaScreen> {
                                   backgroundColor: AppColors.primaryColor
                                       .withOpacity(0.7),
                                   radius: 15,
-                                  child: Icon(
+                                  child: FaIcon(
                                     FontAwesomeIcons.chevronDown,
                                     color: Colors.white,
                                     size: 17,

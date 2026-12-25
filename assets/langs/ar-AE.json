@@ -386,6 +386,8 @@
     "TOTAL_BALANCE": "إجمالي الرصيد",
     "YOU_OWE": "عليك دفع",
     "YOU_ARE_OWED": "لك مستحقات",
+    "HE_OWE": "مدين",
+    "HE_OWED": "دائن",
     "PLEASE_FILL_ALL_FIELDS": "يرجى ملء جميع الحقول",
     "CURRENCY_ADDED_SUCCESSFULLY": "تمت إضافة العملة بنجاح",
     "UNABLE_TO_ADD_CURRENCY": "تعذرت إضافة العملة",
@@ -431,5 +433,17 @@
     "CURRENCY_AFN": "أفغاني",
     "CURRENCY_IRR": "تومان",
     "CURRENCY_LIR": "الليرة التركية",
-    "IN_LETTER": "المبلغ كتابةً"
+    "IN_LETTER": "المبلغ كتابةً",
+    "COPPIED": "تم النسخ",
+    "ACCOUNT_INFORMATION_COPIED_TO_CLIPBOARD": "تم نسخ معلومات الحساب إلى الحافظة",
+    "COPY_AS_TEXT": "نسخ كنص",
+    "SEND_TO_WHATSAPP": "إرسال إلى واتساب",
+    "GENERATE_IMAGE": "إنشاء صورة",
+    "GENERATE_PDF": "إنشاء PDF",
+    "ENTER_PIN": "أدخل رمز PIN",
+    "INVALID_PIN": "رمز PIN غير صالح",
+    "PIN_MUST_BE_AT_LEASET_4_DIGITv": "يجب أن يتكون رمز PIN من 4 أرقام على الأقل",
+    "CALCULATING": "جارٍ الحساب",
+    "FINANCIAL_REPORT": "التقرير المالي",
+    "SEE_ALL": "عرض الكل"
 }

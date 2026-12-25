@@ -467,7 +467,7 @@ class _UpdateCounterpartyScreenState extends State<UpdateCounterpartyScreen> {
                             _loadOfficeList();
                           }
                         },
-                        activeColor: AppColors.buttonColor,
+                        activeColor: AppColors.primaryColor,
                       ),
                     ],
                   ),

@@ -374,7 +374,7 @@ class _HawalaCurrencyScreenState extends State<HawalaCurrencyScreen> {
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: const Center(
-                        child: Icon(FontAwesomeIcons.chevronLeft),
+                        child: FaIcon(FontAwesomeIcons.chevronLeft),
                       ),
                     ),
                   ),

@@ -1,26 +1,19 @@
 import 'package:jahanpay/screens/change_password_screen.dart';
 import 'package:jahanpay/screens/change_pin.dart';
 import 'package:jahanpay/screens/commission_group_screen.dart';
-import 'package:jahanpay/screens/hawala_list_screen.dart';
 import 'package:jahanpay/screens/hawala_rates_screen.dart';
 import 'package:jahanpay/screens/loan_screen.dart';
 import 'package:jahanpay/screens/selling_price_screen.dart';
 import 'package:jahanpay/widgets/bottomsheet.dart';
-import 'package:jahanpay/widgets/custom_text.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_connect/http/src/utils/utils.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:jahanpay/controllers/drawer_controller.dart';
-import 'package:jahanpay/controllers/sign_in_controller.dart';
 import 'package:jahanpay/global_controller/languages_controller.dart';
 import 'package:jahanpay/global_controller/page_controller.dart';
-import 'package:jahanpay/pages/homepages.dart';
 import 'package:jahanpay/screens/helpscreen.dart';
 import 'package:jahanpay/screens/profile_screen.dart';
-import 'package:jahanpay/screens/sign_in_screen.dart';
-import 'package:jahanpay/screens/termscondition.dart';
 import 'package:jahanpay/utils/colors.dart';
 
 import '../controllers/dashboard_controller.dart';
@@ -95,7 +88,7 @@ class _DrawerWidgetState extends State<DrawerWidget> {
 
           SizedBox(height: screenHeight * 0.025),
           drawermenu(
-            imagelink: "assets/icons/security-safe.png",
+            imagelink: "assets/icons/user.png",
             menuname: languagesController.tr("PROFILE"),
             onpressed: () {
               mypagecontroller.openSubPage(ProfileScreen());
@@ -103,7 +96,7 @@ class _DrawerWidgetState extends State<DrawerWidget> {
           ),
           SizedBox(height: screenHeight * 0.010),
           drawermenu(
-            imagelink: "assets/icons/security-safe.png",
+            imagelink: "assets/icons/set_sell_price.png",
             menuname: languagesController.tr("SET_SALE_PRICE"),
             onpressed: () {
               mypagecontroller.openSubPage(SellingPriceScreen());
@@ -111,7 +104,7 @@ class _DrawerWidgetState extends State<DrawerWidget> {
           ),
           SizedBox(height: screenHeight * 0.010),
           drawermenu(
-            imagelink: "assets/icons/security-safe.png",
+            imagelink: "assets/icons/set_vendor_sell_price.png",
             menuname: languagesController.tr("COMMISSION_GROUP"),
             onpressed: () {
               mypagecontroller.openSubPage(CommissionGroupScreen());
@@ -119,7 +112,7 @@ class _DrawerWidgetState extends State<DrawerWidget> {
           ),
           SizedBox(height: screenHeight * 0.010),
           drawermenu(
-            imagelink: "assets/icons/security-safe.png",
+            imagelink: "assets/icons/transactionsicon.png",
             menuname: languagesController.tr("REQUES_LOAN_BALANCE"),
             onpressed: () {
               mypagecontroller.openSubPage(RequestLoanScreen());
@@ -127,7 +120,7 @@ class _DrawerWidgetState extends State<DrawerWidget> {
           ),
           SizedBox(height: screenHeight * 0.010),
           drawermenu(
-            imagelink: "assets/icons/security-safe.png",
+            imagelink: "assets/icons/exchange-rate.png",
             menuname: languagesController.tr("HAWALA_RATES"),
             onpressed: () {
               mypagecontroller.openSubPage(HawalaCurrencyScreen());
@@ -183,7 +176,6 @@ class _DrawerWidgetState extends State<DrawerWidget> {
             imagelink: "assets/icons/global.png",
             menuname: languagesController.tr("LANGUAGES"),
             onpressed: () {
-              // Open the AlertDialog when the text is tapped
               showDialog(
                 context: context,
                 builder: (context) {
@@ -241,7 +233,7 @@ class _DrawerWidgetState extends State<DrawerWidget> {
                                     Center(
                                       child: Text(
                                         languagesController
-                                            .alllanguagedata[index]["name"]
+                                            .alllanguagedata[index]["fullname"]
                                             .toString(),
                                       ),
                                     ),
@@ -299,7 +291,7 @@ class drawermenu extends StatelessWidget {
       child: Row(
         children: [
           SizedBox(width: 10),
-          Image.asset(imagelink.toString(), height: 30),
+          Image.asset(imagelink.toString(), height: 30, color: Colors.grey),
           SizedBox(width: 5),
           Text(
             menuname.toString(),

@@ -162,7 +162,7 @@ class _CreditTransferState extends State<CreditTransfer> {
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Center(
-                              child: Icon(FontAwesomeIcons.chevronLeft),
+                              child: FaIcon(FontAwesomeIcons.chevronLeft),
                             ),
                           ),
                         ),
@@ -884,7 +884,7 @@ class _CreditTransferState extends State<CreditTransfer> {
                                                       MainAxisSize.min,
                                                   children: [
                                                     SizedBox(width: 5),
-                                                    Icon(
+                                                    FaIcon(
                                                       FontAwesomeIcons
                                                           .chevronDown,
                                                       size:
@@ -1143,7 +1143,7 @@ class _CreditTransferState extends State<CreditTransfer> {
                                                 mainAxisSize: MainAxisSize.min,
                                                 children: [
                                                   SizedBox(width: 5),
-                                                  Icon(
+                                                  FaIcon(
                                                     FontAwesomeIcons
                                                         .chevronDown,
                                                     size: screenHeight * 0.022,

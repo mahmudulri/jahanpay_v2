@@ -87,7 +87,7 @@ class _ChangeBalanceState extends State<ChangeBalance> {
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Center(
-                            child: Icon(FontAwesomeIcons.chevronLeft),
+                            child: FaIcon(FontAwesomeIcons.chevronLeft),
                           ),
                         ),
                       ),
@@ -310,7 +310,7 @@ class _ChangeBalanceState extends State<ChangeBalance> {
                                           color: Colors.grey.shade600,
                                         ),
                                       ),
-                                      Icon(
+                                      FaIcon(
                                         FontAwesomeIcons.chevronDown,
                                         color: Colors.grey.shade600,
                                         size: screenHeight * 0.020,

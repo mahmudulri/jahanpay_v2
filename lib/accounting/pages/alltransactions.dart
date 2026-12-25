@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
+import 'package:intl/intl.dart';
 import 'package:jahanpay/helpers/language_changer.dart';
 import '../../global_controller/languages_controller.dart';
 import '../../utils/colors.dart';
 import '../../helpers/localtime_helper.dart';
 import '../controllers/account_transaction_controller.dart';
-import '../controllers/counter_party_controller.dart';
-import '../create_transaction_screen.dart';
 
 class Alltransactions extends StatefulWidget {
   Alltransactions({super.key});
@@ -23,16 +21,10 @@ class _AlltransactionsState extends State<Alltransactions> {
     AccountTransactionController(),
   );
 
-  CounterPartyController counterPartyController = Get.put(
-    CounterPartyController(),
-  );
-
   @override
   void initState() {
     super.initState();
-    counterPartyController.initialpage = 1;
-    counterPartyController.finalList.clear();
-    counterPartyController.fetchcounterpary();
+
     controller.initialpage = 1;
     controller.finalList.clear();
     controller.fetchtransactions();
@@ -57,6 +49,17 @@ class _AlltransactionsState extends State<Alltransactions> {
               ),
             ),
             Spacer(),
+            GestureDetector(
+              onTap: () {
+                Get.back();
+              },
+              child: CircleAvatar(
+                radius: 20,
+                backgroundColor: AppColors.fontColor,
+                child: Image.asset("assets/icons/telecom.png", height: 25),
+              ),
+            ),
+            SizedBox(width: 5),
             const LanguageSelectorButton(size: 42, iconSize: 25),
           ],
         ),
@@ -220,149 +223,198 @@ class _AlltransactionsState extends State<Alltransactions> {
                                   final bool isPayable =
                                       transactionType == 'PAYABLE';
 
+                                  final bool isOpeningBalance =
+                                      transactionType == 'OPENING_BALANCE';
+
                                   final String transactionTitle = isReceivable
                                       ? languagesController.tr('I_PAID')
                                       : isPayable
                                       ? languagesController.tr('I_RECEIVED')
+                                      : isOpeningBalance
+                                      ? languagesController.tr(
+                                          'OPENING_BALANCE',
+                                        )
                                       : transactionType;
 
+                                  final Color transactionColor = isReceivable
+                                      ? const Color(0xFFDC2626)
+                                      : isPayable
+                                      ? const Color(0xFF16A34A)
+                                      : Colors.grey.shade700;
+
                                   return Container(
-                                    margin: EdgeInsets.only(bottom: 5),
-                                    height: 80,
-                                    width: screenWidth,
+                                    width: double.infinity,
+                                    margin: const EdgeInsets.only(bottom: 7),
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 11,
+                                      vertical: 10,
+                                    ),
                                     decoration: BoxDecoration(
                                       color: AppColors.listbuilderboxColor,
+                                      borderRadius: BorderRadius.circular(12),
                                       border: Border.all(
-                                        width: 1,
-                                        color: AppColors.primarycolor2
-                                            .withOpacity(0.35),
+                                        color: Colors.grey.shade200,
+                                        width: 0.8,
                                       ),
-                                      borderRadius: BorderRadius.circular(8),
                                       boxShadow: [
                                         BoxShadow(
-                                          color: Colors.black.withOpacity(0.03),
-                                          blurRadius: 7,
+                                          color: Colors.black.withOpacity(
+                                            0.025,
+                                          ),
+                                          blurRadius: 8,
                                           offset: const Offset(0, 3),
                                         ),
                                       ],
                                     ),
-                                    child: Padding(
-                                      padding: EdgeInsets.all(8.0),
-                                      child: Row(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.center,
-                                        children: [
-                                          CircleAvatar(
-                                            radius: 26,
-                                            backgroundColor:
-                                                AppColors.secondaryColor,
-                                            child: Center(
-                                              child: Padding(
-                                                padding: EdgeInsets.all(15.0),
-                                                child: Image.asset(
-                                                  "assets/icons/transicon.png",
-                                                  color: isReceivable
-                                                      ? AppColors.primaryColor
-                                                      : isPayable
-                                                      ? AppColors.buttonColor
-                                                      : AppColors.primarycolor2,
-                                                ),
-                                              ),
+                                    child: Row(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
+                                      children: [
+                                        /// ================= ICON =================
+                                        Container(
+                                          height: 42,
+                                          width: 42,
+                                          decoration: BoxDecoration(
+                                            color: transactionColor.withOpacity(
+                                              0.09,
+                                            ),
+                                            borderRadius: BorderRadius.circular(
+                                              11,
                                             ),
                                           ),
-                                          SizedBox(width: 8),
-                                          Expanded(
-                                            child: Column(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.spaceEvenly,
-                                              children: [
-                                                Row(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment
-                                                          .spaceBetween,
-                                                  children: [
-                                                    Text(
-                                                      data
-                                                          .counterpartyAccount!
-                                                          .name
-                                                          .toString(),
-                                                      style: TextStyle(
-                                                        fontSize: 12,
-                                                        color: Colors
-                                                            .grey
-                                                            .shade700,
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                      ),
+                                          child: Icon(
+                                            isReceivable
+                                                ? Icons.north_east_rounded
+                                                : isPayable
+                                                ? Icons.south_west_rounded
+                                                : Icons.receipt_long_outlined,
+                                            color: transactionColor,
+                                            size: 21,
+                                          ),
+                                        ),
+
+                                        const SizedBox(width: 10),
+
+                                        /// ================= INFO =================
+                                        Expanded(
+                                          child: Column(
+                                            mainAxisSize: MainAxisSize.min,
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              /// Account name
+                                              Text(
+                                                data.counterpartyAccount?.name
+                                                        ?.toString() ??
+                                                    "--",
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis,
+                                                style: const TextStyle(
+                                                  color: Color(0xFF344054),
+                                                  fontSize: 13,
+                                                  fontWeight: FontWeight.w600,
+                                                ),
+                                              ),
+
+                                              const SizedBox(height: 4),
+
+                                              Row(
+                                                children: [
+                                                  /// Transaction type
+                                                  Container(
+                                                    padding:
+                                                        const EdgeInsets.symmetric(
+                                                          horizontal: 7,
+                                                          vertical: 3,
+                                                        ),
+                                                    decoration: BoxDecoration(
+                                                      color: transactionColor
+                                                          .withOpacity(0.08),
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                            20,
+                                                          ),
                                                     ),
-                                                    Text(
+                                                    child: Text(
                                                       transactionTitle,
                                                       style: TextStyle(
-                                                        fontSize: 10,
+                                                        color: transactionColor,
+                                                        fontSize: 9,
                                                         fontWeight:
                                                             FontWeight.w600,
-                                                        color: isReceivable
-                                                            ? AppColors
-                                                                  .primaryColor
-                                                            : isPayable
-                                                            ? AppColors
-                                                                  .buttonColor
-                                                            : Colors
-                                                                  .grey
-                                                                  .shade700,
                                                       ),
                                                     ),
-                                                  ],
-                                                ),
-                                                Row(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment
-                                                          .spaceBetween,
-                                                  children: [
-                                                    Text(
-                                                      data.amount.toString(),
-                                                      style: TextStyle(
-                                                        fontSize: 12,
-                                                        color: AppColors
-                                                            .primaryColor,
-                                                        fontWeight:
-                                                            FontWeight.w500,
-                                                      ),
-                                                    ),
+                                                  ),
 
-                                                    Text(
+                                                  const SizedBox(width: 7),
+
+                                                  Icon(
+                                                    Icons
+                                                        .calendar_today_outlined,
+                                                    size: 10,
+                                                    color: Colors.grey.shade500,
+                                                  ),
+
+                                                  const SizedBox(width: 4),
+
+                                                  Expanded(
+                                                    child: Text(
                                                       convertToDate(
                                                         data.createdAt
                                                             .toString(),
                                                       ),
+                                                      maxLines: 1,
+                                                      overflow:
+                                                          TextOverflow.ellipsis,
                                                       style: TextStyle(
-                                                        fontSize: 12,
                                                         color: Colors
                                                             .grey
                                                             .shade500,
+                                                        fontSize: 9.5,
+                                                        fontWeight:
+                                                            FontWeight.w400,
                                                       ),
                                                     ),
-                                                  ],
-                                                ),
-                                                // Row(
-                                                //   children: [
-                                                //     Text(
-                                                //       data.description
-                                                //           .toString(),
-                                                //       style: TextStyle(
-                                                //         fontSize: 13,
-                                                //         color: Colors
-                                                //             .grey
-                                                //             .shade500,
-                                                //       ),
-                                                //     ),
-                                                //   ],
-                                                // ),
-                                              ],
-                                            ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ],
                                           ),
-                                        ],
-                                      ),
+                                        ),
+
+                                        const SizedBox(width: 10),
+
+                                        /// ================= AMOUNT =================
+                                        Column(
+                                          mainAxisSize: MainAxisSize.min,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.end,
+                                          children: [
+                                            Text(
+                                              _formatAmount(data.amount),
+                                              maxLines: 1,
+                                              style: TextStyle(
+                                                color: transactionColor,
+                                                fontSize: 14,
+                                                fontWeight: FontWeight.w700,
+                                              ),
+                                            ),
+
+                                            const SizedBox(height: 3),
+
+                                            Icon(
+                                              isReceivable
+                                                  ? Icons.arrow_upward_rounded
+                                                  : isPayable
+                                                  ? Icons.arrow_downward_rounded
+                                                  : Icons.swap_vert_rounded,
+                                              color: transactionColor
+                                                  .withOpacity(0.70),
+                                              size: 14,
+                                            ),
+                                          ],
+                                        ),
+                                      ],
                                     ),
                                   );
                                 },
@@ -409,16 +461,8 @@ class _AlltransactionsState extends State<Alltransactions> {
   }
 }
 
-Widget _amountBox(String title, String? value) {
-  return Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Text(title, style: TextStyle(fontSize: 12, color: Colors.grey[600])),
-      SizedBox(height: 4),
-      Text(
-        value ?? "0",
-        style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
-      ),
-    ],
-  );
+String _formatAmount(dynamic value) {
+  final double amount = double.tryParse(value?.toString() ?? '0') ?? 0;
+
+  return NumberFormat('#,##0.00').format(amount);
 }

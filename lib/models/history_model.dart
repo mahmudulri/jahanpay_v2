@@ -1,10 +1,3 @@
-// To parse this JSON data, do
-//
-//     final HistoryModel = HistoryModelFromJson(jsonString);
-
-// ignore_for_file: prefer_if_null_operators
-
-import 'package:meta/meta.dart';
 import 'dart:convert';
 
 HistoryModel HistoryModelFromJson(String str) =>

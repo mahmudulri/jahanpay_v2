@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'package:jahanpay/global_controller/languages_controller.dart';
 import 'package:jahanpay/utils/colors.dart';
 import 'controllers/party_accountslist_controller.dart';
@@ -57,6 +58,12 @@ class _ViewCounterPartyScreenState extends State<ViewCounterPartyScreen> {
     return text;
   }
 
+  String _formatAmount(dynamic value) {
+    final double amount = double.tryParse(value?.toString() ?? '0') ?? 0;
+
+    return NumberFormat('#,##0.00').format(amount.abs());
+  }
+
   Color _getTypeColor() {
     final String type = _displayValue(widget.partyType).toLowerCase();
 
@@ -80,14 +87,14 @@ class _ViewCounterPartyScreenState extends State<ViewCounterPartyScreen> {
         double.tryParse(balance?.toString() ?? '0') ?? 0;
 
     if (parsedBalance < 0) {
-      return const Color(0xFFDC4146);
+      return const Color(0xFFD92D20);
     }
 
     if (parsedBalance > 0) {
-      return AppColors.buttonColor;
+      return AppColors.greenColor;
     }
 
-    return const Color(0xFF536170);
+    return const Color(0xFF667085);
   }
 
   Widget _buildHeaderIcon(String assetPath) {
@@ -255,7 +262,7 @@ class _ViewCounterPartyScreenState extends State<ViewCounterPartyScreen> {
                               style: TextStyle(
                                 fontSize: 11.5,
                                 fontWeight: FontWeight.w500,
-                                color: AppColors.buttonColor,
+                                color: AppColors.primaryColor,
                               ),
                             ),
                           ),
@@ -299,8 +306,10 @@ class _ViewCounterPartyScreenState extends State<ViewCounterPartyScreen> {
                   icon: Icons.payments_outlined,
                   label: languagesController.tr("CURRENCY"),
                   value: _displayValue(widget.defaultCurrency),
-                  iconColor: AppColors.buttonColor,
-                  iconBackground: AppColors.buttonColor.withValues(alpha: 0.08),
+                  iconColor: AppColors.primaryColor,
+                  iconBackground: AppColors.primarycolor2.withValues(
+                    alpha: 0.08,
+                  ),
                 ),
               ),
             ],
@@ -408,11 +417,29 @@ class _ViewCounterPartyScreenState extends State<ViewCounterPartyScreen> {
   }
 
   Widget _buildAccountCard(dynamic data) {
-    final String balance = _displayValue(data.currentBalance, fallback: '0.00');
+    final double balanceValue =
+        double.tryParse(data.currentBalance?.toString() ?? '0') ?? 0.0;
+
+    final String balance = _formatAmount(data.currentBalance);
 
     final String currency = _displayValue(data.currencyCode);
 
     final Color balanceColor = _getBalanceColor(data.currentBalance);
+
+    final bool isBalanceSettled = balanceValue == 0;
+    final bool heOwes = balanceValue < 0;
+
+    final String balanceRelationText = isBalanceSettled
+        ? languagesController.tr("BALANCE_SETTLED")
+        : heOwes
+        ? languagesController.tr("HE_OWE")
+        : languagesController.tr("HE_OWED");
+
+    final IconData balanceRelationIcon = isBalanceSettled
+        ? Icons.check_circle_outline_rounded
+        : heOwes
+        ? Icons.south_west_rounded
+        : Icons.north_east_rounded;
 
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
@@ -445,51 +472,105 @@ class _ViewCounterPartyScreenState extends State<ViewCounterPartyScreen> {
                       color: AppColors.primaryColor,
                     ),
                   ),
+
                   const SizedBox(width: 11),
+
                   Expanded(
                     child: Text(
                       _displayValue(data.name, fallback: 'Unnamed Account'),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 14.5,
                         fontWeight: FontWeight.w600,
-                        color: const Color(0xFF243240),
+                        color: Color(0xFF243240),
                       ),
                     ),
                   ),
+
                   const SizedBox(width: 8),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Text(
-                        '$balance $currency',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w600,
-                          color: balanceColor,
+
+                  Flexible(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        SizedBox(
+                          width: double.infinity,
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: Alignment.centerRight,
+                            child: RichText(
+                              maxLines: 1,
+                              text: TextSpan(
+                                children: [
+                                  TextSpan(
+                                    text: balance,
+                                    style: TextStyle(
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w600,
+                                      color: balanceColor,
+                                    ),
+                                  ),
+
+                                  TextSpan(
+                                    text: ' $currency',
+                                    style: TextStyle(
+                                      fontSize: 9,
+                                      fontWeight: FontWeight.w600,
+                                      color: balanceColor.withValues(
+                                        alpha: 0.75,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        languagesController.tr("BALANCE"),
-                        style: TextStyle(
-                          fontSize: 10.5,
-                          color: const Color(0xFF8A96A3),
+
+                        const SizedBox(height: 3),
+
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              balanceRelationIcon,
+                              size: 12,
+                              color: balanceColor,
+                            ),
+
+                            const SizedBox(width: 4),
+
+                            Flexible(
+                              child: Text(
+                                balanceRelationText,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                textAlign: TextAlign.end,
+                                style: TextStyle(
+                                  fontSize: 10.5,
+                                  fontWeight: FontWeight.w500,
+                                  color: balanceColor,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ],
               ),
+
               const SizedBox(height: 11),
+
               Container(
                 height: 1,
                 color: AppColors.primarycolor2.withValues(alpha: 0.18),
               ),
+
               const SizedBox(height: 10),
+
               Row(
                 children: [
                   Expanded(
@@ -500,27 +581,32 @@ class _ViewCounterPartyScreenState extends State<ViewCounterPartyScreen> {
                           size: 16,
                           color: Color(0xFF85919D),
                         ),
+
                         const SizedBox(width: 6),
+
                         Expanded(
                           child: Text(
                             currency,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
+                            style: const TextStyle(
                               fontSize: 12.5,
-                              color: const Color(0xFF657381),
+                              color: Color(0xFF657381),
                             ),
                           ),
                         ),
                       ],
                     ),
                   ),
+
                   Container(
                     height: 18,
                     width: 1,
                     color: const Color(0xFFE2E8EE),
                   ),
+
                   const SizedBox(width: 12),
+
                   Expanded(
                     child: Row(
                       children: [
@@ -529,15 +615,17 @@ class _ViewCounterPartyScreenState extends State<ViewCounterPartyScreen> {
                           size: 16,
                           color: Color(0xFF85919D),
                         ),
+
                         const SizedBox(width: 6),
+
                         Expanded(
                           child: Text(
                             _displayValue(data.accountType),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
+                            style: const TextStyle(
                               fontSize: 12.5,
-                              color: const Color(0xFF657381),
+                              color: Color(0xFF657381),
                             ),
                           ),
                         ),

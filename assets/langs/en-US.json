@@ -387,6 +387,8 @@
     "TOTAL_BALANCE": "Total Balance",
     "YOU_OWE": "You Owe",
     "YOU_ARE_OWED": "You are owed",
+    "HE_OWE": "He Owes",
+    "HE_OWED": "He Is Owed",
     "PLEASE_FILL_ALL_FIELDS": "Please fill in all fields",
     "CURRENCY_ADDED_SUCCESSFULLY": "Currency added successfully",
     "UNABLE_TO_ADD_CURRENCY": "Unable to add currency",
@@ -432,5 +434,17 @@
     "CURRENCY_AFN": "Afghani",
     "CURRENCY_IRR": "Toman",
     "CURRENCY_LIR": "Turkish Lira",
-    "IN_LETTER": "In Letter"
+    "IN_LETTER": "In Letter",
+    "COPPIED": "Copied",
+    "ACCOUNT_INFORMATION_COPIED_TO_CLIPBOARD": "Account information copied to clipboard",
+    "COPY_AS_TEXT": "Copy as Text",
+    "SEND_TO_WHATSAPP": "Send to WhatsApp",
+    "GENERATE_IMAGE": "Generate Image",
+    "GENERATE_PDF": "Generate PDF",
+    "ENTER_PIN": "Enter PIN",
+    "INVALID_PIN": "Invalid PIN",
+    "PIN_MUST_BE_AT_LEASET_4_DIGITv": "PIN must be at least 4 digits",
+    "CALCULATING": "Calculating",
+    "FINANCIAL_REPORT": "Financial Report",
+    "SEE_ALL": "See All"
 }

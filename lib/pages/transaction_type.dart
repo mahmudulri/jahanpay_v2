@@ -372,8 +372,8 @@ class _TransactionsTypeState extends State<TransactionsType> {
                           SizedBox(height: 10),
                           PaymentButton(
                             buttonName: languagesController.tr("WITHDRAW"),
-                            imagelink: "assets/icons/wallet.png",
-                            mycolor: Color(0xFF4CAF50),
+                            imagelink: "assets/icons/money-withdraw.png",
+                            mycolor: Color(0xFFE85D3F),
                             onpressed: () {
                               mypagecontroller.openSubPage(WithdrawScreen());
                             },

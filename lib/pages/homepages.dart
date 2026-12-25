@@ -5,6 +5,7 @@ import 'package:in_app_update/in_app_update.dart';
 import 'package:jahanpay/controllers/notifications_controller.dart';
 import 'package:jahanpay/pages/notification_details_page.dart';
 import 'package:jahanpay/screens/all_notifications_page.dart';
+import 'package:jahanpay/screens/financial_screen.dart';
 import 'package:jahanpay/widgets/custom_text.dart';
 import 'package:jahanpay/widgets/default_button1.dart';
 import 'package:carousel_slider/carousel_slider.dart';
@@ -184,6 +185,8 @@ class _HomepagesState extends State<Homepages> {
   @override
   Widget build(BuildContext context) {
     final Mypagecontroller mypagecontroller = Get.find();
+
+    String formattedDate = DateFormat("dd MMM yyyy").format(DateTime.now());
 
     var screenHeight = MediaQuery.of(context).size.height;
     var screenWidth = MediaQuery.of(context).size.width;
@@ -368,6 +371,7 @@ class _HomepagesState extends State<Homepages> {
                                 ),
                               );
                             }),
+
                             SizedBox(width: 10),
                             Obx(
                               () => dashboardController.isLoading.value == false
@@ -487,7 +491,6 @@ class _HomepagesState extends State<Homepages> {
                               );
                             }),
 
-                            SizedBox(width: 8),
                             GestureDetector(
                               onTap: () {
                                 Get.to(() => AccountingBaseScreen());
@@ -498,6 +501,7 @@ class _HomepagesState extends State<Homepages> {
                                 color: Colors.white,
                               ),
                             ),
+                            SizedBox(width: 10),
 
                             Builder(
                               builder: (context) {
@@ -602,159 +606,116 @@ class _HomepagesState extends State<Homepages> {
                         ),
                         SizedBox(height: 10),
                         Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 15),
-                          child: Container(
-                            height: 110,
-                            width: screenWidth,
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(
-                                12,
-                              ), // optional, makes it modern
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black.withOpacity(
-                                    0.09,
-                                  ), // light shadow
-                                  spreadRadius: 8,
-                                  blurRadius: 8,
-                                  offset: Offset(
-                                    0,
-                                    4,
-                                  ), // shadow direction (x,y)
-                                ),
-                              ],
-                            ),
-                            child: Padding(
-                              padding: EdgeInsets.all(8.0),
-                              child: Column(
-                                children: [
-                                  Expanded(
-                                    flex: 3,
-                                    child: Container(
-                                      // color: Colors.red,
-                                      child: Column(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        children: [
-                                          Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.center,
-                                            children: [
-                                              Obx(
-                                                () =>
-                                                    dashboardController
-                                                            .isLoading
-                                                            .value ==
-                                                        false
-                                                    ? Text(
-                                                        userBalanceController
-                                                            .balance
-                                                            .toString(),
-                                                        style: TextStyle(
-                                                          fontSize: 18,
-                                                          color:
-                                                              userBalanceController
-                                                                      .selectedIndex ==
-                                                                  0
-                                                              ? Colors
-                                                                    .green // Balance
-                                                              : userBalanceController
-                                                                        .selectedIndex ==
-                                                                    1
-                                                              ? Colors
-                                                                    .red // Debit
-                                                              : userBalanceController
-                                                                        .selectedIndex ==
-                                                                    2
-                                                              ? Colors
-                                                                    .blue // Profit
-                                                              : userBalanceController
-                                                                        .selectedIndex ==
-                                                                    3
-                                                              ? Colors
-                                                                    .amber // Sale
-                                                              : AppColors
-                                                                    .primaryColor,
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                        ),
-                                                      )
-                                                    : Text(
-                                                        "",
-                                                        style: TextStyle(
-                                                          fontSize: 18,
-                                                          color:
-                                                              userBalanceController
-                                                                      .selectedIndex ==
-                                                                  0
-                                                              ? Colors
-                                                                    .green // Balance
-                                                              : userBalanceController
-                                                                        .selectedIndex ==
-                                                                    1
-                                                              ? Colors
-                                                                    .red // Debit
-                                                              : userBalanceController
-                                                                        .selectedIndex ==
-                                                                    2
-                                                              ? Colors
-                                                                    .blue // Profit
-                                                              : userBalanceController
-                                                                        .selectedIndex ==
-                                                                    3
-                                                              ? Colors
-                                                                    .amber // Sale
-                                                              : AppColors
-                                                                    .primaryColor,
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                        ),
-                                                      ),
+                          padding: EdgeInsets.symmetric(horizontal: 15),
+                          child: GestureDetector(
+                            onTap: () {
+                              mypagecontroller.openSubPage(FinancialScreen());
+                            },
+                            child: Container(
+                              width: screenWidth,
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.circular(10),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: Colors.black.withOpacity(0.1),
+                                    spreadRadius: 2,
+                                    blurRadius: 8,
+                                    offset: Offset(0, 2),
+                                  ),
+                                  BoxShadow(
+                                    color: Colors.black.withOpacity(0.05),
+                                    spreadRadius: 1,
+                                    blurRadius: 4,
+                                    offset: Offset(0, -2),
+                                  ),
+                                ],
+                              ),
+                              child: Padding(
+                                padding: EdgeInsets.all(10.0),
+                                child: Column(
+                                  children: [
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        KText(
+                                          text: languagesController.tr(
+                                            "FINANCIAL_REPORT",
+                                          ),
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 15,
+                                        ),
+                                        KText(
+                                          text: languagesController.tr(
+                                            "SEE_ALL",
+                                          ),
+                                          color: AppColors.primarycolor2,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ],
+                                    ),
+                                    Container(
+                                      width: screenWidth,
+                                      decoration: BoxDecoration(
+                                        border: Border.all(
+                                          width: 1,
+                                          color: AppColors.primaryColor,
+                                        ),
+                                        borderRadius: BorderRadius.circular(10),
+                                      ),
+                                      child: Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 10,
+                                          vertical: 10,
+                                        ),
+                                        child: Row(
+                                          children: [
+                                            Container(
+                                              height: 50,
+                                              width: 50,
+                                              decoration: BoxDecoration(
+                                                color: AppColors.secondaryColor
+                                                    .withOpacity(0.50),
+                                                borderRadius:
+                                                    BorderRadius.circular(6),
                                               ),
-                                              SizedBox(width: 10),
-                                              Text(
-                                                box.read("currency_code"),
-                                                style: TextStyle(
-                                                  fontSize: 11,
-                                                  color:
-                                                      userBalanceController
-                                                              .selectedIndex ==
-                                                          0
-                                                      ? Colors
-                                                            .green // Balance
-                                                      : userBalanceController
-                                                                .selectedIndex ==
-                                                            1
-                                                      ? Colors
-                                                            .red // Debit
-                                                      : userBalanceController
-                                                                .selectedIndex ==
-                                                            2
-                                                      ? Colors
-                                                            .blue // Profit
-                                                      : userBalanceController
-                                                                .selectedIndex ==
-                                                            3
-                                                      ? Colors
-                                                            .amber // Sale
-                                                      : AppColors.primaryColor,
-                                                  fontWeight: FontWeight.bold,
+                                              child: Padding(
+                                                padding: const EdgeInsets.all(
+                                                  7.0,
+                                                ),
+                                                child: Image.asset(
+                                                  "assets/icons/wallet.png",
                                                 ),
                                               ),
-                                            ],
-                                          ),
-                                          Visibility(
-                                            visible:
-                                                userBalanceController
-                                                        .selectedIndex ==
-                                                    2 ||
-                                                userBalanceController
-                                                        .selectedIndex ==
-                                                    3,
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.center,
+                                            ),
+                                            SizedBox(width: 8),
+                                            Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                KText(
+                                                  text: languagesController.tr(
+                                                    "BALANCE",
+                                                  ),
+                                                  color: Colors.black,
+                                                  fontWeight: FontWeight.w600,
+                                                  fontSize: 14,
+                                                ),
+                                                Text(
+                                                  formattedDate,
+                                                  style: TextStyle(
+                                                    color: AppColors.fontColor,
+                                                    fontSize: 13,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                            Spacer(),
+
+                                            Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.end,
                                               children: [
                                                 Obx(
                                                   () =>
@@ -763,290 +724,48 @@ class _HomepagesState extends State<Homepages> {
                                                               .value ==
                                                           false
                                                       ? Text(
-                                                          userBalanceController
-                                                              .todayvalue
-                                                              .toString(),
+                                                          NumberFormat.currency(
+                                                            locale: 'en_US',
+                                                            symbol: '',
+                                                            decimalDigits: 2,
+                                                          ).format(
+                                                            double.parse(
+                                                              dashboardController
+                                                                  .userBalanceController
+                                                                  .balance
+                                                                  .toString(),
+                                                            ),
+                                                          ),
                                                           style: TextStyle(
-                                                            fontSize: 15,
-                                                            color:
-                                                                userBalanceController
-                                                                        .selectedIndex ==
-                                                                    0
-                                                                ? Colors
-                                                                      .green // Balance
-                                                                : userBalanceController
-                                                                          .selectedIndex ==
-                                                                      1
-                                                                ? Colors
-                                                                      .red // Debit
-                                                                : userBalanceController
-                                                                          .selectedIndex ==
-                                                                      2
-                                                                ? Colors
-                                                                      .blue // Profit
-                                                                : userBalanceController
-                                                                          .selectedIndex ==
-                                                                      3
-                                                                ? Colors
-                                                                      .amber // Sale
-                                                                : AppColors
-                                                                      .primaryColor,
+                                                            color: Colors.black,
                                                             fontWeight:
-                                                                FontWeight.bold,
+                                                                FontWeight.w600,
+                                                            fontSize: 14,
                                                           ),
                                                         )
-                                                      : Text(
-                                                          "",
-                                                          style: TextStyle(
-                                                            fontSize: 20,
-                                                            color:
-                                                                userBalanceController
-                                                                        .selectedIndex ==
-                                                                    1
-                                                                ? Colors
-                                                                      .red // Debit
-                                                                : userBalanceController
-                                                                          .selectedIndex ==
-                                                                      2
-                                                                ? Colors
-                                                                      .blue // Profit
-                                                                : userBalanceController
-                                                                          .selectedIndex ==
-                                                                      3
-                                                                ? Colors
-                                                                      .amber // Sale
-                                                                : AppColors
-                                                                      .primaryColor,
-                                                            fontWeight:
-                                                                FontWeight.bold,
-                                                          ),
-                                                        ),
+                                                      : SizedBox(),
                                                 ),
-                                                SizedBox(width: 10),
-                                                Row(
-                                                  children: [
-                                                    Text(
-                                                      box.read("currency_code"),
-                                                      style: TextStyle(
-                                                        fontSize: 10,
-                                                        color:
-                                                            userBalanceController
-                                                                    .selectedIndex ==
-                                                                0
-                                                            ? Colors
-                                                                  .green // Balance
-                                                            : userBalanceController
-                                                                      .selectedIndex ==
-                                                                  1
-                                                            ? Colors
-                                                                  .red // Debit
-                                                            : userBalanceController
-                                                                      .selectedIndex ==
-                                                                  2
-                                                            ? Colors
-                                                                  .blue // Profit
-                                                            : userBalanceController
-                                                                      .selectedIndex ==
-                                                                  3
-                                                            ? Colors
-                                                                  .amber // Sale
-                                                            : AppColors
-                                                                  .primaryColor,
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                      ),
-                                                    ),
-                                                  ],
+                                                KText(
+                                                  text: box.read(
+                                                    "currency_code",
+                                                  ),
+                                                  color: Colors.black,
+                                                  fontWeight: FontWeight.w600,
+                                                  fontSize: 12,
                                                 ),
                                               ],
                                             ),
-                                          ),
-                                        ],
+                                          ],
+                                        ),
                                       ),
                                     ),
-                                  ),
-
-                                  Expanded(
-                                    flex: 2,
-                                    child: Container(
-                                      // color: Colors.green,
-                                      child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        children: List.generate(5, (index) {
-                                          final isSelected =
-                                              selectedIndex == index;
-                                          return GestureDetector(
-                                            onTap: () {
-                                              setState(() {
-                                                selectedIndex = index;
-                                                if (index == 0) {
-                                                  titleKey.value = "BALANCE";
-                                                  userBalanceController
-                                                          .balance
-                                                          .value =
-                                                      dashboardController
-                                                          .alldashboardData
-                                                          .value
-                                                          .data!
-                                                          .balance
-                                                          .toString();
-                                                  userBalanceController
-                                                          .selectedIndex
-                                                          .value =
-                                                      0;
-                                                  print(
-                                                    userBalanceController
-                                                        .selectedIndex
-                                                        .toString(),
-                                                  );
-                                                } else if (index == 1) {
-                                                  titleKey.value = "DEBIT";
-                                                  userBalanceController
-                                                          .balance
-                                                          .value =
-                                                      dashboardController
-                                                          .alldashboardData
-                                                          .value
-                                                          .data!
-                                                          .loanBalance
-                                                          .toString();
-
-                                                  userBalanceController
-                                                          .selectedIndex
-                                                          .value =
-                                                      1;
-                                                  print(
-                                                    userBalanceController
-                                                        .selectedIndex
-                                                        .toString(),
-                                                  );
-                                                } else if (index == 2) {
-                                                  titleKey.value = "PROFIT";
-                                                  userBalanceController
-                                                          .balance
-                                                          .value =
-                                                      dashboardController
-                                                          .alldashboardData
-                                                          .value
-                                                          .data!
-                                                          .totalRevenue
-                                                          .toString();
-                                                  userBalanceController
-                                                          .todayvalue
-                                                          .value =
-                                                      dashboardController
-                                                          .alldashboardData
-                                                          .value
-                                                          .data!
-                                                          .todayProfit
-                                                          .toString();
-                                                  userBalanceController
-                                                          .selectedIndex
-                                                          .value =
-                                                      2;
-                                                } else if (index == 3) {
-                                                  titleKey.value = "SALE";
-                                                  userBalanceController
-                                                          .balance
-                                                          .value =
-                                                      dashboardController
-                                                          .alldashboardData
-                                                          .value
-                                                          .data!
-                                                          .totalSoldAmount
-                                                          .toString();
-                                                  userBalanceController
-                                                          .todayvalue
-                                                          .value =
-                                                      dashboardController
-                                                          .alldashboardData
-                                                          .value
-                                                          .data!
-                                                          .todaySale
-                                                          .toString();
-                                                  userBalanceController
-                                                          .selectedIndex
-                                                          .value =
-                                                      3;
-                                                } else if (index == 4) {
-                                                  title.value = titleKey.value =
-                                                      "COMMISSION";
-                                                  userBalanceController
-                                                          .balance
-                                                          .value =
-                                                      dashboardController
-                                                          .alldashboardData
-                                                          .value
-                                                          .data!
-                                                          .userInfo!
-                                                          .totalearning
-                                                          .toString();
-                                                  userBalanceController
-                                                          .selectedIndex
-                                                          .value =
-                                                      4;
-                                                } else {
-                                                  title.value = "Unknown";
-                                                }
-                                                print(title);
-                                              });
-                                            },
-                                            child: Obx(() {
-                                              final item = items[index];
-                                              return Container(
-                                                decoration: BoxDecoration(
-                                                  color: isSelected
-                                                      ? index == 0
-                                                            ? Colors
-                                                                  .green // Balance
-                                                            : index == 1
-                                                            ? Colors
-                                                                  .red // Debit / Loan
-                                                            : index == 2
-                                                            ? Colors
-                                                                  .blue // Profit
-                                                            : index == 3
-                                                            ? Colors
-                                                                  .amber // Sale / Gold
-                                                            : AppColors
-                                                                  .primaryColor
-                                                      : Colors.white,
-                                                  borderRadius:
-                                                      BorderRadius.circular(8),
-                                                ),
-                                                child: Padding(
-                                                  padding: EdgeInsets.symmetric(
-                                                    horizontal: 8,
-                                                  ),
-                                                  child: Center(
-                                                    child: Text(
-                                                      textAlign:
-                                                          TextAlign.center,
-                                                      item['name']!,
-                                                      style: TextStyle(
-                                                        fontSize: 13,
-                                                        color: isSelected
-                                                            ? Colors.white
-                                                            : Colors.black,
-                                                        fontWeight:
-                                                            FontWeight.w600,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ),
-                                              );
-                                            }),
-                                          );
-                                        }),
-                                      ),
-                                    ),
-                                  ),
-                                ],
+                                  ],
+                                ),
                               ),
                             ),
                           ),
                         ),
+
                         SizedBox(height: 10),
                         Padding(
                           padding: EdgeInsets.symmetric(horizontal: 15),

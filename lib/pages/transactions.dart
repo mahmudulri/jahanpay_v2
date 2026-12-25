@@ -166,7 +166,7 @@ class _TransactionsState extends State<Transactions> {
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Center(
-                              child: Icon(FontAwesomeIcons.chevronLeft),
+                              child: FaIcon(FontAwesomeIcons.chevronLeft),
                             ),
                           ),
                         ),
@@ -227,7 +227,7 @@ class _TransactionsState extends State<Transactions> {
                           },
                           child: CircleAvatar(
                             backgroundColor: Colors.transparent,
-                            child: Icon(
+                            child: FaIcon(
                               isFilterOpen
                                   ? FontAwesomeIcons.chevronUp
                                   : FontAwesomeIcons.chevronDown,

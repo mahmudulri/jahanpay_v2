@@ -82,7 +82,7 @@ class _CommissionGroupScreenState extends State<CommissionGroupScreen> {
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Center(
-                            child: Icon(FontAwesomeIcons.chevronLeft),
+                            child: FaIcon(FontAwesomeIcons.chevronLeft),
                           ),
                         ),
                       ),
@@ -495,7 +495,7 @@ class _CreateGroupBoxState extends State<CreateGroupBox> {
                     child: CircleAvatar(
                       radius: 18,
                       backgroundColor: AppColors.primaryColor,
-                      child: Icon(
+                      child: FaIcon(
                         FontAwesomeIcons.chevronDown,
                         size: screenHeight * 0.018,
                         color: Colors.white,

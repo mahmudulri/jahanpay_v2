@@ -1390,7 +1390,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   BoxShadow(color: Colors.black.withOpacity(.1), blurRadius: 7),
                 ],
               ),
-              child: const Icon(
+              child: const FaIcon(
                 FontAwesomeIcons.whatsapp,
                 size: 27,
                 color: Colors.green,
@@ -1439,7 +1439,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   BoxShadow(color: Colors.black.withOpacity(.1), blurRadius: 7),
                 ],
               ),
-              child: Icon(
+              child: FaIcon(
                 FontAwesomeIcons.phone,
                 size: 21,
                 color: AppColors.primaryColor,

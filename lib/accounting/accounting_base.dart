@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
+import 'package:lottie/lottie.dart';
 import 'package:jahanpay/accounting/pages/alltransactions.dart';
 import 'package:jahanpay/accounting/pages/counter_party.dart';
-import 'package:jahanpay/accounting/pages/inventory.dart';
-import 'package:lottie/lottie.dart';
 import '../global_controller/languages_controller.dart';
 import '../utils/colors.dart';
 import 'controllers/accounting_currency_controller.dart';
@@ -89,16 +89,54 @@ class _AccountingBaseScreenState extends State<AccountingBaseScreen> {
         children: [
           Lottie.asset(
             'assets/loties/accounting.json',
-            key: ValueKey('intro'),
+            key: const ValueKey('intro'),
             width: 200,
-            height: 300,
+            height: 250,
           ),
+
           Text(
             languagesController.tr("MY_ACCOUNTING"),
-            style: TextStyle(
+            textAlign: TextAlign.center,
+            style: const TextStyle(
               fontSize: 30,
               fontWeight: FontWeight.bold,
               color: Colors.white,
+            ),
+          ),
+
+          const SizedBox(height: 30),
+
+          const Text(
+            "Designed & Developed By Woosat",
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+              color: Colors.white,
+            ),
+          ),
+
+          const SizedBox(height: 5),
+
+          const Text(
+            "www.woosat.com",
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w500,
+              color: Colors.white70,
+            ),
+          ),
+
+          const SizedBox(height: 7),
+
+          const Text(
+            "An integrated module of Jeebak Accounting.",
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 11,
+              fontWeight: FontWeight.w400,
+              color: Colors.white60,
             ),
           ),
         ],
@@ -209,7 +247,7 @@ class _AccountingBaseScreenState extends State<AccountingBaseScreen> {
                 overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontSize: 9,
+                  fontSize: 12,
                   height: 1,
                   color: isActive
                       ? AppColors.primaryColor
